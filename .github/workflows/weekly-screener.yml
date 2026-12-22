@@ -1,0 +1,105 @@
+name: Weekly S&P 500 Quality Screener
+
+on:
+  schedule:
+    # Every Sunday at 02:30 UTC (08:00 AM IST)
+    - cron: "30 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Optional comma-separated tickers for test run (leave blank for full S&P 500)"
+        required: false
+        default: ""
+      skip_notify:
+        description: "Skip Telegram/Email notifications"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-screener
+  cancel-in-progress: false
+
+jobs:
+  screen-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore SEC EDGAR cache
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: sec-edgar-cache-${{ github.run_id }}
+          restore-keys: |
+            sec-edgar-cache-
+
+      - name: Run weekly screener
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'SP500QualityScreener/1.0 github-actions@example.com' }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.gmail.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: |
+          ARGS=""
+          if [ -n "${{ github.event.inputs.tickers }}" ]; then
+            ARGS="$ARGS --tickers ${{ github.event.inputs.tickers }}"
+          fi
+          if [ "${{ github.event.inputs.skip_notify }}" = "true" ]; then
+            ARGS="$ARGS --no-notify"
+          fi
+          python -m screener.run $ARGS
+
+      - name: Commit updated report archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore: weekly screener report $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Upload dashboard artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy-pages:
+    needs: screen-and-publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

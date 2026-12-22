@@ -1,0 +1,470 @@
+{
+  "run_date": "2026-12-20",
+  "generated_at_utc": "2026-12-20T10:50:40.914869+00:00",
+  "index": "S&P 500",
+  "mode": {
+    "finnhub_enabled": false,
+    "ai_provider": "heuristic-fallback (no AI key)",
+    "notices": [
+      "Preview Mode: FINNHUB_API_KEY not set \u2014 using SEC EDGAR public float estimate and skipping live P/E, P/S, P/B, PEG, 30-day earnings beat & news gating.",
+      "AI Mode: No GEMINI_API_KEY / OPENAI_API_KEY set \u2014 filing notes use deterministic keyword heuristics."
+    ]
+  },
+  "rules_snapshot": {
+    "min_market_cap_b": 10.0,
+    "years_required": 5,
+    "min_interest_coverage": 5.0,
+    "min_roe_pct": 15.0,
+    "min_roic_pct": 12.0,
+    "roe_roic_mode": "either",
+    "min_ocf_to_net_income": 0.85,
+    "min_fcf_to_net_income": 0.7,
+    "max_share_dilution_cagr_pct": 2.0,
+    "earnings_lookback_days": 30,
+    "exclude_sectors": [
+      "Financials"
+    ],
+    "max_picks": 12
+  },
+  "funnel": {
+    "sp500_total": 503,
+    "screened_universe": 10,
+    "edgar_insufficient": 0,
+    "stage1_passed": 3,
+    "stage2_passed": 3,
+    "stage3_passed": 3,
+    "final_count": 3
+  },
+  "picks": [
+    {
+      "ticker": "MA",
+      "name": "Mastercard",
+      "sector": "Financials",
+      "sub_industry": "Transaction & Payment Processing Services",
+      "cik": "0001141391",
+      "score": 147.23,
+      "market_cap_usd": 505000000000.0,
+      "market_cap_source": "sec-public-float-estimate",
+      "years": [
+        {
+          "fy": 2021,
+          "end_date": "2021-12-31",
+          "revenue": 18884000000.0,
+          "net_income": 8687000000.0,
+          "eps": 8.76,
+          "ocf": 9463000000.0,
+          "capex": 407000000.0,
+          "fcf": 9056000000.0,
+          "operating_margin_pct": 53.39,
+          "total_debt": 13901000000.0
+        },
+        {
+          "fy": 2022,
+          "end_date": "2022-12-31",
+          "revenue": 22237000000.0,
+          "net_income": 9930000000.0,
+          "eps": 10.22,
+          "ocf": 11195000000.0,
+          "capex": 442000000.0,
+          "fcf": 10753000000.0,
+          "operating_margin_pct": 55.15,
+          "total_debt": 14023000000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-12-31",
+          "revenue": 25098000000.0,
+          "net_income": 11195000000.0,
+          "eps": 11.83,
+          "ocf": 11980000000.0,
+          "capex": 371000000.0,
+          "fcf": 11609000000.0,
+          "operating_margin_pct": 55.81,
+          "total_debt": 15681000000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-12-31",
+          "revenue": 28167000000.0,
+          "net_income": 12874000000.0,
+          "eps": 13.89,
+          "ocf": 14780000000.0,
+          "capex": 474000000.0,
+          "fcf": 14306000000.0,
+          "operating_margin_pct": 55.32,
+          "total_debt": 18226000000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-12-31",
+          "revenue": 32791000000.0,
+          "net_income": 14968000000.0,
+          "eps": 16.52,
+          "ocf": 17648000000.0,
+          "capex": 489000000.0,
+          "fcf": 17159000000.0,
+          "operating_margin_pct": 57.63,
+          "total_debt": 19000000000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 14.79,
+        "net_income_pct": 14.57,
+        "eps_pct": 17.19,
+        "fcf_pct": 17.32,
+        "share_dilution_pct": -2.24
+      },
+      "ratios": {
+        "pe": null,
+        "ps": null,
+        "pb": null,
+        "peg": null,
+        "debt_to_equity": 2.46,
+        "interest_coverage": 27.79,
+        "interest_coverage_note": "EBIT / Interest Expense",
+        "roe_pct": 210.49,
+        "roic_pct": 75.96,
+        "operating_margin_pct": 57.63,
+        "operating_margin_5y_delta_pp": 4.24,
+        "ocf_to_net_income": 1.18,
+        "fcf_to_net_income": 1.15
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "debt_increased": true,
+        "debt_yoy_change_pct": 4.25,
+        "capex_yoy_change_pct": 3.16,
+        "had_profit_or_eps_dip": false,
+        "net_income_dip_years": [],
+        "eps_dip_years": []
+      },
+      "earnings": null,
+      "notes": {
+        "profit_dip_reason": "No annual Net Income or EPS dip in the 5-year window.",
+        "debt_increase_reason": "Debt rose 4.25% YoY; filing mentions 'infrastructure' (heuristic check \u2014 add AI key for exact footnote summary).",
+        "guidance_status": "unknown",
+        "positive_news_headline": "Latest SEC 10-Q filed 2026-10-29",
+        "positive_news_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+        "main_risk": "Debt increased 4.25% YoY (heuristic note \u2014 add AI key for deeper filing risk).",
+        "analysis_mode": "heuristic-fallback (no AI key)"
+      },
+      "filings": [
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma-20261029.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "INTU",
+      "name": "Intuit",
+      "sector": "Information Technology",
+      "sub_industry": "Application Software",
+      "cik": "0000896878",
+      "score": 113.84,
+      "market_cap_usd": 135600000000.0,
+      "market_cap_source": "sec-public-float-estimate",
+      "years": [
+        {
+          "fy": 2022,
+          "end_date": "2022-07-31",
+          "revenue": 12726000000.0,
+          "net_income": 2066000000.0,
+          "eps": 7.28,
+          "ocf": 3889000000.0,
+          "capex": 157000000.0,
+          "fcf": 3732000000.0,
+          "operating_margin_pct": 20.2,
+          "total_debt": 6914000000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-07-31",
+          "revenue": 14368000000.0,
+          "net_income": 2384000000.0,
+          "eps": 8.42,
+          "ocf": 5046000000.0,
+          "capex": 210000000.0,
+          "fcf": 4836000000.0,
+          "operating_margin_pct": 21.86,
+          "total_debt": 6120000000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-07-31",
+          "revenue": 16285000000.0,
+          "net_income": 2963000000.0,
+          "eps": 10.43,
+          "ocf": 4884000000.0,
+          "capex": 191000000.0,
+          "fcf": 4693000000.0,
+          "operating_margin_pct": 22.29,
+          "total_debt": 6038000000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-07-31",
+          "revenue": 18831000000.0,
+          "net_income": 3869000000.0,
+          "eps": 13.67,
+          "ocf": 6207000000.0,
+          "capex": 84000000.0,
+          "fcf": 6123000000.0,
+          "operating_margin_pct": 26.14,
+          "total_debt": 5973000000.0
+        },
+        {
+          "fy": 2026,
+          "end_date": "2026-07-31",
+          "revenue": 21448000000.0,
+          "net_income": 4566000000.0,
+          "eps": 16.46,
+          "ocf": 8838000000.0,
+          "capex": 175000000.0,
+          "fcf": 8663000000.0,
+          "operating_margin_pct": 27.43,
+          "total_debt": 7669000000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 13.94,
+        "net_income_pct": 21.93,
+        "eps_pct": 22.62,
+        "fcf_pct": 23.43,
+        "share_dilution_pct": -0.62
+      },
+      "ratios": {
+        "pe": null,
+        "ps": null,
+        "pb": null,
+        "peg": null,
+        "debt_to_equity": 0.4,
+        "interest_coverage": 22.98,
+        "interest_coverage_note": "EBIT / Interest Expense",
+        "roe_pct": 23.6,
+        "roic_pct": 20.34,
+        "operating_margin_pct": 27.43,
+        "operating_margin_5y_delta_pp": 7.23,
+        "ocf_to_net_income": 1.94,
+        "fcf_to_net_income": 1.9
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "debt_increased": true,
+        "debt_yoy_change_pct": 28.39,
+        "capex_yoy_change_pct": 108.33,
+        "had_profit_or_eps_dip": false,
+        "net_income_dip_years": [],
+        "eps_dip_years": []
+      },
+      "earnings": null,
+      "notes": {
+        "profit_dip_reason": "No annual Net Income or EPS dip in the 5-year window.",
+        "debt_increase_reason": "Debt rose 28.39% YoY; filing mentions 'infrastructure' (heuristic check \u2014 add AI key for exact footnote summary).",
+        "guidance_status": "unknown",
+        "positive_news_headline": "Latest SEC 8-K filed 2026-11-19",
+        "positive_news_url": "https://www.sec.gov/Archives/edgar/data/896878/000119312526468834/d182669d8k.htm",
+        "main_risk": "Debt increased 28.39% YoY (heuristic note \u2014 add AI key for deeper filing risk).",
+        "analysis_mode": "heuristic-fallback (no AI key)"
+      },
+      "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-11-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/896878/000119312526468834/d182669d8k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-11-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/intu-20261031.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-09-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000037/intu-20260731.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "COST",
+      "name": "Costco",
+      "sector": "Consumer Staples",
+      "sub_industry": "Consumer Staples Merchandise Retail",
+      "cik": "0000909832",
+      "score": 101.88,
+      "market_cap_usd": 451600000000.0,
+      "market_cap_source": "sec-public-float-estimate",
+      "years": [
+        {
+          "fy": 2022,
+          "end_date": "2022-08-28",
+          "revenue": 226954000000.0,
+          "net_income": 5844000000.0,
+          "eps": 13.14,
+          "ocf": 7392000000.0,
+          "capex": 3891000000.0,
+          "fcf": 3501000000.0,
+          "operating_margin_pct": 3.43,
+          "total_debt": 6557000000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-09-03",
+          "revenue": 242290000000.0,
+          "net_income": 6292000000.0,
+          "eps": 14.16,
+          "ocf": 11068000000.0,
+          "capex": 4323000000.0,
+          "fcf": 6745000000.0,
+          "operating_margin_pct": 3.35,
+          "total_debt": 6458000000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-09-01",
+          "revenue": 254453000000.0,
+          "net_income": 7367000000.0,
+          "eps": 16.56,
+          "ocf": 11339000000.0,
+          "capex": 4710000000.0,
+          "fcf": 6629000000.0,
+          "operating_margin_pct": 3.65,
+          "total_debt": 5897000000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-08-31",
+          "revenue": 275235000000.0,
+          "net_income": 8099000000.0,
+          "eps": 18.21,
+          "ocf": 13335000000.0,
+          "capex": 5498000000.0,
+          "fcf": 7837000000.0,
+          "operating_margin_pct": 3.77,
+          "total_debt": 5788000000.0
+        },
+        {
+          "fy": 2026,
+          "end_date": "2026-08-30",
+          "revenue": 303154000000.0,
+          "net_income": 9226000000.0,
+          "eps": 20.76,
+          "ocf": 15817000000.0,
+          "capex": 6435000000.0,
+          "fcf": 9382000000.0,
+          "operating_margin_pct": 3.85,
+          "total_debt": 6162000000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 7.51,
+        "net_income_pct": 12.09,
+        "eps_pct": 12.11,
+        "fcf_pct": 27.95,
+        "share_dilution_pct": -0.02
+      },
+      "ratios": {
+        "pe": null,
+        "ps": null,
+        "pb": null,
+        "peg": null,
+        "debt_to_equity": 0.17,
+        "interest_coverage": 80.59,
+        "interest_coverage_note": "EBIT / Interest Expense",
+        "roe_pct": 28.4,
+        "roic_pct": 40.44,
+        "operating_margin_pct": 3.85,
+        "operating_margin_5y_delta_pp": 0.42,
+        "ocf_to_net_income": 1.71,
+        "fcf_to_net_income": 1.02
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "debt_increased": true,
+        "debt_yoy_change_pct": 6.46,
+        "capex_yoy_change_pct": 17.04,
+        "had_profit_or_eps_dip": false,
+        "net_income_dip_years": [],
+        "eps_dip_years": []
+      },
+      "earnings": null,
+      "notes": {
+        "profit_dip_reason": "No annual Net Income or EPS dip in the 5-year window.",
+        "debt_increase_reason": "Debt rose 6.46% YoY; filing mentions 'facilities' (heuristic check \u2014 add AI key for exact footnote summary).",
+        "guidance_status": "unknown",
+        "positive_news_headline": "Latest SEC 10-Q filed 2026-12-16",
+        "positive_news_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+        "main_risk": "Debt increased 6.46% YoY (heuristic note \u2014 add AI key for deeper filing risk).",
+        "analysis_mode": "heuristic-fallback (no AI key)"
+      },
+      "filings": [
+        {
+          "form": "10-Q",
+          "filing_date": "2026-12-16",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-12-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/cost-20261210.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-10-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+        }
+      ]
+    }
+  ],
+  "dropped_near_misses": [
+    {
+      "ticker": "LIN",
+      "name": "Linde plc",
+      "sector": "Materials",
+      "stage": "Stage 1 (SEC 5Y Financials)",
+      "reasons": [
+        "Revenue did not grow all 5 yrs (FY2023 (-1.53%))"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "sector": "Information Technology",
+      "stage": "Stage 1 (SEC 5Y Financials)",
+      "reasons": [
+        "FCF/Net Income 0.5 < 0.7"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc.",
+      "sector": "Information Technology",
+      "stage": "Stage 1 (SEC 5Y Financials)",
+      "reasons": [
+        "Revenue did not grow all 5 yrs (FY2023 (-2.8%))",
+        "Net Income dipped 2x (FY2023 (-2.81%), FY2024 (-3.36%))"
+      ]
+    },
+    {
+      "ticker": "V",
+      "name": "Visa Inc.",
+      "sector": "Financials",
+      "stage": "Stage 1 (SEC 5Y Financials)",
+      "reasons": [
+        "Missing or non-positive Diluted EPS in 5Y window",
+        "Operating margin shrank -2.95pp over 5Y"
+      ]
+    }
+  ]
+}

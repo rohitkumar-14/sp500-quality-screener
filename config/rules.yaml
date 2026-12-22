@@ -1,0 +1,51 @@
+# Strict S&P 500 Automated Stock Screener Rules
+# Edit thresholds here without touching Python code.
+
+universe:
+  index_name: "S&P 500"
+  # Public maintained raw CSV data feed (no HTML scraping)
+  sp500_csv_url: "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+  min_market_cap_usd: 10000000000  # $10B+
+  # Banks/insurers have structurally different balance sheets (debt, assets/liabilities, interest coverage).
+  # Set to [] if you want to screen them under the same strict formula.
+  exclude_sectors:
+    - "Financials"
+
+financials:
+  years_required: 5
+  # Sales/Revenue must strictly grow (allow tiny rounding tolerance if desired, 0.0 = strict)
+  min_revenue_yoy_pct: 0.0
+  # Net Income & EPS: strictly growing, OR slight dip allowed ONLY if CapEx/reinvestment explains it (checked in Stage 3)
+  max_reinvestment_dip_pct: 15.0  # Max % single-year profit/EPS dip eligible for AI CapEx/reinvestment review
+  max_allowed_dip_years: 1        # At most 1 dip year in the 5-year window
+
+balance_sheet:
+  require_assets_gt_liabilities: true
+  min_interest_coverage: 5.0      # EBIT / Interest Expense (use 3.0 to loosen slightly)
+  # If a company has zero/negligible interest expense, it automatically passes interest coverage.
+  debt_increase_requires_reason: true  # Any YoY total debt increase (> debt_increase_tolerance_pct) must pass Stage 3 reason check
+  debt_increase_tolerance_pct: 2.0
+
+quality:
+  min_ocf_to_net_income: 0.85     # Operating Cash Flow >= 85% of Net Income (latest year)
+  min_fcf_to_net_income: 0.70     # Free Cash Flow >= 70% of Net Income (latest year)
+  require_positive_fcf: true
+  # Operating margin: latest vs 5Y ago & prior year (small tolerance in percentage points)
+  operating_margin_tolerance_pp: 1.0
+  min_roe_pct: 15.0               # ROE threshold (%)
+  min_roic_pct: 12.0              # ROIC threshold (%) — passes if ROE >= min_roe_pct OR ROIC >= min_roic_pct (change mode to 'both' if stricter)
+  roe_roic_mode: "either"         # "either" or "both"
+  max_share_dilution_cagr_pct: 2.0  # Max annualized diluted share count growth (%)
+
+earnings_and_news:
+  # Require recent earnings inside this window when Finnhub API key is configured
+  lookback_days: 30
+  require_recent_earnings: true
+  require_positive_news: true
+  drop_on_guidance_cut: true
+  drop_on_major_negative_news: true
+
+output:
+  max_picks: 12                   # Never send more than 12; zero padding if only 0-3 pass!
+  max_ai_candidates: 25           # Cap Stage 3 AI calls to stay fast & cheap
+  include_dropped_reasons: true   # Shows why near-misses failed on the dashboard
