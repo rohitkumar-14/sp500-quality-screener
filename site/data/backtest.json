@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T14:10:02.653714+00:00",
+  "generated_at_utc": "2026-12-23T14:58:24.273974+00:00",
   "method": "Out-of-sample 2-year forward fundamental backtest (SEC EDGAR 10-K cache, zero look-ahead bias).",
   "note": "Measures actual forward Revenue growth, EPS growth, and profitability persistence. Historical stock price return vs SPY requires paid/historical price series (e.g., Massive/FMP).",
   "qualified_group": {
@@ -11,7 +11,7 @@
   "rejected_group": {
     "count": 296,
     "median_2y_rev_growth_pct": 13.0,
-    "median_2y_eps_growth_pct": 22.8,
+    "median_2y_eps_growth_pct": 23.3,
     "remained_profitable_pct": 88.2
   },
   "sample_qualified": [
