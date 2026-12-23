@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S&amp;P 500 Quality Screener — Weekly Report</title>
+  <title>S&amp;P 500 Quality Screener — v2 Institutional Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
         <div class="brand-mark" aria-hidden="true">SP</div>
         <div>
           <h1>S&amp;P 500 Quality Screener</h1>
-          <p class="subtitle">Strict automated weekly filter · $10B+ · Zero padding</p>
+          <p class="subtitle">Industry-aware · Quarterly earnings · DCF Fair Value · Dual 0–100 scores · Zero padding</p>
         </div>
       </div>
 
@@ -27,7 +27,8 @@
             <option value="data/latest.json">Loading...</option>
           </select>
         </label>
-        <button id="themeToggle" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+        <button id="glossaryBtn" class="pill-btn" type="button">? Terms Guide</button>
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
           <span id="themeIcon">☀</span>
         </button>
       </div>
@@ -35,70 +36,96 @@
 
     <div id="modeBanner" class="banner-stack" hidden></div>
 
-    <section class="summary-grid" aria-label="Screening funnel summary">
+    <section class="summary-grid" aria-label="Screening summary">
       <article class="kpi-card kpi-primary">
-        <span class="kpi-label">Final Passed</span>
+        <span class="kpi-label">Shortlisted (Pass)</span>
         <div class="kpi-value mono" id="kpiPassed">—</div>
-        <span class="kpi-meta" id="kpiPassedMeta">Strict gate · max 12 · zero padding</span>
+        <span class="kpi-meta" id="kpiPassedMeta">Max 12 · zero padding</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Universe Screened</span>
-        <div class="kpi-value mono" id="kpiUniverse">—</div>
-        <span class="kpi-meta" id="kpiUniverseMeta">S&amp;P 500 constituents</span>
+        <span class="kpi-label">Below Fair Value</span>
+        <div class="kpi-value mono" id="kpiBelowFv">—</div>
+        <span class="kpi-meta">Trading under DCF / P/B estimate</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Stage 1 · SEC 5Y</span>
-        <div class="kpi-value mono" id="kpiStage1">—</div>
-        <span class="kpi-meta">Growth, cash flow, debt &amp; ROIC</span>
+        <span class="kpi-label">Warning / Review</span>
+        <div class="kpi-value mono" id="kpiWarnings">—</div>
+        <span class="kpi-meta">Flagged for manual check</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Stage 2 · Live Gate</span>
-        <div class="kpi-value mono" id="kpiStage2">—</div>
-        <span class="kpi-meta">$10B+ cap, earnings &amp; news</span>
+        <span class="kpi-label">Hard Rejected</span>
+        <div class="kpi-value mono" id="kpiRejected">—</div>
+        <span class="kpi-meta">Failed strict dealbreakers</span>
       </article>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="Report views">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="picks">
-        Passing Stocks <span class="tab-count" id="tabCountPicks">0</span>
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="dropped">
-        Dropped Near-Misses <span class="tab-count" id="tabCountDropped">0</span>
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="rules">
-        Active Rules
-      </button>
+      <button class="tab-btn active" role="tab" data-tab="picks">Top Strong <span class="tab-count" id="cntPicks">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="undervalued">Below Fair Value <span class="tab-count" id="cntUnder">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="expensive">Strong · Expensive <span class="tab-count" id="cntExp">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="changes">New / Removed / Alerts <span class="tab-count" id="cntChanges">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="warnings">Warning / Review <span class="tab-count" id="cntWarn">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="rejected">Hard Rejected <span class="tab-count" id="cntRej">0</span></button>
+      <button class="tab-btn" role="tab" data-tab="industries">Industries &amp; Backtest</button>
     </nav>
 
     <main>
       <section id="tab-picks" class="tab-panel active">
         <div class="panel-toolbar">
-          <input id="pickSearch" class="search-input" type="search" placeholder="Filter by ticker, company, or sector..." />
-          <div class="toolbar-meta">
-            <span id="lastUpdatedText">Last updated: —</span>
-          </div>
+          <input id="pickSearch" class="search-input" type="search" placeholder="Filter ticker, company, or industry..." />
+          <span class="toolbar-meta" id="lastUpdatedText">Last updated: —</span>
         </div>
-        <div id="picksContainer" class="table-card">
-          <div class="empty-state">Loading latest report...</div>
-        </div>
+        <div id="picksContainer" class="table-card"><div class="empty-state">Loading...</div></div>
       </section>
 
-      <section id="tab-dropped" class="tab-panel" hidden>
+      <section id="tab-undervalued" class="tab-panel" hidden>
+        <div id="underContainer" class="table-card"></div>
+      </section>
+
+      <section id="tab-expensive" class="tab-panel" hidden>
+        <div id="expContainer" class="table-card"></div>
+      </section>
+
+      <section id="tab-changes" class="tab-panel" hidden>
+        <div id="changesContainer"></div>
+      </section>
+
+      <section id="tab-warnings" class="tab-panel" hidden>
         <div class="panel-toolbar">
-          <input id="droppedSearch" class="search-input" type="search" placeholder="Search dropped ticker or failed rule..." />
-          <span class="toolbar-meta">Shows Stage 3/2 &amp; near-miss Stage 1 rejections for transparency</span>
+          <input id="warnSearch" class="search-input" type="search" placeholder="Search ticker or warning..." />
+          <span class="toolbar-meta">Companies close to qualifying or needing manual review</span>
         </div>
-        <div id="droppedContainer" class="table-card"></div>
+        <div id="warnContainer" class="table-card"></div>
       </section>
 
-      <section id="tab-rules" class="tab-panel" hidden>
-        <div id="rulesContainer" class="rules-grid"></div>
+      <section id="tab-rejected" class="tab-panel" hidden>
+        <div class="panel-toolbar">
+          <input id="rejSearch" class="search-input" type="search" placeholder="Search ticker or dealbreaker rule..." />
+          <span class="toolbar-meta">Exact rule failed, metric value, trend &amp; source</span>
+        </div>
+        <div id="rejContainer" class="table-card"></div>
+      </section>
+
+      <section id="tab-industries" class="tab-panel" hidden>
+        <div id="backtestContainer" style="margin-bottom:18px;"></div>
+        <div id="industriesContainer" class="rules-grid"></div>
       </section>
     </main>
 
+    <div id="glossaryModal" class="modal" hidden>
+      <div class="modal-backdrop" id="glossaryCloseBg"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2>Plain-English Financial Terms Guide</h2>
+          <button id="glossaryClose" class="icon-btn" type="button">×</button>
+        </div>
+        <div class="glossary-grid" id="glossaryBody"></div>
+      </div>
+    </div>
+
     <footer class="footer">
-      <span>Data: SEC EDGAR XBRL (free, official) · Optional Finnhub &amp; AI filing analyzer · Updated weekly via GitHub Actions</span>
-      <span>Research tool only — not financial advice.</span>
+      <span>Sources: SEC EDGAR (official 10-K/10-Q/8-K) · Finnhub · Optional Massive (volume/options) · Gemini AI filing analysis</span>
+      <span>Research tool only — Fair Value is a transparent model estimate, not financial advice.</span>
     </footer>
   </div>
 

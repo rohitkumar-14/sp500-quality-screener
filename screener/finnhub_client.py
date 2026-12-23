@@ -45,6 +45,10 @@ class FinnhubClient:
                 time.sleep(2 * (attempt + 1))
         return None
 
+    def get_quote(self, ticker: str) -> dict[str, Any]:
+        data = self._get("/quote", {"symbol": ticker})
+        return data if isinstance(data, dict) else {}
+
     def get_profile(self, ticker: str) -> dict[str, Any]:
         data = self._get("/stock/profile2", {"symbol": ticker})
         return data if isinstance(data, dict) else {}
@@ -117,11 +121,15 @@ class FinnhubClient:
         """Fetch live market cap, valuation ratios, recent earnings status, and news."""
         profile = self.get_profile(ticker)
         metrics = self.get_metrics(ticker)
+        quote = self.get_quote(ticker)
         news = self.get_company_news(ticker, lookback_days=lookback_days)
 
         # Finnhub profile2 marketCapitalization is in USD millions
         raw_mcap = profile.get("marketCapitalization") or metrics.get("marketCapitalization")
         market_cap_usd = float(raw_mcap) * 1_000_000.0 if raw_mcap else None
+        current_price_usd = _safe_float(quote.get("c"))
+        if current_price_usd is not None and current_price_usd <= 0:
+            current_price_usd = None
 
         pe = _safe_float(metrics.get("peTTM") or metrics.get("peNormalizedAnnual") or metrics.get("peBasicExclExtraTTM"))
         ps = _safe_float(metrics.get("psTTM") or metrics.get("psAnnual"))
@@ -132,9 +140,22 @@ class FinnhubClient:
         if pe is not None and pe > 0 and eps_cagr_pct is not None and eps_cagr_pct > 0:
             peg = round(pe / eps_cagr_pct, 2)
 
-        # Check earnings beat/miss from calendar entry first (has exact report date within lookback_days)
+        # Quarterly earnings beat check: ALWAYS inspect the company's MOST RECENT reported quarter
+        # (no longer rejects great companies simply because they reported >30 days ago!)
+        recent_list = self.get_company_earnings(ticker)
+        beats_last_4 = 0
+        quarters_checked = 0
+        for q in recent_list[:4]:
+            qa = _safe_float(q.get("actual"))
+            qe = _safe_float(q.get("estimate"))
+            if qa is not None and qe is not None:
+                quarters_checked += 1
+                if qa >= qe:
+                    beats_last_4 += 1
+
         earnings_info: dict[str, Any] = {
-            "reported_in_window": False,
+            "mode": "quarterly",
+            "reported_in_window": bool(calendar_entry),
             "date": "",
             "eps_actual": None,
             "eps_estimate": None,
@@ -143,50 +164,44 @@ class FinnhubClient:
             "revenue_estimate": None,
             "revenue_beat": None,
             "beat_any": None,
+            "beats_last_4q": beats_last_4,
+            "quarters_checked": quarters_checked,
         }
 
-        if calendar_entry:
-            eps_a = _safe_float(calendar_entry.get("epsActual"))
-            eps_e = _safe_float(calendar_entry.get("epsEstimate"))
-            rev_a = _safe_float(calendar_entry.get("revenueActual"))
-            rev_e = _safe_float(calendar_entry.get("revenueEstimate"))
+        if recent_list:
+            latest_q = recent_list[0]
+            eps_a = _safe_float(latest_q.get("actual"))
+            eps_e = _safe_float(latest_q.get("estimate"))
             eps_beat = (eps_a >= eps_e) if (eps_a is not None and eps_e is not None) else None
-            rev_beat = (rev_a >= rev_e) if (rev_a is not None and rev_e is not None) else None
             earnings_info.update(
                 {
-                    "reported_in_window": True,
-                    "date": str(calendar_entry.get("date", "")),
+                    "date": str(latest_q.get("period", "")),
                     "eps_actual": eps_a,
                     "eps_estimate": eps_e,
                     "eps_beat": eps_beat,
-                    "revenue_actual": rev_a,
-                    "revenue_estimate": rev_e,
-                    "revenue_beat": rev_beat,
-                    "beat_any": bool(eps_beat or rev_beat) if (eps_beat is not None or rev_beat is not None) else None,
+                    "beat_any": eps_beat,
                 }
             )
-        else:
-            # Check /stock/earnings for latest quarter in case calendar omitted it
-            recent_list = self.get_company_earnings(ticker)
-            if recent_list:
-                latest_q = recent_list[0]
-                eps_a = _safe_float(latest_q.get("actual"))
-                eps_e = _safe_float(latest_q.get("estimate"))
-                eps_beat = (eps_a >= eps_e) if (eps_a is not None and eps_e is not None) else None
-                earnings_info.update(
-                    {
-                        "reported_in_window": False,
-                        "date": str(latest_q.get("period", "")),
-                        "eps_actual": eps_a,
-                        "eps_estimate": eps_e,
-                        "eps_beat": eps_beat,
-                        "beat_any": eps_beat,
-                    }
-                )
+
+        if calendar_entry:
+            rev_a = _safe_float(calendar_entry.get("revenueActual"))
+            rev_e = _safe_float(calendar_entry.get("revenueEstimate"))
+            rev_beat = (rev_a >= rev_e) if (rev_a is not None and rev_e is not None) else None
+            if rev_a is not None:
+                earnings_info["revenue_actual"] = rev_a
+                earnings_info["revenue_estimate"] = rev_e
+                earnings_info["revenue_beat"] = rev_beat
+            if earnings_info["beat_any"] is None and rev_beat is not None:
+                earnings_info["beat_any"] = rev_beat
+            elif earnings_info["eps_beat"] is False and rev_beat is True:
+                earnings_info["beat_any"] = True
+            if calendar_entry.get("date"):
+                earnings_info["date"] = str(calendar_entry.get("date"))
 
         return {
             "market_cap_usd": market_cap_usd,
             "market_cap_source": "finnhub-live" if market_cap_usd else "unavailable",
+            "current_price_usd": current_price_usd,
             "weburl": str(profile.get("weburl", "")).strip(),
             "exchange": str(profile.get("exchange", "")).strip(),
             "logo": str(profile.get("logo", "")).strip(),

@@ -11,18 +11,27 @@ from .edgar import FilingSummary
 
 EXPANSION_RE = re.compile(
     r"(data center|factory|plant|facility|facilities|capital expenditure|capex|expansion|"
-    r"capacity|build-out|infrastructure|manufacturing|acquisition|acquired|strategic investment)",
+    r"capacity|build-out|infrastructure|manufacturing|land|building|equipment|machinery|acquisition|acquired)",
     re.IGNORECASE,
 )
 REINVESTMENT_RE = re.compile(
     r"(capital expenditure|capex|reinvest|research and development|r&d|data center|"
-    r"infrastructure|capacity expansion|depreciation|new product|growth investment)",
+    r"infrastructure|capacity expansion|depreciation|new product|growth investment|strategic investment)",
+    re.IGNORECASE,
+)
+FRAUD_DISTRESS_RE = re.compile(
+    r"(going concern|chapter 11|bankruptcy|debt default|covenant breach|accounting fraud|"
+    r"material weakness.*restatement|delisting notice)",
+    re.IGNORECASE,
+)
+GOV_WARN_RE = re.compile(
+    r"(sec investigation|doj investigation|subpoena|regulatory investigation|"
+    r"ceo resigned|cfo resigned|misconduct|guidance cut|lowers? guidance|lowered guidance|cuts? outlook)",
     re.IGNORECASE,
 )
 NEGATIVE_RE = re.compile(
     r"(guidance cut|lowers? guidance|lowered guidance|cuts? outlook|lowered outlook|"
-    r"slashes? forecast|sec investigation|doj investigation|accounting restatement|"
-    r"material weakness|major recall|bankruptcy|subpoena|downgrade.*miss|misses? expectations)",
+    r"slashes? forecast|accounting restatement|major recall|bankruptcy|fraud|lawsuit|disruption|plunge)",
     re.IGNORECASE,
 )
 POSITIVE_RE = re.compile(
@@ -53,6 +62,7 @@ def _extract_json_block(raw: str) -> dict[str, Any] | None:
 def _build_prompt(
     ticker: str,
     name: str,
+    sector: str,
     metrics_summary: dict[str, Any],
     filings: list[FilingSummary],
     news: list[dict[str, Any]],
@@ -68,11 +78,11 @@ def _build_prompt(
         for n in news[:10]
     ) or "No news items available."
 
-    return f"""You are a strict institutional equity research analyst.
-Evaluate {ticker} ({name}) using ONLY the financial facts, SEC filing excerpts, and news below.
-Do NOT invent facts or URLs. Every URL you return MUST be copied verbatim from the provided news list (or empty string if none).
+    return f"""You are a strict institutional equity analyst evaluating {ticker} ({name}, Sector: {sector}).
+Use ONLY the financial disclosures, SEC cash-flow breakdown, filing excerpts, and news below.
+NEVER invent reasons or URLs. If disclosures do not explain a debt/cash change, explicitly say "Unexplained in excerpts".
 
-FINANCIAL SUMMARY:
+FINANCIAL SUMMARY & EXACT SEC CASH ALLOCATION:
 {json.dumps(metrics_summary, indent=2)}
 
 SEC FILING EXCERPTS:
@@ -81,25 +91,31 @@ SEC FILING EXCERPTS:
 RECENT NEWS (allowed URLs: {allowed_urls}):
 {news_block}
 
-RULES TO CHECK:
-1. If profit/EPS dipped in any year (see net_income_dip_years / eps_dip_years), approve ONLY if SEC excerpts clearly show reinvestment, CapEx, R&D, or expansion build-out caused it. Otherwise set profit_dip_approved=false.
-2. If total debt increased YoY (debt_increased=true and debt_yoy_change_pct > 2), approve ONLY if SEC excerpts clearly show it funded asset building, factory, data center, capacity expansion, or strategic acquisition. Otherwise set debt_increase_approved=false.
-3. Check for guidance cut or major negative news after earnings (lawsuit, investigation, restatement, guidance cut, weak outlook). If present, set major_negative_news=true or guidance_status="cut".
-4. Pick the strongest positive news/deal URL strictly from the provided list (or latest SEC 8-K URL if appropriate and no news list exists).
-5. Write exactly ONE concise sentence describing the main investment risk.
+CHECK:
+1. Profit/EPS dip: approve ONLY if excerpts clearly attribute it to reinvestment, CapEx, R&D, or expansion.
+2. Debt increase: explain EXACT reason (factory, land, data center, equipment, acquisition, refinancing, buybacks, or operating loss). Set debt_increase_approved=true only when productive/strategic.
+3. Cash change: explain WHERE cash went using the SEC cash-flow allocation (CapEx, acquisitions, buybacks, dividends, debt repayment).
+4. Hard distress check: set bankruptcy_or_fraud_flag=true ONLY if excerpts/news show going-concern warning, bankruptcy, debt default, covenant breach, or confirmed major accounting fraud.
+5. Governance / guidance check: set guidance_status="cut" if guidance was lowered. Mention regulatory investigations, executive turnover, or major misconduct in governance_warning.
+6. Pick the strongest positive news URL strictly from the allowed URLs list.
+7. Write exactly ONE plain-English sentence describing the main business risk.
 
-Return ONLY valid JSON with these exact keys:
+Return ONLY valid JSON:
 {{
   "profit_dip_approved": true,
-  "profit_dip_reason": "No dip in last 5 years OR exact short reason cited from filing",
+  "profit_dip_reason": "",
   "debt_increase_approved": true,
-  "debt_increase_reason": "Debt flat/declining OR exact short reason why debt increased",
+  "debt_increase_reason": "",
+  "cash_change_reason": "",
+  "bankruptcy_or_fraud_flag": false,
+  "bankruptcy_or_fraud_detail": "",
+  "governance_warning": "",
   "guidance_status": "raised | maintained | cut | unknown",
   "major_negative_news": false,
   "negative_news_detail": "",
   "positive_news_headline": "",
   "positive_news_url": "",
-  "main_risk": "One concise line explaining the key risk.",
+  "main_risk": "",
   "confidence": "high | medium | low"
 }}"""
 
@@ -112,10 +128,7 @@ def _call_gemini(prompt: str, api_key: str, model: str, timeout: int = 35) -> tu
 
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.1,
-            "responseMimeType": "application/json",
-        },
+        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
     }
     for m in candidates:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
@@ -149,11 +162,26 @@ def _call_openai(prompt: str, api_key: str, model: str, timeout: int = 35) -> di
         resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
         if resp.status_code != 200:
             return None
-        data = resp.json()
-        text = data["choices"][0]["message"]["content"]
-        return _extract_json_block(text)
+        return _extract_json_block(resp.json()["choices"][0]["message"]["content"])
     except (requests.RequestException, KeyError, IndexError):
         return None
+
+
+def _summarize_cash_allocation(alloc: dict[str, Any] | None) -> str:
+    if not alloc:
+        return "SEC cash-flow breakdown unavailable."
+    parts = []
+    for k, label in (
+        ("capex", "CapEx"),
+        ("acquisitions", "Acquisitions"),
+        ("buybacks", "Buybacks"),
+        ("dividends", "Dividends"),
+        ("debt_repaid", "Debt Repayment"),
+    ):
+        v = alloc.get(k)
+        if v and v > 0:
+            parts.append(f"{label}: ${v/1e9:.2f}B" if v >= 1e9 else f"{label}: ${v/1e6:.0f}M")
+    return "Verified 10-K uses — " + ", ".join(parts) + "." if parts else "No major outflows itemized in XBRL summary."
 
 
 def _heuristic_analyze(
@@ -161,82 +189,65 @@ def _heuristic_analyze(
     filings: list[FilingSummary],
     news: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Deterministic fallback when no AI API key is configured yet."""
     all_filing_text = " ".join(f.excerpt for f in filings)
     all_news_text = " ".join(f"{n.get('headline','')} {n.get('summary','')}" for n in news)
     combined = f"{all_filing_text} {all_news_text}"
 
-    # Profit / EPS dip check
     has_dip = bool(metrics_summary.get("net_income_dip_years") or metrics_summary.get("eps_dip_years"))
     if not has_dip:
-        profit_ok = True
-        profit_reason = "No annual Net Income or EPS dip in the 5-year window."
+        profit_ok, profit_reason = True, "No Net Income or EPS dip in the 5-year window."
     else:
-        capex_up = (metrics_summary.get("capex_yoy_change_pct") or 0) > 10
         m = REINVESTMENT_RE.search(all_filing_text)
-        profit_ok = bool(capex_up or m)
-        if profit_ok:
-            kw = m.group(0) if m else "higher CapEx"
-            profit_reason = f"Minor dip flagged alongside reinvestment signal ('{kw}') — verify exact note with AI key."
-        else:
-            profit_reason = "Profit/EPS dip detected without clear CapEx/reinvestment mention in excerpt."
+        profit_ok = bool((metrics_summary.get("capex_yoy_change_pct") or 0) > 10 or m)
+        profit_reason = (
+            f"Dip accompanied by reinvestment signal ('{m.group(0) if m else 'higher CapEx'}')."
+            if profit_ok
+            else "Unexplained dip — no clear CapEx/reinvestment mention in excerpt."
+        )
 
-    # Debt increase check
-    debt_inc = bool(metrics_summary.get("debt_increased")) and (metrics_summary.get("debt_yoy_change_pct") or 0) > 2.0
+    debt_inc = bool(metrics_summary.get("debt_increased")) and (metrics_summary.get("debt_yoy_change_pct") or 0) > 5.0
     if not debt_inc:
-        debt_ok = True
-        debt_reason = "Total debt remained flat or declined YoY."
+        debt_ok, debt_reason = True, "Total debt remained flat or declined YoY."
     else:
         m = EXPANSION_RE.search(all_filing_text)
         debt_ok = bool(m)
-        if m:
-            debt_reason = f"Debt rose {metrics_summary.get('debt_yoy_change_pct')}% YoY; filing mentions '{m.group(0)}' (heuristic check — add AI key for exact footnote summary)."
-        else:
-            debt_reason = f"Debt rose {metrics_summary.get('debt_yoy_change_pct')}% YoY with no clear expansion keyword in excerpt."
+        debt_reason = (
+            f"Debt rose {metrics_summary.get('debt_yoy_change_pct')}% YoY; filing mentions '{m.group(0)}'."
+            if m
+            else f"Debt rose {metrics_summary.get('debt_yoy_change_pct')}% YoY — unexplained in excerpts."
+        )
 
-    # Negative news / guidance cut check
-    neg_match = NEGATIVE_RE.search(all_news_text)
-    major_neg = bool(neg_match)
-    neg_detail = f"Headline/summary matched risk phrase: '{neg_match.group(0)}'." if neg_match else ""
-    guidance_status = "cut" if (neg_match and "guidance" in neg_match.group(0).lower() or (neg_match and "outlook" in neg_match.group(0).lower())) else "unknown"
-    if guidance_status == "unknown" and re.search(r"raises?\s+guidance|raised\s+outlook", combined, re.IGNORECASE):
-        guidance_status = "raised"
+    fraud_m = FRAUD_DISTRESS_RE.search(combined)
+    gov_m = GOV_WARN_RE.search(all_news_text)
+    neg_m = NEGATIVE_RE.search(all_news_text)
+    guidance = "cut" if (gov_m and ("guidance" in gov_m.group(0).lower() or "outlook" in gov_m.group(0).lower())) else (
+        "raised" if re.search(r"raises?\s+guidance|raised\s+outlook", combined, re.IGNORECASE) else "unknown"
+    )
 
-    # Best positive news pick
-    pos_headline = ""
-    pos_url = ""
+    pos_headline, pos_url = "", ""
     for n in news:
-        text = f"{n.get('headline','')} {n.get('summary','')}"
-        if POSITIVE_RE.search(text) and not NEGATIVE_RE.search(text):
-            pos_headline = n["headline"]
-            pos_url = n["url"]
+        txt = f"{n.get('headline','')} {n.get('summary','')}"
+        if POSITIVE_RE.search(txt) and not NEGATIVE_RE.search(txt):
+            pos_headline, pos_url = n["headline"], n["url"]
             break
     if not pos_url and filings:
-        pos_headline = f"Latest SEC {filings[0].form} filed {filings[0].filing_date}"
-        pos_url = filings[0].url
-
-    # Concise risk line derived from actual metrics
-    risk_parts = []
-    if debt_inc:
-        risk_parts.append(f"Debt increased {metrics_summary.get('debt_yoy_change_pct')}% YoY")
-    dil = metrics_summary.get("share_dilution_cagr_pct")
-    if dil is not None and dil > 0.5:
-        risk_parts.append(f"modest share dilution ({dil}%/yr)")
-    if not risk_parts:
-        risk_parts.append("Valuation/macro multiple compression if growth decelerates")
-    main_risk = "; ".join(risk_parts) + " (heuristic note — add AI key for deeper filing risk)."
+        pos_headline, pos_url = f"Latest SEC {filings[0].form} ({filings[0].filing_date})", filings[0].url
 
     return {
         "profit_dip_approved": profit_ok,
         "profit_dip_reason": profit_reason,
         "debt_increase_approved": debt_ok,
         "debt_increase_reason": debt_reason,
-        "guidance_status": guidance_status,
-        "major_negative_news": major_neg,
-        "negative_news_detail": neg_detail,
+        "cash_change_reason": _summarize_cash_allocation(metrics_summary.get("cash_allocation")),
+        "bankruptcy_or_fraud_flag": bool(fraud_m),
+        "bankruptcy_or_fraud_detail": f"Matched '{fraud_m.group(0)}'" if fraud_m else "",
+        "governance_warning": f"Matched '{gov_m.group(0)}'" if gov_m else "",
+        "guidance_status": guidance,
+        "major_negative_news": bool(neg_m),
+        "negative_news_detail": f"Matched '{neg_m.group(0)}'" if neg_m else "",
         "positive_news_headline": pos_headline,
         "positive_news_url": pos_url,
-        "main_risk": main_risk,
+        "main_risk": "Valuation/macro risk if growth slows (add AI key for filing-specific risk).",
         "confidence": "low",
         "analysis_mode": "heuristic-fallback (no AI key)",
     }
@@ -246,13 +257,13 @@ def analyze_candidate(
     settings: Settings,
     ticker: str,
     name: str,
+    sector: str,
     metrics_summary: dict[str, Any],
     filings: list[FilingSummary],
     news: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Run grounded Gemini/OpenAI analysis when keys exist; otherwise deterministic heuristic."""
     allowed_urls = {n["url"] for n in news if n.get("url")} | {f.url for f in filings if f.url}
-    prompt = _build_prompt(ticker, name, metrics_summary, filings, news)
+    prompt = _build_prompt(ticker, name, sector, metrics_summary, filings, news)
 
     result: dict[str, Any] | None = None
     mode = "heuristic-fallback (no AI key)"
@@ -269,9 +280,10 @@ def analyze_candidate(
     if result is None:
         return _heuristic_analyze(metrics_summary, filings, news)
 
-    # Guard against fabricated URLs
     returned_url = str(result.get("positive_news_url", "")).strip()
     if returned_url and returned_url not in allowed_urls:
         result["positive_news_url"] = news[0]["url"] if news else (filings[0].url if filings else "")
+    if not result.get("cash_change_reason"):
+        result["cash_change_reason"] = _summarize_cash_allocation(metrics_summary.get("cash_allocation"))
     result["analysis_mode"] = mode
     return result

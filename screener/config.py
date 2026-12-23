@@ -23,6 +23,8 @@ class Settings:
     gemini_model: str
     openai_api_key: str
     openai_model: str
+    massive_api_key: str
+    fmp_api_key: str
     telegram_bot_token: str
     telegram_chat_id: str
     smtp_host: str
@@ -58,6 +60,14 @@ class Settings:
         return "heuristic-fallback (no AI key)"
 
     @property
+    def has_massive(self) -> bool:
+        return bool(self.massive_api_key)
+
+    @property
+    def has_fmp(self) -> bool:
+        return bool(self.fmp_api_key)
+
+    @property
     def has_telegram(self) -> bool:
         return bool(self.telegram_bot_token and self.telegram_chat_id)
 
@@ -78,6 +88,8 @@ def load_settings() -> Settings:
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
         openai_api_key=os.getenv("OPENAI_API_KEY", "").strip(),
         openai_model=os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip(),
+        massive_api_key=os.getenv("MASSIVE_API_KEY", "").strip(),
+        fmp_api_key=os.getenv("FMP_API_KEY", "").strip(),
         telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN", "").strip(),
         telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID", "").strip(),
         smtp_host=os.getenv("SMTP_HOST", "smtp.gmail.com").strip(),

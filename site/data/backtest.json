@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-12-23T14:10:02.653714+00:00",
+  "method": "Out-of-sample 2-year forward fundamental backtest (SEC EDGAR 10-K cache, zero look-ahead bias).",
+  "note": "Measures actual forward Revenue growth, EPS growth, and profitability persistence. Historical stock price return vs SPY requires paid/historical price series (e.g., Massive/FMP).",
+  "qualified_group": {
+    "count": 181,
+    "median_2y_rev_growth_pct": 12.1,
+    "median_2y_eps_growth_pct": 13.9,
+    "remained_profitable_pct": 96.1
+  },
+  "rejected_group": {
+    "count": 296,
+    "median_2y_rev_growth_pct": 13.0,
+    "median_2y_eps_growth_pct": 22.8,
+    "remained_profitable_pct": 88.2
+  },
+  "sample_qualified": [
+    {
+      "ticker": "AOS",
+      "sector": "Industrials",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": -0.6,
+      "fwd_2y_eps_pct": 4.3
+    },
+    {
+      "ticker": "ACN",
+      "sector": "Information Technology",
+      "window": "FY2024\u2192FY2026",
+      "fwd_2y_rev_pct": 14.3,
+      "fwd_2y_eps_pct": 18.5
+    },
+    {
+      "ticker": "ADBE",
+      "sector": "Information Technology",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 22.5,
+      "fwd_2y_eps_pct": 41.3
+    },
+    {
+      "ticker": "ALLE",
+      "sector": "Industrials",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 11.4,
+      "fwd_2y_eps_pct": 21.6
+    },
+    {
+      "ticker": "LNT",
+      "sector": "Utilities",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 8.3,
+      "fwd_2y_eps_pct": 12.9
+    },
+    {
+      "ticker": "AEE",
+      "sector": "Utilities",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 17.3,
+      "fwd_2y_eps_pct": 22.1
+    },
+    {
+      "ticker": "AXP",
+      "sector": "Financials",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 11.0,
+      "fwd_2y_eps_pct": 37.2
+    },
+    {
+      "ticker": "AMGN",
+      "sector": "Health Care",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 30.4,
+      "fwd_2y_eps_pct": 13.9
+    },
+    {
+      "ticker": "AON",
+      "sector": "Financials",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 28.4,
+      "fwd_2y_eps_pct": 36.1
+    },
+    {
+      "ticker": "APO",
+      "sector": "Financials",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": -1.8,
+      "fwd_2y_eps_pct": -33.1
+    },
+    {
+      "ticker": "AMAT",
+      "sector": "Information Technology",
+      "window": "FY2024\u2192FY2026",
+      "fwd_2y_rev_pct": 26.8,
+      "fwd_2y_eps_pct": 46.6
+    },
+    {
+      "ticker": "APTV",
+      "sector": "Consumer Discretionary",
+      "window": "FY2023\u2192FY2025",
+      "fwd_2y_rev_pct": 1.7,
+      "fwd_2y_eps_pct": -92.8
+    }
+  ]
+}

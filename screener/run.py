@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from .backtest import run_fundamental_backtest
 from .config import HISTORY_DIR, SITE_DATA_DIR, load_rules, load_settings
 from .engine import run_screener
 from .notify import dispatch_notifications
@@ -78,6 +79,9 @@ def main(argv: list[str] | None = None) -> int:
 
     out_path = save_report(report)
     print(f"Saved dashboard data to {out_path}")
+
+    bt = run_fundamental_backtest()
+    print(f"Updated fundamental backtest: {bt['qualified_group']['count']} qualified vs {bt['rejected_group']['count']} rejected.")
 
     if not args.no_notify:
         notify_status = dispatch_notifications(settings, report)
