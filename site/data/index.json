@@ -11,13 +11,14 @@
         "FIX",
         "DXCM",
         "HWM",
-        "APP",
+        "INCY",
         "MSFT",
         "EME",
         "ISRG",
         "FFIV",
-        "IDXX",
-        "VEEV"
+        "APP",
+        "ISRG",
+        "RL"
       ],
       "finnhub_enabled": true
     },
