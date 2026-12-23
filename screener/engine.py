@@ -718,8 +718,6 @@ def run_screener(
         notices.append("FINNHUB_API_KEY not set — live market cap, P/E, P/S, P/B, PEG, quarterly earnings & news disabled.")
     if not settings.has_ai:
         notices.append("GEMINI_API_KEY not set — filing/debt/cash explanations use keyword heuristics.")
-    if not settings.has_massive:
-        notices.append("Options & 20-day dollar volume: Add optional MASSIVE_API_KEY (free Basic = EOD volume; paid Options add-on = IV/OI/spread).")
 
     report: dict[str, Any] = {
         "schema_version": 2,

@@ -8,9 +8,7 @@
     "fmp_enabled": false,
     "ai_provider": "gemini (gemini-3.5-flash-lite)",
     "earnings_mode": "quarterly",
-    "notices": [
-      "Options & 20-day dollar volume: Add optional MASSIVE_API_KEY (free Basic = EOD volume; paid Options add-on = IV/OI/spread)."
-    ]
+    "notices": []
   },
   "rules_snapshot": {
     "min_market_cap_b": 10.0,
