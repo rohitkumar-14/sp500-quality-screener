@@ -87,7 +87,9 @@ jobs:
             echo "No data changes to commit."
           else
             git commit -m "chore: weekly screener report $(date -u +%Y-%m-%d)"
-            git push
+            BRANCH="${{ github.ref_name }}"
+            git pull --rebase -X theirs origin "$BRANCH"
+            git push origin "HEAD:$BRANCH"
           fi
 
       - name: Upload dashboard artifact for GitHub Pages
