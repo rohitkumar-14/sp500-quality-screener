@@ -282,6 +282,50 @@
           "filing_date": "2026-08-13",
           "url": "https://www.sec.gov/Archives/edgar/data/943819/000094381926000047/rmd-20260630.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-23",
+          "source": "Fintel",
+          "headline": "ResMed Inc. Enters into $2,000,000,000 Senior Unsecured Revolving Credit Facility",
+          "summary": "",
+          "url": "https://finnhub.io/api/news?id=532d6b4f7db62a2061942a9f23f7acd26e7d0124ec41e8c55b044aad5d9bf314"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Benzinga",
+          "headline": "Mizuho Maintains Outperform on ResMed, Lowers Price Target to $255",
+          "summary": "Mizuho  analyst Anthony Petrone   maintains ResMed (NYSE:RMD) with a Outperform and lowers the price target from $270 to $255.",
+          "url": "https://finnhub.io/api/news?id=da68501103c1b3e52799136baa9f5b347a35a4bdc50e23fccd7a713c6e2bbadc"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Yahoo",
+          "headline": "mHealth and Home Monitoring Report: Remote Patient Monitoring Revenues Forecast to Grow from EUR 50.4 Billion (2025) to EUR 91.6 Billion by 2030, Profiling ResMed, Medtronic, Dexcom & Other Key Players",
+          "summary": "Connected home medical monitoring devices are forecast to grow from 92.7 million in 2025 to 159.7 million by 2030, with remote ECG, diabetes management and medication compliance the fastest-growing segments.Dublin, Dec. 21, 2026 (GLOBE NEWSWIRE) -- \"mHealth and Home Monitoring - 13th Edition\" has been added to Research",
+          "url": "https://finnhub.io/api/news?id=014f6bd98c83b2d369c2df6d23edff24e05468a80ccf67f09ce843d8204add14"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "ChartMill",
+          "headline": "S&P 500 Premarket Gainers on December 21, 2026: Vistra, Oracle and Alphabet",
+          "summary": "Premarket gainers among S&P 500 stocks on December 21, 2026 include Vistra, Oracle, both Alphabet share classes and other names rising before the US open.",
+          "url": "https://finnhub.io/api/news?id=a56b091e86d5752be955945e2285883aa73507abf922a135f97716647ab08c70"
+        },
+        {
+          "date": "2026-12-18",
+          "source": "Yahoo",
+          "headline": "3 Healthcare Technology Stocks for an Aging America",
+          "summary": "America is getting older, growing more slowly, and running short of caregivers, which quietly reshapes where money may flow next. Fewer workers and more retirees can pressure Social Security and wages, yet they also push hospitals, clinics, and families to lean harder on healthcare technology and automation. This piece",
+          "url": "https://finnhub.io/api/news?id=bb4cbbbe595cf6f68b28a6f2d15a6dc913969ba8c4d2f08e6c4ebe3a762060d1"
+        },
+        {
+          "date": "2026-12-16",
+          "source": "Yahoo",
+          "headline": "DexCom vs. Medtronic and peers: which medical device stock stands out",
+          "summary": "Investing.com -- Assuming \"best\" means the strongest blend of growth, valuation, profitability, and business durability, DexCom Inc (DXCM) stands out.",
+          "url": "https://finnhub.io/api/news?id=61fbcba212484ef4cbde42a796d0c539c63b8f302c9c3ec31e213d6a7f41ab4a"
+        }
       ]
     },
     {
@@ -536,6 +580,50 @@
           "filing_date": "2026-09-09",
           "url": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000037/intu-20260731.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Intuit (INTU) Stock Could Trade At A Discount After The Mailchimp Sale",
+          "summary": "Intuit has had a rough share price stretch, and the sale of Mailchimp at a much lower price than it originally paid now puts fresh focus on whether the current US$279 stock price lines up with the earnings the business is generating. With the market also watching Intuit's AI push in small-business finance and personal ",
+          "url": "https://finnhub.io/api/news?id=b5a2756a6d673153518be14c5aa3f98b5f96bb6e8f774291ca928e69d90678f8"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Moderna's 700% moonshot and Nvidia's $1.2 trillion free fall are making 2026 the stock market's wildest ride in years",
+          "summary": "Moderna, memory, and cybersecurity stocks soared in 2026, while software, fintech, and crypto names sank.",
+          "url": "https://finnhub.io/api/news?id=30c8e47c3ed70b2f7c1723de3ebe92f122f26dfdddaae64b7ea1347ef1cb5854"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Benzinga",
+          "headline": "Citigroup Maintains Buy on Intuit, Lowers Price Target to $320",
+          "summary": "Citigroup  analyst Steven Enders   maintains Intuit (NASDAQ:INTU) with a Buy and lowers the price target from $343 to $320.",
+          "url": "https://finnhub.io/api/news?id=addbb12d3ef6469c18126f4d1d23201bca3ea4aae10c296ca1e63d7938578776"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Anthropic was 2026's biggest market mover \u2014 and it didn't have a ticker for 10 months: Chart of the Day",
+          "summary": "From the SaaSpocalypse to bitcoin's crash, these were Anthropic's four market moves of 2026.",
+          "url": "https://finnhub.io/api/news?id=d505bfdfb17f3db95910969be18b2ad4f4d54791f626dcb2c4a9ea5c62c4be62"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "What Is The One Risk Every Intuit Investor Should Know?",
+          "summary": "If you own Intuit, the company behind TurboTax, QuickBooks and Credit Karma, the risk worth understanding right now is not in QuickBooks. It sits on the consumer side, where management said on its November 19 call that something was changing faster than it had planned for. With the stock already about 59% below its hig",
+          "url": "https://finnhub.io/api/news?id=b6f38c8e8dac5b5dc421664c2f082523162bac5f2f353b91d0770cc33e07b8dc"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "SeekingAlpha",
+          "headline": "monday.com: My Top Pick In Software",
+          "summary": "monday.com is rated a Strong Buy, as AI-first ARR reached $36 million in Q3, and a $500 million buyback follows an 18% share-count cut.",
+          "url": "https://finnhub.io/api/news?id=6fecfe73a4527cbe310692ddfc5338b641595bb7e773cab4a44159f898cf0d11"
+        }
       ]
     },
     {
@@ -789,6 +877,50 @@
           "form": "10-K",
           "filing_date": "2026-02-19",
           "url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926017530/fix-20251231x10k.htm"
+        }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "3 US Stocks to Watch as Tariffs Push Demand Toward Domestic Manufacturing",
+          "summary": "Trade friction between the U.S. and China is back in the headlines, and this time the focus is squarely on tariffs and global supply chains. That kind of policy noise can punish companies that depend on cross border flows while pushing attention toward businesses tied more closely to U.S. onshoring and domestic manufac",
+          "url": "https://finnhub.io/api/news?id=b7ba317f4d458c20aedafc71b1cdea0ec0614debd8d63f285bb4b4093d0ecc9d"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "AI Data Center Backlog Could Be A Game Changer For Comfort Systems USA Stock",
+          "summary": "Comfort Systems USA has shifted heavily toward technology related customers, with technology driven revenue accounting for roughly 59% of sales and helping support a record US$17.8b backlog tied to complex mechanical and electrical work. The firm has become deeply linked to AI focused data center construction, with rap",
+          "url": "https://finnhub.io/api/news?id=b9b37115aefd15963e6db16e3752f1d296679cbb64b7a04fc16fb2bcbe0b9477"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Are Rising Labor Costs the Next Big Test to Watch for Comfort Systems?",
+          "summary": "Can FIX sustain profitable growth as labor costs rise and workforce availability constrains project capacity?",
+          "url": "https://finnhub.io/api/news?id=a97a69ed88fbf9fd7fab87033e14ecdcc08f74b8516f00ba954599c7e81e10f7"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Comfort Systems (FIX) Turned $10,000 Into $356,660. How Much Did Reinvesting Add?",
+          "summary": "Comfort Systems USA, Inc. (NYSE:FIX) ranks ninth among the 10 Stocks Where Reinvesting Dividends Added Over $15,000 to a $10,000 Investment. Suppose you invested $10,000 in Comfort Systems on December 16, 2016. Your first 12 dividend checks would have totaled just $297.38. Would it have mattered if you kept that money ",
+          "url": "https://finnhub.io/api/news?id=16c6c5f71d4b7bf18b1f268848c62284011458010ccc7787c0acde4a6757a5fb"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "The Fund Remains Confident in Comfort Systems USA (FIX) Despite the Data Center Backlash",
+          "summary": "Parnassus Investments, an investment management firm, released its third-quarter 2026 investor letter for the \u201cParnassus Growth Equity Fund.\u201d The letter can be downloaded here. The Fund (Investor Shares) returned 4.44% (net of fees), outperforming the Russell 1000 Growth Index\u2019s 0.92% gain. Growth stocks faced a mixed ",
+          "url": "https://finnhub.io/api/news?id=dc03cb1d5b7b5af528f773726b04bc6dcd13d850abd9d5be71a77e35ae27009c"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Can AAON's BASX Boom Offset Softer Commercial HVAC Market Demand?",
+          "summary": "Can AAON's BASX data center growth and HVAC share gains offset softer commercial demand and margin pressure?",
+          "url": "https://finnhub.io/api/news?id=078b31fae6a334092d21d74be0d1186b7961e7066c2dc1761edcd8de32f05580"
         }
       ]
     },
@@ -1053,6 +1185,50 @@
           "filing_date": "2026-02-12",
           "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000027/dxcm-20251231.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "A Rough 2026 for This Dividend King Could Set Up a Big Comeback in 2027",
+          "summary": "Abbott trails the market by double digits, yet 54 straight years of dividend hikes keep income investors watching. A pricey acquisition, a cooling diabetes business, and one weak link in the story will decide whether the rebound arrives on schedule.",
+          "url": "https://finnhub.io/api/news?id=a05c16c8a5ecc55ed6f7859cf8f3577297283edaa956e65a43c55862fc58f721"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "A Carmaker, a Hotel Group and a Household Brands Giant Join the Nasdaq-100",
+          "summary": "The Nasdaq-100 started the holiday week with a new lineup. Five companies entered the index before the open on Monday, December 21, as part of the annual reconstitution that Nasdaq announced on December 11. The newcomers are Anthropic, which joined under the index's Fast Entry provisions, General Motors, Hilton, Kimber",
+          "url": "https://finnhub.io/api/news?id=d3d654bea31d0f031beb7b3f3474b6cc27ff65cb38a9fc80ca4ac03f7140a78c"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Yahoo",
+          "headline": "Can DexCom (DXCM) Justify Its Price As Cash Flow Builds?",
+          "summary": "DexCom has seen its share price move in different directions over recent years, and the question now is whether the current valuation lines up with the cash flows the business can realistically produce. With that in mind, the focus turns to what the Discounted Cash Flow (DCF) view of DexCom's future cash generation sug",
+          "url": "https://finnhub.io/api/news?id=de330b7057888830e82f0436735920f3f77ef67621677fa4129223d4d2f74ac8"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Yahoo",
+          "headline": "Sana Biotechnology Soars 29% on FDA Clearance for Type 1 Diabetes Trial: CEO Targets \u201cA Functional Cure\u201d",
+          "summary": "Key TakeawaysSana Biotechnology shares soared 29% after the FDA cleared a Phase 1/2 trial of SC451, a one-time type 1 diabetes cell therapy designed to work without immunosuppression. Investors looked past a $100 million stock sale on the same morning, which nearly doubles Sana\u2019s cash.",
+          "url": "https://finnhub.io/api/news?id=ee4f2b18613da0da148cdee463214f4e64ce80dee6d5a63b15c993a03238e643"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Yahoo",
+          "headline": "mHealth and Home Monitoring Report: Remote Patient Monitoring Revenues Forecast to Grow from EUR 50.4 Billion (2025) to EUR 91.6 Billion by 2030, Profiling ResMed, Medtronic, Dexcom & Other Key Players",
+          "summary": "Connected home medical monitoring devices are forecast to grow from 92.7 million in 2025 to 159.7 million by 2030, with remote ECG, diabetes management and medication compliance the fastest-growing segments.Dublin, Dec. 21, 2026 (GLOBE NEWSWIRE) -- \"mHealth and Home Monitoring - 13th Edition\" has been added to Research",
+          "url": "https://finnhub.io/api/news?id=014f6bd98c83b2d369c2df6d23edff24e05468a80ccf67f09ce843d8204add14"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Yahoo",
+          "headline": "Gilead\u2019s $7.8B Cancer Bet, 3 FDA Deadlines And A New S&P 500 Entrant \u2014 Biotech Stocks To Watch This Week",
+          "summary": "Gilead, Mineralys and Viatris face three FDA decisions during the holiday-shortened trading week after biotech stocks lagged Wall Street\u2019s rally.",
+          "url": "https://finnhub.io/api/news?id=b2d9c82efe9dc6dfc0bb5c9ca514583cb1f6576b398c5e6f869b76b3835befef"
+        }
       ]
     },
     {
@@ -1306,6 +1482,50 @@
           "form": "10-K",
           "filing_date": "2026-02-12",
           "url": "https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm"
+        }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "SeekingAlpha",
+          "headline": "The Highest Quality Dividend Growth Stocks In December 2026",
+          "summary": "Dividend growth stocks: 34 of 765 scored at least 6 on all nine quality factors, down from 37 in June; LRCX alone scored at least 8 on every factor.",
+          "url": "https://finnhub.io/api/news?id=510488a3002899df8457f67f850afd20833016877e40c05975d200532f644fbe"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "ATI vs. HWM: Which Aerospace & Defense Stock Holds the Edge?",
+          "summary": "Jet engine demand is lifting ATI and Howmet, but investors pay less for each dollar of ATI's expected earnings. How do their growth prospects compare?",
+          "url": "https://finnhub.io/api/news?id=85e5cd1899f9845de85843b7a3baa0acfb2e2b808c30b08b638bccd051c1ec8f"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "5 Non-Tech Stocks That Beat Nvidia Over the Last 5 Years",
+          "summary": "A $10,000 investment in the AI chipmaker grew to $46,891 over the five years ended November 30, 2026, with dividends reinvested. A maker of jet engine parts turned the same $10,000 into $79,814 and still finished second. Did November\u2019s selloff make the difference? The chipmaker lost a quarter of its value that month de",
+          "url": "https://finnhub.io/api/news?id=7fa603b91dd61acbe579da1b09a24c81ba15bfad53dc46e73b245fd48925b02d"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Howmet (HWM) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+          "summary": "Howmet (HWM) closed at $243.89 in the latest trading session, marking a -1.06% move from the prior day.",
+          "url": "https://finnhub.io/api/news?id=4ff86f1a85166be4bc0820d09e8d1c95351292562312a2b69b8192745a2dcf8b"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Here's How Much a $1000 Investment in Howmet Made 10 Years Ago Would Be Worth Today",
+          "summary": "Why investing for the long run, especially if you buy certain popular stocks, could reap huge rewards.",
+          "url": "https://finnhub.io/api/news?id=009d56f5163d496d23c1f362be7c7d35ba72322fe65a64afab26295c03c5df61"
+        },
+        {
+          "date": "2026-12-19",
+          "source": "Yahoo",
+          "headline": "Boeing and Airbus Can\u2019t Build Planes Without These Dividend Growers. Retirees Should Look at Them for 2027",
+          "summary": "Yields under 0.25% look like a joke until you see what funds them. Three aerospace suppliers pay out a sliver of earnings while the planes keep flying, but one carries a valuation risk that could sting income investors.",
+          "url": "https://finnhub.io/api/news?id=92d431a45465fa2413f2e3d47ade2bdbfe6a84253e3a6c67cbca0339ebb702fe"
         }
       ]
     },
@@ -1587,6 +1807,50 @@
           "filing_date": "2026-02-10",
           "url": "https://www.sec.gov/Archives/edgar/data/879169/000087916926000010/incy-20251231.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Incyte Japan Announces Approval of Niktimvo\u00ae (axatilimab) for the Treatment of Chronic Graft-Versus-Host Disease (GVHD)",
+          "summary": "TOKYO, December 24, 2026--Incyte Japan Announces Approval of Niktimvo\u00ae (axatilimab) for the Treatment of Chronic Graft-Versus-Host Disease (GVHD)",
+          "url": "https://finnhub.io/api/news?id=6576af464eff0c4afc8efbeac225ecb275f36784ba3548178d7efdb5de87ce10"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Safety debate overshadows Cullinan data; FDA begins review of Merck, Moderna vaccine",
+          "summary": "The appearance of a severe neurological side effect in an immune drug study spooked investors. Elsewhere, Regeneron showcased a Soliris competitor and an Incyte reported mixed outcomes in two skin disease trials.",
+          "url": "https://finnhub.io/api/news?id=5bd3c4fc8938a87248c022af0563e0afd9f01f03344361021137501d615e9de6"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Is Incyte\u2019s Stock Outperforming the S&P 500?",
+          "summary": "Incyte has outperformed the S&P 500 over the past year, while Wall Street analysts maintain a moderately bullish outlook on the stock\u2019s future prospects.",
+          "url": "https://finnhub.io/api/news?id=1f5671e0de8eb6f363dea01480cd5d852b9561a5b8ef99f6cbefd60badd0b989"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "INCY Posts Mixed Phase III Hidradenitis Suppurativa Data for Opzelura",
+          "summary": "Incyte's Opzelura posts mixed phase III hidradenitis suppurativa results, with one study meeting its goal and pooled data showing meaningful benefits.",
+          "url": "https://finnhub.io/api/news?id=507c296c85d693df76605908b136b8bfcc0f89b4f98cb80e8df62ac7bd4fbd1d"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Incyte to Present at Upcoming Investor Conference",
+          "summary": "WILMINGTON, Del., December 22, 2026--Incyte (Nasdaq:INCY) announced today that it will present at the 45th Annual J.P. Morgan Healthcare Conference on Monday, January 11, 2027 at 1:30 p.m. PT (4:30 p.m. ET).",
+          "url": "https://finnhub.io/api/news?id=e434741474e8d1b6417efbdd12eeec5ccf0e58a821827b16830b62b454cf4b32"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Benzinga",
+          "headline": "Truist Securities Maintains Hold on Incyte, Raises Price Target to $122",
+          "summary": "Truist Securities  analyst Srikripa Devarakonda   maintains Incyte (NASDAQ:INCY) with a Hold and raises the price target from $115 to $122.",
+          "url": "https://finnhub.io/api/news?id=7da9c59ad2b07f9dc8c1d72b169e7aff95c2221818667a5f5c3e25e9b7f1aaf8"
+        }
       ]
     },
     {
@@ -1848,6 +2112,50 @@
           "filing_date": "2026-07-29",
           "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "I Own Nvidia and Alphabet. Here's What It Would Take for Me to Buy Microsoft Stock in 2027.",
+          "summary": "Microsoft is one of the most compelling long-term AI investment opportunities, but I'm waiting for the right price.",
+          "url": "https://finnhub.io/api/news?id=eefecad4c67706483c26291156e9959658342a3619003c6ccc90fdbc04846354"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Sam Altman Wants a Federal Agency to Cap How Smart AI Can Get",
+          "summary": "Sam Altman now says a federal agency should limit how smart AI can get, a sharp turn from his earlier stances. Microsoft earns billions from OpenAI, but Oracle and SoftBank may have even more riding on the outcome.",
+          "url": "https://finnhub.io/api/news?id=32dc302bc568eae82ca48e434015c62fdd73b7320d54d730c70d9e4be570bb91"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Microsoft (MSFT) Rents US Data Center AI Capacity To Chinese Firms",
+          "summary": "Microsoft (NasdaqGS:MSFT) is renting large-scale AI computing from U.S. data centers to Chinese firms despite ongoing export controls. The company has been asked to join a new U.S. backed consortium focused on countering Chinese AI infrastructure investments in other countries. A Microsoft backed AI chip startup has wa",
+          "url": "https://finnhub.io/api/news?id=e6b318c2ac3d87c1c28b72d987db4d1f7a8079cb1979fe8f8e165c6891b676f2"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
+          "summary": "Yahoo Finance Executive Editor Brian Sozzi lays out three things that the Magnificent Seven needs in 2027 to turn it around after badly lagging the equal-weight S&P 500 in the fourth quarter.",
+          "url": "https://finnhub.io/api/news?id=a291882dc88dec0ae102ece48672c1506ffd97e76583386387ee0aaa2c032fc0"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "AI picks 3 stocks to buy for 2027 and not touch for the rest of the year",
+          "summary": "Investing.com -- Here are three names from a screen of large US companies. The screen required market cap above $100B, positive Fair Value upside, beta below 1.3 and 5-year revenue CAGR above 8%. No one can promise \"don\u2019t touch it\" through 2027, but these three combine durable growth, strong balance sheets and differen",
+          "url": "https://finnhub.io/api/news?id=fd7e05c813330e26268ac315f9fccf47b424cbf155cf34ccd89c3b89ab69e455"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+          "summary": "Apple is about to log another big win.",
+          "url": "https://finnhub.io/api/news?id=4dc5595eb18e6d99d6d39201f6152f1f9f06f7b11665cab1b64ed7b6da87a84b"
+        }
       ]
     },
     {
@@ -2102,6 +2410,50 @@
           "filing_date": "2026-02-26",
           "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Are Construction Stocks Lagging  EMCOR Group (EME) This Year?",
+          "summary": "Here is how Emcor Group (EME) and M-tron Industries, Inc. (MPTI) have performed compared to their sector so far this year.",
+          "url": "https://finnhub.io/api/news?id=666cd133e2351923bbc61f9214201125c2ff8956037a48e9ea801c41f01c4f26"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "SeekingAlpha",
+          "headline": "The Highest Quality Dividend Growth Stocks In December 2026",
+          "summary": "Dividend growth stocks: 34 of 765 scored at least 6 on all nine quality factors, down from 37 in June; LRCX alone scored at least 8 on every factor.",
+          "url": "https://finnhub.io/api/news?id=510488a3002899df8457f67f850afd20833016877e40c05975d200532f644fbe"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Can EMCOR Turn $797M in Quarterly Cash Flow Into Shareholder Value?",
+          "summary": "EME's $797 million in quarterly operating cash flow is fueling buybacks and growth investments as its backlog and 2026 outlook rise.",
+          "url": "https://finnhub.io/api/news?id=5dcf33a8b3fcc753100cbcbc944c261fbff9f3cf99fd9040d1e8b6667912a629"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Is Comfort Systems Stock Increasing Your Market Risk?",
+          "summary": "If you own Comfort Systems USA, the contractor that installs heating, air conditioning and electrical systems in commercial, industrial and institutional buildings, you probably hold funds that follow the stock market as well. What matters for the rest of your money is whether this one stock adds to the swings in those",
+          "url": "https://finnhub.io/api/news?id=44cded1563a53c8e608370cb26165706a29487425af973ce5ecc2aa8f88687bf"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Quanta vs. EMCOR: Which Infrastructure Stock Is a Better Buy for 2027?",
+          "summary": "PWR and EME target 2027 growth as power and data center spending rises, with backlog strength and valuation shaping their investment cases.",
+          "url": "https://finnhub.io/api/news?id=fa12e7839529e8fc52e8193f0cace8b4dc13d55f859b57aa88e9e5e41e057d68"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Can Delayed Pipeline Projects Support MasTec's Revenue Growth in 2027?",
+          "summary": "MTZ's delayed pipeline work shifts into 2027, with rising backlog supporting growth prospects after permitting setbacks squeezed margins.",
+          "url": "https://finnhub.io/api/news?id=065bf6cf9afdf9cef0abcf6f304caa94630bb3163a1c61b74f9517653c209fd6"
+        }
       ]
     },
     {
@@ -2355,6 +2707,50 @@
           "form": "10-Q",
           "filing_date": "2026-08-06",
           "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000067/ffiv-20260630.htm"
+        }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Is Cisco Stock Riskier Than Its Run Suggests?",
+          "summary": "Cisco Systems stock has returned about 70% over the past year, dividends included, against about 8% for the S&P 500, and on Tuesday it closed just below its highest close of that year. Cisco's fastest-growing product line sells to a few very large buyers, and the company itself has said they won't order at a steady pac",
+          "url": "https://finnhub.io/api/news?id=31671cbb59843e52ba7bfda58f7df46f12f4311a6ed2965a87f87652e653fbf1"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Arista Tops William Blair\u2019s List of Winners in the Race to Protect Data Centers From Quantum Attacks",
+          "summary": "Key TakeawaysWilliam Blair listed Arista Networks first among five potential winners as data centers move to quantum-resistant encryption, alongside Cisco, F5, Rambus and Lattice Semiconductor. The stronger case for Arista is its AI growth, and a quantum upgrade cycle would be a bonus on top.",
+          "url": "https://finnhub.io/api/news?id=91da354c2ff2b0fe76e2d1680a27be630ab68bf536e96a22364ac093371d1f23"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Benzinga",
+          "headline": "The Information Reports Startup Benchmark Shows DeepSeek, Other Open-Weight Models Can Break Into Some Web Apps In Less Than Five Minutes",
+          "summary": "https://www.theinformation.com/newsletters/ai-agenda/openais-device-bet-risks-becoming-costly-distraction",
+          "url": "https://finnhub.io/api/news?id=4449fce132b094af466fef0f2e3a6e793849d3e66445aefb5fac16c03b92f64a"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "SeekingAlpha",
+          "headline": "F5: Strong Recovery Pushed Its Shares Over Their Fair Value",
+          "summary": "The bear case on F5: FY26 revenue rose 11% to $3.42 billion, but higher investment weighed on margins, and shares are priced for near-perfect execution.",
+          "url": "https://finnhub.io/api/news?id=67888c639aecdab8ce838494fcc44f08d11a2cc2826d9199461a31315f73c6b7"
+        },
+        {
+          "date": "2026-12-19",
+          "source": "Yahoo",
+          "headline": "Did Margin Gains Just Shift F5's (FFIV) Stock Narrative?",
+          "summary": "F5 reported that its share price gain over the past several years has aligned more with wider profit margins and reduced share count than with roughly 31% sales growth, with management now tying current revenue guidance to rising security threats, multi cloud complexity and AI driven demand. The company\u2019s own breakdown",
+          "url": "https://finnhub.io/api/news?id=ed555937adf5405cbcb9b6d69f006f444c54e829135d7fa769bdc6fc7ca06787"
+        },
+        {
+          "date": "2026-12-18",
+          "source": "ChartMill",
+          "headline": "S&P 500 Top Movers Today: Darden and Charter Lead Gainers, Sandisk and Micron Lead Losers",
+          "summary": "S&P 500 top movers today: Darden rose 7.19% and Charter gained 6.93%, while Sandisk fell 8.58% and Micron dropped 7.8% among the index's sharpest moves.",
+          "url": "https://finnhub.io/api/news?id=30c9ea60ea5664782b2d4996bf08e886fdb4c115ea52b436a9d5549b708eb5e3"
         }
       ]
     },
@@ -2649,6 +3045,50 @@
           "filing_date": "2026-02-19",
           "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm"
         }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "AppLovin (APP) Stock Gets Fair Value Bump As Analysts Rework Their View",
+          "summary": "AppLovin\u2019s fair value estimate in the model has shifted from about US$464 to about US$491, giving readers a fresh reference point for how analysts are framing the stock today. This adjustment sits alongside updated commentary from both short sellers and other analysts, which helps explain how different views are being ",
+          "url": "https://finnhub.io/api/news?id=4355a22dc396a24f718c781ace6639a4589c32bea7b475e244b85a83d08912bc"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Citi\u2019s Top US Interactive Media & Entertainment Stock Picks",
+          "summary": "Investing.com -- Citi has updated its stock rankings for the US Interactive Media & Entertainment sector, naming Fox as its top pick while also highlighting Unity and AppLovin as strong opportunities. Here is a look at the top three ranked stocks according to Citi.",
+          "url": "https://finnhub.io/api/news?id=6dca989ea2a8eea2376b84d24d58d695fe67a75392565a4aad6afb80553cfbca"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Should You Trim Or Add To Your AppLovin Position?",
+          "summary": "AppLovin stock is down about a third over the past year, even though the company grew its sales 58% over the four quarters to September. Buyers get a business that grows fast and keeps most of its sales as profit, but they pay far more for that profit than for the market's, and they take on a stock that swings hard. So",
+          "url": "https://finnhub.io/api/news?id=f8394f4eca57ff29aeb42f0f3a2cc3f25bb7669976881d9cf3d889a8e872a15c"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "AppLovin to Acquire Criteo in $1.5 Billion All-Cash Deal",
+          "summary": "The advertising technology company expands its global reach and targets new opportunities in Europe.",
+          "url": "https://finnhub.io/api/news?id=abe24d3f3221a7b10f5e7be3e3029d0940ea20d85d8a5d809ff718e7c154c4bd"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "AppLovin Just Gained 15% in a Week After Its Criteo Bid: Take Profits, or Buy More?",
+          "summary": "Key TakeawaysAppLovin stock is up 15% in the past week after a $1. 5 billion cash offer for Criteo, though a broad rally also lifted The Trade Desk and Unity Software.",
+          "url": "https://finnhub.io/api/news?id=f34d1a49450bf554a42cf0e425c084b5aa86d9f1fa6cb54aff4c3bf681933ec4"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "5 Stocks That Turned $100 a Month Into Over $30,000 in 5 Years",
+          "summary": "Of the five stocks that turned $100 a month into more than $30,000 in five years, the winner may have been the hardest to keep buying. A year into the plan, the first $1,200 you\u2019d invested was worth just $188. Would you have put in the next $100? After 12 monthly purchases, you owned about [\u2026]",
+          "url": "https://finnhub.io/api/news?id=87775d0186a04b0610977c4dcad3639016c595cbb6a53e9386098cec29fab65f"
+        }
       ]
     },
     {
@@ -2911,6 +3351,50 @@
           "form": "10-K",
           "filing_date": "2026-03-20",
           "url": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm"
+        }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Compass Pathways' COMP360 NDA Wins FDA Acceptance for Priority Review",
+          "summary": "CMPS' COMP360 NDA earns FDA Priority Review, bringing the TRD therapy closer to a decision while approval and DEA rescheduling remain key.",
+          "url": "https://finnhub.io/api/news?id=337e8e70eb9cad41db97437e50e7c3cb652ebecf9bf1a2915cf2e356dd953c7d"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Germany Service Robotics Market Forecast 2026-2034 | AI Automation and Labor Gaps Fuel 35% CAGR and a $28.15 Billion Opportunity",
+          "summary": "Featuring Competitive Analysis of Key Players - KUKA, iRobot Corporation, Intuitive Surgical, Panasonic Corporation, Fanuc, ABB, and Stryker CorporationDublin, Dec. 23, 2026 (GLOBE NEWSWIRE) -- \"Germany Service Robotics Market Forecast 2026-2034\" has been added to ResearchAndMarkets.com's offering. The report projects ",
+          "url": "https://finnhub.io/api/news?id=373e841fd51ed3077929f6ad1632ae6de7b8a67ea95150ac2fc0920fe2aa5f4f"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Here is What to Know Beyond Why Intuitive Surgical, Inc. (ISRG) is a Trending Stock",
+          "summary": "Intuitive Surgical (ISRG) has received quite a bit of attention from Zacks.com users lately. Therefore, it is wise to be aware of the facts that can impact the stock's prospects.",
+          "url": "https://finnhub.io/api/news?id=25ecd5da121627c6ae36af9bd07035a414b332412a04a322b3413c6044c59f63"
+        },
+        {
+          "date": "2026-12-22",
+          "source": "Yahoo",
+          "headline": "Intuitive Surgical vs. Zimmer Biomet: Which Robotics Stock Wins?",
+          "summary": "ISRG's faster growth and recurring revenues give it an edge over ZBH, though the two robotics leaders offer distinct investment cases.",
+          "url": "https://finnhub.io/api/news?id=020eb6573dd8dead9645cde5c7cbd9064e37962033d1d660b6c64389b0fe318e"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "ChartMill",
+          "headline": "Robotics Stocks\u2019 Narrow Rebound Faces NVDA Earnings Test and a Quality Check",
+          "summary": "Robotics and automation stocks bounce, but gains are selective. NVDA earnings and quality names like TER, CGNX, ROK and ISRG will test the recovery.",
+          "url": "https://finnhub.io/api/news?id=e970a6f4902c4f62d7ad2a2bd176c2e3feb7ce379a78750a089c2395bfaaafcd"
+        },
+        {
+          "date": "2026-12-21",
+          "source": "Yahoo",
+          "headline": "ISRG Invests in AI and Digital Surgery: Can It Boost Revenues?",
+          "summary": "Intuitive Surgical is investing in AI, visualization and Ion programs to expand its robotic surgery ecosystem. Adoption and regulatory progress will shape its revenue potential.",
+          "url": "https://finnhub.io/api/news?id=26623e0b2505d146d10b201d40400d53196f64e40e956218996dfbaab3879078"
         }
       ]
     },
@@ -3179,6 +3663,50 @@
           "form": "10-K",
           "filing_date": "2026-05-21",
           "url": "https://www.sec.gov/Archives/edgar/data/1037038/000162828026037074/rl-20260328.htm"
+        }
+      ],
+      "recent_news": [
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "Why Is Ralph Lauren (RL) Expanding Its Womenswear Reach In Europe?",
+          "summary": "Ralph Lauren (NYSE:RL) is joining Vitkac\u2019s luxury line-up with its womenswear collection added to the retailer\u2019s portfolio. The tie-up brings Ralph Lauren womenswear into Vitkac\u2019s curated mix of top-end designer labels for European shoppers. The move extends Ralph Lauren\u2019s reach in Europe through Vitkac\u2019s distribution ",
+          "url": "https://finnhub.io/api/news?id=dc866ae2024372c1a7dcdf29daf3ddfbd6e33ccc7a513a7915aa80f5a88919a3"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "SeekingAlpha",
+          "headline": "The Highest Quality Dividend Growth Stocks In December 2026",
+          "summary": "Dividend growth stocks: 34 of 765 scored at least 6 on all nine quality factors, down from 37 in June; LRCX alone scored at least 8 on every factor.",
+          "url": "https://finnhub.io/api/news?id=510488a3002899df8457f67f850afd20833016877e40c05975d200532f644fbe"
+        },
+        {
+          "date": "2026-12-24",
+          "source": "Yahoo",
+          "headline": "The Zacks Analyst Blog Highlights Abercrombie & Fitch, Ralph Lauren, Wolverine, Wide and Crocs",
+          "summary": "Abercrombie & Fitch, Ralph Lauren, Wolverine, Wide and Crocs are included in this Analyst Blog.",
+          "url": "https://finnhub.io/api/news?id=d8e6800533b451eb90946e1613767290742b056eac9e09ccc382a8075663a427"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "Is Nike Stock Still Worth Holding?",
+          "summary": "Many people who own Nike have held it for years, some since they earned the shares at work. Today the share price is about $33, roughly half of what it was in mid-January. We think Nike is still a good company, but waiting on it has cost owners a lot. That cost matters most if you will soon live on this money.",
+          "url": "https://finnhub.io/api/news?id=0d6019eeaf09d1626dac71cf3f65a5215325b43a033cd2e17d4fc17051e70abe"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "4 Apparel & Footwear Stocks to Purchase for Growth in 2027",
+          "summary": "Abercrombie, Ralph Lauren, Wolverine and Crocs offer compelling growth opportunities for 2027, led by brand strength, innovation and operational improvements.",
+          "url": "https://finnhub.io/api/news?id=a433318366e63e651916b8f11e52dca9e766fb6773320b89baedc43df15f40ec"
+        },
+        {
+          "date": "2026-12-23",
+          "source": "Yahoo",
+          "headline": "How Is Ralph Lauren's Stock Performance Compared to Other Consumer Cyclical Stocks",
+          "summary": "Ralph Lauren has outperformed other consumer cyclical stocks over the past year, and analysts remain highly optimistic about it.",
+          "url": "https://finnhub.io/api/news?id=b5428bc00a56f1d435e1c51c2e9d0c14469f5178e86eb247ea0a27446c2eafbd"
         }
       ]
     }

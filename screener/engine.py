@@ -307,6 +307,7 @@ def _format_company_record(
         "warnings": warnings,
         "earnings": (live or {}).get("earnings"),
         "notes": ai or {},
+        "recent_news": ((live or {}).get("news") or [])[:6],
         "filings": filings,
     }
 

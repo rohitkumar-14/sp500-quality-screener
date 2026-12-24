@@ -139,47 +139,105 @@
       ? `Latest Quarter (${esc(e.date)}): EPS ${e.eps_actual ?? "—"} vs est ${e.eps_estimate ?? "—"} (${e.eps_beat ? "BEAT" : e.eps_beat === false ? "MISS" : "N/A"})${e.quarters_checked ? ` · ${e.beats_last_4q}/${e.quarters_checked} beats last 4Q` : ""}`
       : "Quarterly earnings require FINNHUB_API_KEY.";
 
-    return `<div class="detail-grid">
+    const stockLabel = `${esc(p.ticker)} · ${esc(p.name)}`;
+    const fvUpBadge = (fv.upside_pct !== null && fv.upside_pct !== undefined)
+      ? `<span class="badge ${fv.upside_pct >= 15 ? "badge-pos" : fv.upside_pct <= -15 ? "badge-neg" : "badge-warn"}">${fv.upside_pct >= 0 ? "+" : ""}${fv.upside_pct}%</span>`
+      : "";
+
+    const detailHeader = `
+      <div class="detail-header">
+        <div class="detail-header-left">
+          <span class="ticker-pill mono">${esc(p.ticker)}</span>
+          <div>
+            <div class="detail-company">${esc(p.name)}</div>
+            <div class="detail-sub">${esc(p.industry_group || p.sector)}${p.sub_industry ? ` · ${esc(p.sub_industry)}` : ""} · ${esc(p.reporting_period || "")}</div>
+          </div>
+        </div>
+        <div class="detail-header-stats">
+          <span class="badge badge-muted">Quality ${fmtNum(getQualityScore(p), "/100", 0)}</span>
+          <span class="badge badge-muted">Valuation ${getValScore(p) !== null ? fmtNum(getValScore(p), "/100", 0) : "N/A"}</span>
+          ${fv.fair_value_usd ? `<span class="badge badge-muted mono">Fair Value ${fmtPrice(fv.fair_value_usd)}</span>${fvUpBadge}` : ""}
+        </div>
+      </div>`;
+
+    const allNews = Array.isArray(p.recent_news) ? p.recent_news : [];
+    const posUrlNorm = safeUrl(n.positive_news_url);
+    const newsItemsHtml = [];
+
+    if (n.positive_news_headline) {
+      const cardTag = posUrlNorm ? `a href="${posUrlNorm}" target="_blank" rel="noopener noreferrer"` : "div";
+      const closeTag = posUrlNorm ? "a" : "div";
+      newsItemsHtml.push(`
+        <${cardTag} class="news-card featured">
+          <div class="news-meta"><span class="badge badge-pos">Top Catalyst</span><span>${esc(p.ticker)}</span>${posUrlNorm ? "<span>Read ↗</span>" : ""}</div>
+          <div class="news-headline">${esc(n.positive_news_headline)}</div>
+        </${closeTag}>`);
+    }
+
+    allNews.forEach((item) => {
+      const u = safeUrl(item.url);
+      if (!u || (posUrlNorm && u === posUrlNorm)) return;
+      newsItemsHtml.push(`
+        <a class="news-card" href="${u}" target="_blank" rel="noopener noreferrer">
+          <div class="news-meta">
+            ${item.source ? `<span class="badge badge-muted">${esc(item.source)}</span>` : ""}
+            ${item.date ? `<span class="mono">${esc(item.date)}</span>` : ""}
+            <span>↗</span>
+          </div>
+          <div class="news-headline">${esc(item.headline)}</div>
+          ${item.summary ? `<div class="news-summary">${esc(item.summary.slice(0, 170))}${item.summary.length > 170 ? "..." : ""}</div>` : ""}
+        </a>`);
+    });
+
+    const newsFeedHtml = newsItemsHtml.length
+      ? `<div class="news-feed">${newsItemsHtml.slice(0, 6).join("")}</div>`
+      : `<div style="font-size:12px;color:var(--text-muted)">No recent news headlines found for ${esc(p.ticker)}.</div>`;
+
+    return `${detailHeader}<div class="detail-grid">
       <div>
         <div class="sub-card">
-          <h3>5-Year Financial History · ${esc(p.reporting_period || "")}</h3>
+          <h3><span>5-Year Financial History</span><span class="card-ticker-tag mono">${stockLabel}</span></h3>
           ${charts}
           <div class="table-scroll"><table class="mini-table">
             <thead><tr><th>FY</th><th>Sales</th><th>Gross Mgn</th><th>Op Mgn</th><th>Net Mgn</th><th>EPS</th><th>FCF</th><th>Debt</th><th>Cash</th></tr></thead>
             <tbody>${yrRows}</tbody>
           </table></div>
           <div class="link-row">
-            ${newsUrl ? `<a class="pill-link" href="${newsUrl}" target="_blank" rel="noopener noreferrer">Positive News ↗</a>` : ""}
             ${filingLinks}
           </div>
           <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">Sources: ${(p.data_sources || ["SEC EDGAR"]).map(esc).join(" · ")}</div>
         </div>
 
         <div class="sub-card">
-          <h3>Exact 10-K Cash &amp; Capital Allocation (Where Money Went)</h3>
+          <h3><span>Exact 10-K Cash &amp; Capital Allocation</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
           ${renderAllocBars(p.cash_allocation)}
+        </div>
+
+        <div class="sub-card">
+          <h3><span>Major News &amp; Headlines</span><span class="card-ticker-tag mono">${stockLabel}</span></h3>
+          ${newsFeedHtml}
         </div>
       </div>
 
       <div>
         <div class="sub-card">
-          <h3>Estimated Fair Value · ${esc(fv.status || "Model")}</h3>
+          <h3><span>Estimated Fair Value · ${esc(fv.status || "Model")}</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
           <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="mono" style="font-size:24px;font-weight:700;color:var(--accent)">${fmtPrice(fv.fair_value_usd)}</span>
+            <span class="mono" style="font-size:26px;font-weight:700;color:var(--accent)">${fmtPrice(fv.fair_value_usd)}</span>
             <span style="font-size:12.5px;color:var(--text-muted)">vs price <strong class="mono">${fmtPrice(fv.current_price_usd)}</strong></span>
-            ${fv.upside_pct !== null && fv.upside_pct !== undefined ? `<span class="badge ${fv.upside_pct >= 15 ? "badge-pos" : fv.upside_pct <= -15 ? "badge-neg" : "badge-warn"}">${fv.upside_pct >= 0 ? "+" : ""}${fv.upside_pct}%</span>` : ""}
+            ${fvUpBadge}
           </div>
           <div style="font-size:11.5px;color:var(--text-muted)">Method: ${esc(fv.method || "N/A")}${fvAssump ? ` · ${esc(fvAssump)}` : ""}</div>
         </div>
 
         <div class="sub-card">
-          <h3>Valuation &amp; Health Ratios (vs Sector Median)</h3>
+          <h3><span>Valuation &amp; Health Ratios (vs Sector Median)</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
           <div class="ratios-grid">${ratioBoxes}</div>
           <div style="font-size:11px;color:var(--text-muted)">Forward P/E: ${esc(r.forward_pe ?? "Requires paid FMP / consensus API")}</div>
         </div>
 
         <div class="sub-card">
-          <h3>Stock &amp; Options Liquidity (Shown Separately)</h3>
+          <h3><span>Stock &amp; Options Liquidity (Separate)</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
           <div class="ratios-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
             <div class="ratio-box"><div class="r-label">20D Avg $ Volume</div><div class="r-val mono">${fmtMoney(liqS.avg_daily_dollar_volume_usd)}</div><div class="r-peer">${esc(liqS.note || liqS.source || "")}</div></div>
             <div class="ratio-box"><div class="r-label">Options Tier</div><div class="r-val">${esc(liqO.liquidity_tier || "Key Required")}</div><div class="r-peer">${liqO.avg_iv_pct ? `IV ${liqO.avg_iv_pct}% · Spread ${liqO.avg_bid_ask_spread_pct ?? "—"}%` : esc(liqO.note || "")}</div></div>
@@ -187,14 +245,13 @@
         </div>
 
         <div class="sub-card">
-          <h3>Filing Reasons, Earnings &amp; Risk</h3>
+          <h3><span>Filing Reasons, Earnings &amp; Risk</span><span class="card-ticker-tag mono">${stockLabel}</span></h3>
           <div class="note-list">
-            <div class="note-item"><strong>Profit / EPS Dip Note</strong>${esc(n.profit_dip_reason || "No dip.")}</div>
-            <div class="note-item"><strong>Debt Change Reason</strong>${esc(n.debt_increase_reason || "Debt flat/declining.")}</div>
-            <div class="note-item"><strong>Cash Change Summary</strong>${esc(n.cash_change_reason || "See SEC cash allocation bars.")}</div>
-            <div class="note-item"><strong>Quarterly Earnings</strong>${earnTxt}</div>
-            ${n.positive_news_headline ? `<div class="note-item"><strong>Positive Catalyst</strong>${esc(n.positive_news_headline)}</div>` : ""}
-            <div class="note-item risk"><strong>Main Risk (1-Line)</strong>${esc(n.main_risk || "—")}</div>
+            <div class="note-item"><strong>Profit / EPS Dip Note (${esc(p.ticker)})</strong>${esc(n.profit_dip_reason || "No dip.")}</div>
+            <div class="note-item"><strong>Debt Change Reason (${esc(p.ticker)})</strong>${esc(n.debt_increase_reason || "Debt flat/declining.")}</div>
+            <div class="note-item"><strong>Cash Change Summary (${esc(p.ticker)})</strong>${esc(n.cash_change_reason || "See SEC cash allocation bars.")}</div>
+            <div class="note-item"><strong>Quarterly Earnings (${esc(p.ticker)})</strong>${earnTxt}</div>
+            <div class="note-item risk"><strong>Main Risk — ${esc(p.ticker)} (1-Line)</strong>${esc(n.main_risk || "—")}</div>
           </div>
         </div>
       </div>
@@ -216,7 +273,7 @@
       const vScore = getValScore(p);
       const vCol = vScore >= 65 ? "var(--positive)" : (vScore >= 45 ? "var(--warning)" : "var(--danger)");
       return `
-        <tr class="pick-row" data-ticker="${esc(p.ticker)}">
+        <tr class="pick-row${open ? " is-open" : ""}" data-ticker="${esc(p.ticker)}">
           <td><button class="expand-btn" type="button">${open ? "−" : "+"}</button></td>
           <td class="stock-cell"><div class="ticker">${esc(p.ticker)}</div><div class="name">${esc(p.name)} · ${esc(p.industry_group || p.sector)}</div></td>
           <td>${scoreBar(getQualityScore(p), qCol)}</td>
