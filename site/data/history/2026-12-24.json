@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "run_date": "2026-12-24",
-  "generated_at_utc": "2026-12-24T17:26:44.654882+00:00",
+  "generated_at_utc": "2026-12-24T17:49:29.872044+00:00",
   "index": "S&P 500",
   "mode": {
     "finnhub_enabled": true,
@@ -47,14 +47,14 @@
       ],
       "scores": {
         "quality": 97.5,
-        "valuation": 78.1
+        "valuation": 78.2
       },
       "market_cap_usd": 33587501750.0,
       "market_cap_source": "finnhub-live",
       "fair_value": {
         "fair_value_usd": 247.52,
-        "current_price_usd": 243.23,
-        "upside_pct": 1.8,
+        "current_price_usd": 242.8,
+        "upside_pct": 1.9,
         "status": "Fairly Valued",
         "method": "5Y 2-Stage DCF (SEC FCF)",
         "assumptions": {
@@ -252,19 +252,19 @@
       },
       "notes": {
         "profit_dip_approved": true,
-        "profit_dip_reason": "No net income or EPS dips were reported; CAGRs are positive at 18.24% and 18.44% respectively.",
-        "debt_increase_approved": false,
+        "profit_dip_reason": "No net income or EPS dips were reported, with both metrics exhibiting strong historical CAGRs of 18.24% and 18.44% respectively.",
+        "debt_increase_approved": true,
         "debt_increase_reason": "Unexplained in excerpts",
-        "cash_change_reason": "Operating cash flow of $1,805,829,000 funded capital expenditures of $156,285,000, strategic acquisitions of $350,724,000, share repurchases of $700,037,000, dividend payments of $349,662,000, and debt repayment of $10,000,000, resulting in a 21.48% increase in cash.",
+        "cash_change_reason": "Cash increased by 21.48% year-over-year, supported by strong operating cash flow of $1.81 billion, while capital was allocated towards capital expenditures ($156.3M), strategic acquisitions ($350.7M), share repurchases ($700.0M), dividend payments ($349.7M), and debt repayment ($10.0M).",
         "bankruptcy_or_fraud_flag": false,
         "bankruptcy_or_fraud_detail": "",
         "governance_warning": "",
-        "guidance_status": "unknown",
+        "guidance_status": "maintained",
         "major_negative_news": false,
         "negative_news_detail": "",
         "positive_news_headline": "Citigroup Upgrades ResMed to Buy, Raises Price Target to $280",
         "positive_news_url": "https://finnhub.io/api/news?id=1db855ef59076ffb357193c8f7924eb7ff771043e1bc4e2791f7eec690ce5f18",
-        "main_risk": "ResMed's debt service obligations and potential fluctuations in operating cash flow resulting from economic factors, supply chain disruptions, or working capital requirements could impede future growth and expansion.",
+        "main_risk": "ResMed's business operations and liquidity are vulnerable to macroeconomic uncertainties, supply chain disruptions, and fluctuations in operating cash flows that could impact future capital deployment and debt service obligations.",
         "confidence": "high",
         "analysis_mode": "gemini (gemini-3.5-flash-lite)"
       },
@@ -301,14 +301,14 @@
       ],
       "scores": {
         "quality": 95.8,
-        "valuation": 35.5
+        "valuation": 35.7
       },
       "market_cap_usd": 41042309668.0,
       "market_cap_source": "finnhub-live",
       "fair_value": {
         "fair_value_usd": 731.18,
-        "current_price_usd": 1203.75,
-        "upside_pct": -39.3,
+        "current_price_usd": 1197.28,
+        "upside_pct": -38.9,
         "status": "Expensive",
         "method": "5Y 2-Stage DCF (SEC FCF)",
         "assumptions": {
@@ -506,10 +506,10 @@
       },
       "notes": {
         "profit_dip_approved": true,
-        "profit_dip_reason": "No profit or EPS dips occurred, with net income and EPS showing consistent growth.",
+        "profit_dip_reason": "No profit dips reported; net income and EPS CAGRs are exceptionally strong at over 60%.",
         "debt_increase_approved": true,
-        "debt_increase_reason": "Unexplained in excerpts",
-        "cash_change_reason": "Operating cash flow of $1,186,356,000 was deployed into capital expenditures ($154,903,000), acquisitions ($279,610,000), stock buybacks ($215,999,000), and dividend payments ($68,833,000), with debt issued and repaid reported as null.",
+        "debt_increase_reason": "Debt increased alongside active business growth, acquisitions (such as Hunt and J&S), and capital allocation toward buybacks and ongoing operations.",
+        "cash_change_reason": "Operating cash flow of $1.19B was deployed into capital expenditures ($154.9M), acquisitions ($279.6M), share repurchases ($216.0M), and dividends ($68.8M), with the remainder supporting a significant increase in cash balances.",
         "bankruptcy_or_fraud_flag": false,
         "bankruptcy_or_fraud_detail": "",
         "governance_warning": "",
@@ -518,7 +518,7 @@
         "negative_news_detail": "",
         "positive_news_headline": "AI Data Center Backlog Could Be A Game Changer For Comfort Systems USA Stock",
         "positive_news_url": "https://finnhub.io/api/news?id=b9b37115aefd15963e6db16e3752f1d296679cbb64b7a04fc16fb2bcbe0b9477",
-        "main_risk": "The company faces potential execution and margin pressure risks from rising labor costs and workforce availability constraints impacting project capacity.",
+        "main_risk": "The primary risk facing Comfort Systems is whether it can sustain profitable growth and project execution amid rising labor costs and workforce availability constraints.",
         "confidence": "high",
         "analysis_mode": "gemini (gemini-3.5-flash-lite)"
       },
@@ -537,269 +537,6 @@
           "form": "10-K",
           "filing_date": "2026-02-19",
           "url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926017530/fix-20251231x10k.htm"
-        }
-      ]
-    },
-    {
-      "ticker": "DXCM",
-      "name": "Dexcom",
-      "sector": "Health Care",
-      "industry_group": "Healthcare",
-      "sub_industry": "Health Care Equipment",
-      "cik": "0001093557",
-      "status": "pass",
-      "reporting_period": "FY2025 (ended 2025-12-31)",
-      "data_sources": [
-        "SEC EDGAR (10-K/10-Q/8-K)",
-        "Finnhub"
-      ],
-      "scores": {
-        "quality": 94.8,
-        "valuation": 62.6
-      },
-      "market_cap_usd": 29962876168.0,
-      "market_cap_source": "finnhub-live",
-      "fair_value": {
-        "fair_value_usd": 66.8,
-        "current_price_usd": 81.93,
-        "upside_pct": -18.5,
-        "status": "Expensive",
-        "method": "5Y 2-Stage DCF (SEC FCF)",
-        "assumptions": {
-          "base_fcf_b": 1.08,
-          "start_growth_pct": 18.0,
-          "wacc_pct": 8.8,
-          "terminal_growth_pct": 2.5
-        }
-      },
-      "years": [
-        {
-          "fy": 2021,
-          "end_date": "2021-12-31",
-          "revenue": 2448500000.0,
-          "gross_profit": 1680500000.0,
-          "net_income": 216900000.0,
-          "eps": 0.53,
-          "ebitda": 367800000.0,
-          "ocf": 442500000.0,
-          "capex": 389200000.0,
-          "fcf": 53300000.0,
-          "gross_margin_pct": 68.63,
-          "operating_margin_pct": 10.86,
-          "net_margin_pct": 8.86,
-          "total_debt": null,
-          "cash": 1052600000.0
-        },
-        {
-          "fy": 2022,
-          "end_date": "2022-12-31",
-          "revenue": 2909800000.0,
-          "gross_profit": 1883100000.0,
-          "net_income": 341200000.0,
-          "eps": 0.82,
-          "ebitda": 547100000.0,
-          "ocf": 669500000.0,
-          "capex": 364800000.0,
-          "fcf": 304700000.0,
-          "gross_margin_pct": 64.72,
-          "operating_margin_pct": 13.44,
-          "net_margin_pct": 11.73,
-          "total_debt": null,
-          "cash": 642300000.0
-        },
-        {
-          "fy": 2023,
-          "end_date": "2023-12-31",
-          "revenue": 3622300000.0,
-          "gross_profit": 2288900000.0,
-          "net_income": 541500000.0,
-          "eps": 1.3,
-          "ebitda": 783700000.0,
-          "ocf": 748500000.0,
-          "capex": 236600000.0,
-          "fcf": 511900000.0,
-          "gross_margin_pct": 63.19,
-          "operating_margin_pct": 16.5,
-          "net_margin_pct": 14.95,
-          "total_debt": null,
-          "cash": 566300000.0
-        },
-        {
-          "fy": 2024,
-          "end_date": "2024-12-31",
-          "revenue": 4033000000.0,
-          "gross_profit": 2438200000.0,
-          "net_income": 576200000.0,
-          "eps": 1.42,
-          "ebitda": 817700000.0,
-          "ocf": 989500000.0,
-          "capex": 358800000.0,
-          "fcf": 630700000.0,
-          "gross_margin_pct": 60.46,
-          "operating_margin_pct": 14.88,
-          "net_margin_pct": 14.29,
-          "total_debt": null,
-          "cash": 606100000.0
-        },
-        {
-          "fy": 2025,
-          "end_date": "2025-12-31",
-          "revenue": 4662000000.0,
-          "gross_profit": 2801900000.0,
-          "net_income": 836300000.0,
-          "eps": 2.09,
-          "ebitda": 1163600000.0,
-          "ocf": 1440700000.0,
-          "capex": 363500000.0,
-          "fcf": 1077200000.0,
-          "gross_margin_pct": 60.1,
-          "operating_margin_pct": 19.56,
-          "net_margin_pct": 17.94,
-          "total_debt": null,
-          "cash": 917700000.0
-        }
-      ],
-      "cagr": {
-        "revenue_pct": 17.47,
-        "net_income_pct": 40.13,
-        "eps_pct": 40.92,
-        "fcf_pct": 112.03,
-        "share_dilution_pct": -1.39
-      },
-      "ratios": {
-        "pe": 30.23,
-        "forward_pe": null,
-        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
-        "ps": 5.87,
-        "pb": 12.84,
-        "peg": 0.74,
-        "ev_to_ebitda": 24.96,
-        "fcf_yield_pct": 3.6,
-        "debt_to_equity": null,
-        "debt_to_ebitda": null,
-        "interest_coverage": 63.76,
-        "interest_coverage_note": "EBIT / Interest Expense",
-        "current_ratio": 1.88,
-        "gross_margin_pct": 60.1,
-        "operating_margin_pct": 19.56,
-        "operating_margin_5y_delta_pp": 8.7,
-        "operating_margin_yoy_delta_pp": 4.68,
-        "net_margin_pct": 17.94,
-        "roe_pct": 34.5,
-        "roic_pct": 38.32,
-        "ocf_to_net_income": 1.72,
-        "fcf_to_net_income": 1.29,
-        "sbc_pct_revenue": 3.42,
-        "ar_minus_rev_gap_pp": 5.32
-      },
-      "peer_comparison": {
-        "pe": 44.24,
-        "ev_to_ebitda": 31.54,
-        "roic_pct": 10.72,
-        "roe_pct": 14.07,
-        "operating_margin_pct": 14.98,
-        "debt_to_ebitda": 2.78
-      },
-      "cash_allocation": {
-        "ocf": 1440700000.0,
-        "capex": 363500000.0,
-        "acquisitions": null,
-        "buybacks": 500000000.0,
-        "dividends": null,
-        "debt_issued": null,
-        "debt_repaid": null,
-        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
-      },
-      "liquidity": {
-        "stock": {
-          "source": "Unavailable",
-          "days_sampled": 0,
-          "last_close_usd": null,
-          "avg_daily_volume": null,
-          "avg_daily_dollar_volume_usd": null,
-          "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
-        },
-        "options": {
-          "source": "Unavailable",
-          "contracts_sampled": 0,
-          "options_volume": null,
-          "open_interest": null,
-          "avg_bid_ask_spread_pct": null,
-          "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
-        }
-      },
-      "flags": {
-        "assets_gt_liabilities": true,
-        "lt_assets_gt_lt_liabilities": true,
-        "consistently_profitable": true,
-        "debt_increased": false,
-        "debt_yoy_change_pct": null,
-        "cash_yoy_change_pct": 51.41,
-        "capex_yoy_change_pct": 1.31,
-        "had_profit_or_eps_dip": false,
-        "net_income_dip_years": [],
-        "eps_dip_years": []
-      },
-      "warnings": [
-        {
-          "rule": "Gross Margin Compression",
-          "metric": "5Y Gross Margin \u0394",
-          "value": "-8.53pp",
-          "trend": "10.9% \u2192 13.4% \u2192 16.5% \u2192 14.9% \u2192 19.6%",
-          "reason": "Gross margin shrank materially over 5 years.",
-          "source": "SEC EDGAR (10-K)"
-        }
-      ],
-      "earnings": {
-        "mode": "quarterly",
-        "reported_in_window": false,
-        "date": "2026-09-30",
-        "eps_actual": 0.73,
-        "eps_estimate": 0.6874,
-        "eps_beat": true,
-        "revenue_actual": null,
-        "revenue_estimate": null,
-        "revenue_beat": null,
-        "beat_any": true,
-        "beats_last_4q": 3,
-        "quarters_checked": 4
-      },
-      "notes": {
-        "profit_dip_approved": true,
-        "profit_dip_reason": "No profit dips occurred as net income and EPS CAGRs are positive with no reported dip years.",
-        "debt_increase_approved": true,
-        "debt_increase_reason": "Debt did not increase year-over-year.",
-        "cash_change_reason": "Cash increased by 51.41% year-over-year, supported by operating cash flow of $1.4407 billion, while capital expenditures were $363.5 million and share repurchases were $500 million.",
-        "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": "",
-        "governance_warning": "",
-        "guidance_status": "unknown",
-        "major_negative_news": false,
-        "negative_news_detail": "",
-        "positive_news_headline": "Can DexCom (DXCM) Justify Its Price As Cash Flow Builds?",
-        "positive_news_url": "https://finnhub.io/api/news?id=de330b7057888830e82f0436735920f3f77ef67621677fa4129223d4d2f74ac8",
-        "main_risk": "Dexcom faces execution and macroeconomic risks related to the international expansion of sales efforts, global manufacturing facility build-outs, and potential volatility or loss of capital from its strategic equity investments.",
-        "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
-      },
-      "filings": [
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-29",
-          "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000195/dxcm-20260930.htm"
-        },
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-29",
-          "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000193/dxcm-20261029.htm"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-02-12",
-          "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000027/dxcm-20251231.htm"
         }
       ]
     },
@@ -824,8 +561,8 @@
       "market_cap_source": "finnhub-live",
       "fair_value": {
         "fair_value_usd": 79.94,
-        "current_price_usd": 250.22,
-        "upside_pct": -68.1,
+        "current_price_usd": 249.55,
+        "upside_pct": -68.0,
         "status": "Expensive",
         "method": "5Y 2-Stage DCF (SEC FCF)",
         "assumptions": {
@@ -1023,21 +760,21 @@
       },
       "notes": {
         "profit_dip_approved": true,
-        "profit_dip_reason": "No net income or EPS dips were reported in the provided financial summary.",
-        "debt_increase_approved": false,
-        "debt_increase_reason": "Debt did not increase; the company reported a 7.99% year-over-year decrease in debt.",
-        "cash_change_reason": "The 31.56% increase in cash is attributed to operating cash flow of $1.884 billion, which funded $453 million in CapEx, $700 million in buybacks, and $765 million in debt repayment.",
+        "profit_dip_reason": "No net income or EPS dips were reported in the financial disclosures.",
+        "debt_increase_approved": true,
+        "debt_increase_reason": "Unexplained in excerpts",
+        "cash_change_reason": "Operating cash flow of $1,884,000,000 and debt issuance of $500,000,000 funded capital expenditures of $453,000,000, share buybacks of $700,000,000, and debt repayments of $765,000,000.",
         "bankruptcy_or_fraud_flag": false,
         "bankruptcy_or_fraud_detail": "",
         "governance_warning": "",
         "guidance_status": "unknown",
         "major_negative_news": false,
         "negative_news_detail": "",
-        "positive_news_headline": "5 Non-Tech Stocks That Beat Nvidia Over the Last 5 Years",
-        "positive_news_url": "https://finnhub.io/api/news?id=7fa603b91dd61acbe579da1b09a24c81ba15bfad53dc46e73b245fd48925b02d",
-        "main_risk": "The company faces potential margin pressure due to the fluid nature of global tariffs and the risk of recovery delays when passing these costs to customers.",
+        "positive_news_headline": "Brokers Suggest Investing in Howmet (HWM): Read This Before Placing a Bet",
+        "positive_news_url": "https://finnhub.io/api/news?id=f28bb81c63f6989afe44dae0d1ac9586485ac8accd171c0380539329ed42297d",
+        "main_risk": "Potential delays in passing along tariff-related cost increases to customers could temporarily impact operating margins.",
         "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.1-flash-lite)"
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
       },
       "filings": [
         {
@@ -1072,14 +809,14 @@
       ],
       "scores": {
         "quality": 94.1,
-        "valuation": 64.1
+        "valuation": 64.3
       },
       "market_cap_usd": 23249133199.0,
       "market_cap_source": "finnhub-live",
       "fair_value": {
         "fair_value_usd": 123.88,
-        "current_price_usd": 115.11,
-        "upside_pct": 7.6,
+        "current_price_usd": 114.67,
+        "upside_pct": 8.0,
         "status": "Fairly Valued",
         "method": "5Y 2-Stage DCF (SEC FCF)",
         "assumptions": {
@@ -1306,7 +1043,7 @@
         "profit_dip_reason": "Net income and EPS dips were driven by significant research and development expenses, including acquired in-process research and development (IPR&D) assets such as latarcibart and upfront licensing/milestone payments.",
         "debt_increase_approved": false,
         "debt_increase_reason": "Unexplained in excerpts",
-        "cash_change_reason": "Cash increased year-over-year by 83.54%, driven by strong operating cash flow of $1,413,498,000 against modest capital expenditures of $4,929,000, while buybacks and dividends were zero.",
+        "cash_change_reason": "Cash increased significantly (up 83.54% YoY), supported by operating cash flow of $1,413,498,000 against modest capital expenditures of $4,929,000, with no reported debt issuance, debt repayment, buybacks, or dividend payments in the exact SEC cash allocation.",
         "bankruptcy_or_fraud_flag": false,
         "bankruptcy_or_fraud_detail": "",
         "governance_warning": "",
@@ -1315,7 +1052,7 @@
         "negative_news_detail": "",
         "positive_news_headline": "Incyte Japan Announces Approval of Niktimvo\u00ae (axatilimab) for the Treatment of Chronic Graft-Versus-Host Disease (GVHD)",
         "positive_news_url": "https://finnhub.io/api/news?id=6576af464eff0c4afc8efbeac225ecb275f36784ba3548178d7efdb5de87ce10",
-        "main_risk": "The loss of a key component supplier or the violation of supply contractual terms could adversely affect total revenues and gross margins.",
+        "main_risk": "Incyte faces ongoing clinical and commercial execution risks, including reliance on limited suppliers for inventory components and competitive pressures across its drug development portfolio.",
         "confidence": "high",
         "analysis_mode": "gemini (gemini-3.5-flash-lite)"
       },
@@ -1338,1043 +1075,6 @@
       ]
     },
     {
-      "ticker": "MSFT",
-      "name": "Microsoft",
-      "sector": "Information Technology",
-      "industry_group": "Technology",
-      "sub_industry": "Systems Software",
-      "cik": "0000789019",
-      "status": "pass",
-      "reporting_period": "FY2026 (ended 2026-06-30)",
-      "data_sources": [
-        "SEC EDGAR (10-K/10-Q/8-K)",
-        "Finnhub"
-      ],
-      "scores": {
-        "quality": 93.1,
-        "valuation": 48.7
-      },
-      "market_cap_usd": 3407954869901.0,
-      "market_cap_source": "finnhub-live",
-      "fair_value": {
-        "fair_value_usd": 182.19,
-        "current_price_usd": 464.24,
-        "upside_pct": -60.8,
-        "status": "Expensive",
-        "method": "5Y 2-Stage DCF (SEC FCF)",
-        "assumptions": {
-          "base_fcf_b": 66.99,
-          "start_growth_pct": 13.0,
-          "wacc_pct": 9.5,
-          "terminal_growth_pct": 3.0
-        }
-      },
-      "years": [
-        {
-          "fy": 2022,
-          "end_date": "2022-06-30",
-          "revenue": 198270000000.0,
-          "gross_profit": 135620000000.0,
-          "net_income": 72738000000.0,
-          "eps": 9.65,
-          "ebitda": 95983000000.0,
-          "ocf": 89035000000.0,
-          "capex": 23886000000.0,
-          "fcf": 65149000000.0,
-          "gross_margin_pct": 68.4,
-          "operating_margin_pct": 42.06,
-          "net_margin_pct": 36.69,
-          "total_debt": 49781000000.0,
-          "cash": 13931000000.0
-        },
-        {
-          "fy": 2023,
-          "end_date": "2023-06-30",
-          "revenue": 211915000000.0,
-          "gross_profit": 146052000000.0,
-          "net_income": 72361000000.0,
-          "eps": 9.68,
-          "ebitda": 99523000000.0,
-          "ocf": 87582000000.0,
-          "capex": 28107000000.0,
-          "fcf": 59475000000.0,
-          "gross_margin_pct": 68.92,
-          "operating_margin_pct": 41.77,
-          "net_margin_pct": 34.15,
-          "total_debt": 47237000000.0,
-          "cash": 34704000000.0
-        },
-        {
-          "fy": 2024,
-          "end_date": "2024-06-30",
-          "revenue": 245122000000.0,
-          "gross_profit": 171008000000.0,
-          "net_income": 88136000000.0,
-          "eps": 11.8,
-          "ebitda": 124633000000.0,
-          "ocf": 118548000000.0,
-          "capex": 44477000000.0,
-          "fcf": 74071000000.0,
-          "gross_margin_pct": 69.76,
-          "operating_margin_pct": 44.64,
-          "net_margin_pct": 35.96,
-          "total_debt": 44937000000.0,
-          "cash": 18315000000.0
-        },
-        {
-          "fy": 2025,
-          "end_date": "2025-06-30",
-          "revenue": 281724000000.0,
-          "gross_profit": 193893000000.0,
-          "net_income": 101832000000.0,
-          "eps": 13.64,
-          "ebitda": 150528000000.0,
-          "ocf": 136162000000.0,
-          "capex": 64551000000.0,
-          "fcf": 71611000000.0,
-          "gross_margin_pct": 68.82,
-          "operating_margin_pct": 45.62,
-          "net_margin_pct": 36.15,
-          "total_debt": 43151000000.0,
-          "cash": 30242000000.0
-        },
-        {
-          "fy": 2026,
-          "end_date": "2026-06-30",
-          "revenue": 331839000000.0,
-          "gross_profit": 225465000000.0,
-          "net_income": 133749000000.0,
-          "eps": 17.95,
-          "ebitda": 189537000000.0,
-          "ocf": 182935000000.0,
-          "capex": 115948000000.0,
-          "fcf": 66987000000.0,
-          "gross_margin_pct": 67.94,
-          "operating_margin_pct": 46.78,
-          "net_margin_pct": 40.31,
-          "total_debt": 40294000000.0,
-          "cash": 20935000000.0
-        }
-      ],
-      "cagr": {
-        "revenue_pct": 13.74,
-        "net_income_pct": 16.45,
-        "eps_pct": 16.78,
-        "fcf_pct": 0.7,
-        "share_dilution_pct": -0.29
-      },
-      "ratios": {
-        "pe": 23.89,
-        "forward_pe": null,
-        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
-        "ps": 9.84,
-        "pb": 8.09,
-        "peg": 1.42,
-        "ev_to_ebitda": 18.08,
-        "fcf_yield_pct": 1.97,
-        "debt_to_equity": 0.09,
-        "debt_to_ebitda": 0.21,
-        "interest_coverage": 999.0,
-        "interest_coverage_note": "Minimal/no interest expense reported",
-        "current_ratio": 1.23,
-        "gross_margin_pct": 67.94,
-        "operating_margin_pct": 46.78,
-        "operating_margin_5y_delta_pp": 4.72,
-        "operating_margin_yoy_delta_pp": 1.16,
-        "net_margin_pct": 40.31,
-        "roe_pct": 34.04,
-        "roic_pct": 27.1,
-        "ocf_to_net_income": 1.37,
-        "fcf_to_net_income": 0.5,
-        "sbc_pct_revenue": 3.74,
-        "ar_minus_rev_gap_pp": -2.1
-      },
-      "peer_comparison": {
-        "pe": 42.92,
-        "ev_to_ebitda": 31.83,
-        "roic_pct": 19.6,
-        "roe_pct": 21.85,
-        "operating_margin_pct": 20.08,
-        "debt_to_ebitda": 1.65
-      },
-      "cash_allocation": {
-        "ocf": 182935000000.0,
-        "capex": 115948000000.0,
-        "acquisitions": null,
-        "buybacks": 22271000000.0,
-        "dividends": 26445000000.0,
-        "debt_issued": null,
-        "debt_repaid": null,
-        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
-      },
-      "liquidity": {
-        "stock": {
-          "source": "Unavailable",
-          "days_sampled": 0,
-          "last_close_usd": null,
-          "avg_daily_volume": null,
-          "avg_daily_dollar_volume_usd": null,
-          "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
-        },
-        "options": {
-          "source": "Unavailable",
-          "contracts_sampled": 0,
-          "options_volume": null,
-          "open_interest": null,
-          "avg_bid_ask_spread_pct": null,
-          "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
-        }
-      },
-      "flags": {
-        "assets_gt_liabilities": true,
-        "lt_assets_gt_lt_liabilities": true,
-        "consistently_profitable": true,
-        "debt_increased": false,
-        "debt_yoy_change_pct": -6.62,
-        "cash_yoy_change_pct": -30.78,
-        "capex_yoy_change_pct": 79.62,
-        "had_profit_or_eps_dip": true,
-        "net_income_dip_years": [
-          {
-            "fy": 2023,
-            "prev": 72738000000.0,
-            "curr": 72361000000.0,
-            "pct_change": -0.52
-          }
-        ],
-        "eps_dip_years": []
-      },
-      "warnings": [],
-      "earnings": {
-        "mode": "quarterly",
-        "reported_in_window": false,
-        "date": "2026-09-30",
-        "eps_actual": 4.89,
-        "eps_estimate": 4.824,
-        "eps_beat": true,
-        "revenue_actual": null,
-        "revenue_estimate": null,
-        "revenue_beat": null,
-        "beat_any": true,
-        "beats_last_4q": 4,
-        "quarters_checked": 4
-      },
-      "notes": {
-        "profit_dip_approved": true,
-        "profit_dip_reason": "Net income dip in fiscal 2023 was minor (-0.52%) and contextualized by ongoing heavy investments in advanced technologies, cloud offerings, and AI infrastructure.",
-        "debt_increase_approved": true,
-        "debt_increase_reason": "Debt decreased by 6.62% YoY; debt issuance details and uses such as working capital and general corporate purposes are Unexplained in excerpts.",
-        "cash_change_reason": "Cash decreased by 30.78% YoY, driven by significant operating cash flows allocated to capital expenditures of $115,948,000,000, share repurchases of $22,271,000,000, and dividend payments of $26,445,000,000.",
-        "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": "",
-        "governance_warning": "",
-        "guidance_status": "unknown",
-        "major_negative_news": false,
-        "negative_news_detail": "",
-        "positive_news_headline": "Microsoft Stock Leads This AI Trade as Foreign Money Returns to US Tech",
-        "positive_news_url": "https://finnhub.io/api/news?id=eb0b1910151169fc006d11ecdd3746dd1e2fa24c799dae9b8c8d73941f5694d3",
-        "main_risk": "Microsoft faces execution and regulatory risks tied to its massive capital expenditures in AI infrastructure and cloud offerings.",
-        "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
-      },
-      "filings": [
-        {
-          "form": "8-K",
-          "filing_date": "2026-12-09",
-          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-28",
-          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-07-29",
-          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
-        }
-      ]
-    },
-    {
-      "ticker": "EME",
-      "name": "Emcor",
-      "sector": "Industrials",
-      "industry_group": "Industrials",
-      "sub_industry": "Construction & Engineering",
-      "cik": "0000105634",
-      "status": "pass",
-      "reporting_period": "FY2025 (ended 2025-12-31)",
-      "data_sources": [
-        "SEC EDGAR (10-K/10-Q/8-K)",
-        "Finnhub"
-      ],
-      "scores": {
-        "quality": 91.7,
-        "valuation": 68.4
-      },
-      "market_cap_usd": 29661432102.0,
-      "market_cap_source": "finnhub-live",
-      "fair_value": {
-        "fair_value_usd": 664.59,
-        "current_price_usd": 693.62,
-        "upside_pct": -4.2,
-        "status": "Fairly Valued",
-        "method": "5Y 2-Stage DCF (SEC FCF)",
-        "assumptions": {
-          "base_fcf_b": 1.19,
-          "start_growth_pct": 18.0,
-          "wacc_pct": 8.8,
-          "terminal_growth_pct": 2.5
-        }
-      },
-      "years": [
-        {
-          "fy": 2021,
-          "end_date": "2021-12-31",
-          "revenue": 9903580000.0,
-          "gross_profit": 1501737000.0,
-          "net_income": 383532000.0,
-          "eps": 7.06,
-          "ebitda": 579147000.0,
-          "ocf": 318817000.0,
-          "capex": 36192000.0,
-          "fcf": 282625000.0,
-          "gross_margin_pct": 15.16,
-          "operating_margin_pct": 5.36,
-          "net_margin_pct": 3.87,
-          "total_debt": 245450000.0,
-          "cash": 821345000.0
-        },
-        {
-          "fy": 2022,
-          "end_date": "2022-12-31",
-          "revenue": 11076120000.0,
-          "gross_profit": 1603594000.0,
-          "net_income": 406122000.0,
-          "eps": 8.1,
-          "ebitda": 612173000.0,
-          "ocf": 497933000.0,
-          "capex": 49289000.0,
-          "fcf": 448644000.0,
-          "gross_margin_pct": 14.48,
-          "operating_margin_pct": 5.1,
-          "net_margin_pct": 3.67,
-          "total_debt": 231625000.0,
-          "cash": 456439000.0
-        },
-        {
-          "fy": 2023,
-          "end_date": "2023-12-31",
-          "revenue": 12582873000.0,
-          "gross_profit": 2089339000.0,
-          "net_income": 632994000.0,
-          "eps": 13.31,
-          "ebitda": 927578000.0,
-          "ocf": 899655000.0,
-          "capex": 78404000.0,
-          "fcf": 821251000.0,
-          "gross_margin_pct": 16.6,
-          "operating_margin_pct": 6.96,
-          "net_margin_pct": 5.03,
-          "total_debt": 2838000.0,
-          "cash": 789750000.0
-        },
-        {
-          "fy": 2024,
-          "end_date": "2024-12-31",
-          "revenue": 14566116000.0,
-          "gross_profit": 2765051000.0,
-          "net_income": 1007145000.0,
-          "eps": 21.52,
-          "ebitda": 1401541000.0,
-          "ocf": 1407894000.0,
-          "capex": 74950000.0,
-          "fcf": 1332944000.0,
-          "gross_margin_pct": 18.98,
-          "operating_margin_pct": 9.23,
-          "net_margin_pct": 6.91,
-          "total_debt": null,
-          "cash": 1339550000.0
-        },
-        {
-          "fy": 2025,
-          "end_date": "2025-12-31",
-          "revenue": 16986422000.0,
-          "gross_profit": 3282988000.0,
-          "net_income": 1272817000.0,
-          "eps": 28.19,
-          "ebitda": 1780786000.0,
-          "ocf": 1302063000.0,
-          "capex": 112750000.0,
-          "fcf": 1189313000.0,
-          "gross_margin_pct": 19.33,
-          "operating_margin_pct": 10.09,
-          "net_margin_pct": 7.49,
-          "total_debt": null,
-          "cash": 1111968000.0
-        }
-      ],
-      "cagr": {
-        "revenue_pct": 14.44,
-        "net_income_pct": 34.97,
-        "eps_pct": 41.36,
-        "fcf_pct": 43.23,
-        "share_dilution_pct": -4.53
-      },
-      "ratios": {
-        "pe": 19.21,
-        "forward_pe": null,
-        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
-        "ps": 1.5,
-        "pb": 7.78,
-        "peg": 0.46,
-        "ev_to_ebitda": 16.03,
-        "fcf_yield_pct": 4.01,
-        "debt_to_equity": null,
-        "debt_to_ebitda": null,
-        "interest_coverage": 142.55,
-        "interest_coverage_note": "EBIT / Interest Expense",
-        "current_ratio": 1.22,
-        "gross_margin_pct": 19.33,
-        "operating_margin_pct": 10.09,
-        "operating_margin_5y_delta_pp": 4.73,
-        "operating_margin_yoy_delta_pp": 0.86,
-        "net_margin_pct": 7.49,
-        "roe_pct": 38.5,
-        "roic_pct": 49.44,
-        "ocf_to_net_income": 1.02,
-        "fcf_to_net_income": 0.93,
-        "sbc_pct_revenue": null,
-        "ar_minus_rev_gap_pp": 1.93
-      },
-      "peer_comparison": {
-        "pe": 25.14,
-        "ev_to_ebitda": 19.21,
-        "roic_pct": 16.32,
-        "roe_pct": 23.99,
-        "operating_margin_pct": 17.09,
-        "debt_to_ebitda": 2.12
-      },
-      "cash_allocation": {
-        "ocf": 1302063000.0,
-        "capex": 112750000.0,
-        "acquisitions": 1022105000.0,
-        "buybacks": 586258000.0,
-        "dividends": 45023000.0,
-        "debt_issued": null,
-        "debt_repaid": 0.0,
-        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
-      },
-      "liquidity": {
-        "stock": {
-          "source": "Unavailable",
-          "days_sampled": 0,
-          "last_close_usd": null,
-          "avg_daily_volume": null,
-          "avg_daily_dollar_volume_usd": null,
-          "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
-        },
-        "options": {
-          "source": "Unavailable",
-          "contracts_sampled": 0,
-          "options_volume": null,
-          "open_interest": null,
-          "avg_bid_ask_spread_pct": null,
-          "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
-        }
-      },
-      "flags": {
-        "assets_gt_liabilities": true,
-        "lt_assets_gt_lt_liabilities": true,
-        "consistently_profitable": true,
-        "debt_increased": false,
-        "debt_yoy_change_pct": null,
-        "cash_yoy_change_pct": -16.99,
-        "capex_yoy_change_pct": 50.43,
-        "had_profit_or_eps_dip": false,
-        "net_income_dip_years": [],
-        "eps_dip_years": []
-      },
-      "warnings": [],
-      "earnings": {
-        "mode": "quarterly",
-        "reported_in_window": false,
-        "date": "2026-09-30",
-        "eps_actual": 9.6,
-        "eps_estimate": 8.4401,
-        "eps_beat": true,
-        "revenue_actual": null,
-        "revenue_estimate": null,
-        "revenue_beat": null,
-        "beat_any": true,
-        "beats_last_4q": 4,
-        "quarters_checked": 4
-      },
-      "notes": {
-        "profit_dip_approved": true,
-        "profit_dip_reason": "No profit dips reported; net income and EPS CAGRs are robust at 34.97% and 41.36% respectively.",
-        "debt_increase_approved": true,
-        "debt_increase_reason": "Unexplained in excerpts",
-        "cash_change_reason": "The 16.99% decrease in cash was driven by capital expenditures of $112,750,000, business acquisitions of $1,022,105,000, share buybacks of $586,258,000, and dividend payments of $45,023,000, supported by operating cash flow of $1,302,063,000.",
-        "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": "The company was in compliance with all credit agreement covenants as of December 31, 2025 and 2024, with no going-concern warnings, defaults, or fraud allegations.",
-        "governance_warning": "",
-        "guidance_status": "raised",
-        "major_negative_news": false,
-        "negative_news_detail": "",
-        "positive_news_headline": "Can EMCOR Turn $797M in Quarterly Cash Flow Into Shareholder Value?",
-        "positive_news_url": "https://finnhub.io/api/news?id=5dcf33a8b3fcc753100cbcbc944c261fbff9f3cf99fd9040d1e8b6667912a629",
-        "main_risk": "Emcor faces execution risks, potential supply chain disruptions, price fluctuations, and tariff impacts related to its non-residential construction, electrical and mechanical contracting services, and data center expansion projects.",
-        "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
-      },
-      "filings": [
-        {
-          "form": "8-K",
-          "filing_date": "2026-10-29",
-          "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000132/eme-20261029.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-29",
-          "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000130/eme-20260930.htm"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-02-26",
-          "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm"
-        }
-      ]
-    },
-    {
-      "ticker": "VRT",
-      "name": "Vertiv",
-      "sector": "Industrials",
-      "industry_group": "Industrials",
-      "sub_industry": "Electrical Components & Equipment",
-      "cik": "0001674101",
-      "status": "pass",
-      "reporting_period": "FY2025 (ended 2025-12-31)",
-      "data_sources": [
-        "SEC EDGAR (10-K/10-Q/8-K)",
-        "Finnhub"
-      ],
-      "scores": {
-        "quality": 91.7,
-        "valuation": 28.0
-      },
-      "market_cap_usd": 73858440000.0,
-      "market_cap_source": "finnhub-live",
-      "fair_value": {
-        "fair_value_usd": 114.73,
-        "current_price_usd": 186.63,
-        "upside_pct": -38.5,
-        "status": "Expensive",
-        "method": "5Y 2-Stage DCF (SEC FCF)",
-        "assumptions": {
-          "base_fcf_b": 1.89,
-          "start_growth_pct": 18.0,
-          "wacc_pct": 8.8,
-          "terminal_growth_pct": 2.5
-        }
-      },
-      "years": [
-        {
-          "fy": 2021,
-          "end_date": "2021-12-31",
-          "revenue": 4998100000.0,
-          "gross_profit": 1522700000.0,
-          "net_income": 119600000.0,
-          "eps": 0.33,
-          "ebitda": 486900000.0,
-          "ocf": 210900000.0,
-          "capex": 73400000.0,
-          "fcf": 137500000.0,
-          "gross_margin_pct": 30.47,
-          "operating_margin_pct": 5.2,
-          "net_margin_pct": 2.39,
-          "total_debt": 2972300000.0,
-          "cash": 439100000.0
-        },
-        {
-          "fy": 2022,
-          "end_date": "2022-12-31",
-          "revenue": 5691500000.0,
-          "gross_profit": 1616100000.0,
-          "net_income": 76600000.0,
-          "eps": -0.04,
-          "ebitda": 525800000.0,
-          "ocf": -152800000.0,
-          "capex": 100000000.0,
-          "fcf": -252800000.0,
-          "gross_margin_pct": 28.39,
-          "operating_margin_pct": 3.93,
-          "net_margin_pct": 1.35,
-          "total_debt": 3190900000.0,
-          "cash": 260600000.0
-        },
-        {
-          "fy": 2023,
-          "end_date": "2023-12-31",
-          "revenue": 6863200000.0,
-          "gross_profit": 2400500000.0,
-          "net_income": 460200000.0,
-          "eps": 1.19,
-          "ebitda": 1143200000.0,
-          "ocf": 900500000.0,
-          "capex": 127900000.0,
-          "fcf": 772600000.0,
-          "gross_margin_pct": 34.98,
-          "operating_margin_pct": 12.71,
-          "net_margin_pct": 6.71,
-          "total_debt": 2940900000.0,
-          "cash": 780400000.0
-        },
-        {
-          "fy": 2024,
-          "end_date": "2024-12-31",
-          "revenue": 8011800000.0,
-          "gross_profit": 2934200000.0,
-          "net_income": 495800000.0,
-          "eps": 1.28,
-          "ebitda": 1644400000.0,
-          "ocf": 1319300000.0,
-          "capex": 167000000.0,
-          "fcf": 1152300000.0,
-          "gross_margin_pct": 36.62,
-          "operating_margin_pct": 17.07,
-          "net_margin_pct": 6.19,
-          "total_debt": 2928200000.0,
-          "cash": 1227600000.0
-        },
-        {
-          "fy": 2025,
-          "end_date": "2025-12-31",
-          "revenue": 10229900000.0,
-          "gross_profit": 3715200000.0,
-          "net_income": 1332800000.0,
-          "eps": 3.41,
-          "ebitda": 2138300000.0,
-          "ocf": 2113800000.0,
-          "capex": 220000000.0,
-          "fcf": 1893800000.0,
-          "gross_margin_pct": 36.32,
-          "operating_margin_pct": 17.89,
-          "net_margin_pct": 13.03,
-          "total_debt": 2913000000.0,
-          "cash": 1728400000.0
-        }
-      ],
-      "cagr": {
-        "revenue_pct": 19.61,
-        "net_income_pct": 82.71,
-        "eps_pct": 79.29,
-        "fcf_pct": 92.65,
-        "share_dilution_pct": 2.05
-      },
-      "ratios": {
-        "pe": 31.97,
-        "forward_pe": null,
-        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
-        "ps": 5.11,
-        "pb": 16.89,
-        "peg": 0.4,
-        "ev_to_ebitda": 35.09,
-        "fcf_yield_pct": 2.56,
-        "debt_to_equity": 0.74,
-        "debt_to_ebitda": 1.36,
-        "interest_coverage": 21.25,
-        "interest_coverage_note": "EBIT / Interest Expense",
-        "current_ratio": 1.55,
-        "gross_margin_pct": 36.32,
-        "operating_margin_pct": 17.89,
-        "operating_margin_5y_delta_pp": 12.69,
-        "operating_margin_yoy_delta_pp": 0.82,
-        "net_margin_pct": 13.03,
-        "roe_pct": 41.81,
-        "roic_pct": 27.31,
-        "ocf_to_net_income": 1.59,
-        "fcf_to_net_income": 1.42,
-        "sbc_pct_revenue": 0.45,
-        "ar_minus_rev_gap_pp": 3.9
-      },
-      "peer_comparison": {
-        "pe": 25.14,
-        "ev_to_ebitda": 19.21,
-        "roic_pct": 16.32,
-        "roe_pct": 23.99,
-        "operating_margin_pct": 17.09,
-        "debt_to_ebitda": 2.12
-      },
-      "cash_allocation": {
-        "ocf": 2113800000.0,
-        "capex": 220000000.0,
-        "acquisitions": 1184800000.0,
-        "buybacks": 0.0,
-        "dividends": 66600000.0,
-        "debt_issued": null,
-        "debt_repaid": null,
-        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
-      },
-      "liquidity": {
-        "stock": {
-          "source": "Unavailable",
-          "days_sampled": 0,
-          "last_close_usd": null,
-          "avg_daily_volume": null,
-          "avg_daily_dollar_volume_usd": null,
-          "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
-        },
-        "options": {
-          "source": "Unavailable",
-          "contracts_sampled": 0,
-          "options_volume": null,
-          "open_interest": null,
-          "avg_bid_ask_spread_pct": null,
-          "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
-        }
-      },
-      "flags": {
-        "assets_gt_liabilities": true,
-        "lt_assets_gt_lt_liabilities": true,
-        "consistently_profitable": true,
-        "debt_increased": false,
-        "debt_yoy_change_pct": -0.52,
-        "cash_yoy_change_pct": 40.8,
-        "capex_yoy_change_pct": 31.74,
-        "had_profit_or_eps_dip": true,
-        "net_income_dip_years": [
-          {
-            "fy": 2022,
-            "prev": 119600000.0,
-            "curr": 76600000.0,
-            "pct_change": -35.95
-          }
-        ],
-        "eps_dip_years": [
-          {
-            "fy": 2022,
-            "prev": 0.33,
-            "curr": -0.04,
-            "pct_change": -112.12
-          }
-        ]
-      },
-      "warnings": [],
-      "earnings": {
-        "mode": "quarterly",
-        "reported_in_window": false,
-        "date": "2026-09-30",
-        "eps_actual": 2.21,
-        "eps_estimate": 1.8488,
-        "eps_beat": true,
-        "revenue_actual": null,
-        "revenue_estimate": null,
-        "revenue_beat": null,
-        "beat_any": true,
-        "beats_last_4q": 4,
-        "quarters_checked": 4
-      },
-      "notes": {
-        "profit_dip_approved": false,
-        "profit_dip_reason": "Excerpts do not explicitly attribute the 2022 net income and EPS dip to reinvestment, CapEx, R&D, or expansion.",
-        "debt_increase_approved": true,
-        "debt_increase_reason": "Debt decreased year-over-year by 0.52%, so there was no debt increase.",
-        "cash_change_reason": "Unexplained in excerpts",
-        "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": "",
-        "governance_warning": "",
-        "guidance_status": "raised",
-        "major_negative_news": false,
-        "negative_news_detail": "",
-        "positive_news_headline": "3 Grid Equipment Stocks to Watch as Power Bottlenecks Persist in 2027",
-        "positive_news_url": "https://finnhub.io/api/news?id=f8389ec7d629b75e05592f3c66a9dff8403cc2eee68347c9bda2e9b62dedf63a",
-        "main_risk": "Vertiv faces the risk of grid bottlenecks and power constraints potentially limiting the pace of data center deployments and AI infrastructure scaling.",
-        "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
-      },
-      "filings": [
-        {
-          "form": "8-K",
-          "filing_date": "2026-11-13",
-          "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026073564/vrt-20261113.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-28",
-          "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-02-13",
-          "url": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm"
-        }
-      ]
-    },
-    {
-      "ticker": "FFIV",
-      "name": "F5, Inc.",
-      "sector": "Information Technology",
-      "industry_group": "Technology",
-      "sub_industry": "Communications Equipment",
-      "cik": "0001048695",
-      "status": "pass",
-      "reporting_period": "FY2026 (ended 2026-09-30)",
-      "data_sources": [
-        "SEC EDGAR (10-K/10-Q/8-K)",
-        "Finnhub"
-      ],
-      "scores": {
-        "quality": 91.0,
-        "valuation": 53.5
-      },
-      "market_cap_usd": 25330297274.0,
-      "market_cap_source": "finnhub-live",
-      "fair_value": {
-        "fair_value_usd": 336.46,
-        "current_price_usd": 452.25,
-        "upside_pct": -25.6,
-        "status": "Expensive",
-        "method": "5Y 2-Stage DCF (SEC FCF)",
-        "assumptions": {
-          "base_fcf_b": 0.87,
-          "start_growth_pct": 12.9,
-          "wacc_pct": 9.5,
-          "terminal_growth_pct": 3.0
-        }
-      },
-      "years": [
-        {
-          "fy": 2022,
-          "end_date": "2022-09-30",
-          "revenue": 2695845000.0,
-          "gross_profit": 2156218000.0,
-          "net_income": 322160000.0,
-          "eps": 5.27,
-          "ebitda": 519401000.0,
-          "ocf": 442631000.0,
-          "capex": 33624000.0,
-          "fcf": 409007000.0,
-          "gross_margin_pct": 79.98,
-          "operating_margin_pct": 14.98,
-          "net_margin_pct": 11.95,
-          "total_debt": 349772000.0,
-          "cash": 758012000.0
-        },
-        {
-          "fy": 2023,
-          "end_date": "2023-09-30",
-          "revenue": 2813169000.0,
-          "gross_profit": 2219861000.0,
-          "net_income": 394948000.0,
-          "eps": 6.55,
-          "ebitda": 585270000.0,
-          "ocf": 653409000.0,
-          "capex": 54184000.0,
-          "fcf": 599225000.0,
-          "gross_margin_pct": 78.91,
-          "operating_margin_pct": 16.8,
-          "net_margin_pct": 14.04,
-          "total_debt": 0.0,
-          "cash": 797163000.0
-        },
-        {
-          "fy": 2024,
-          "end_date": "2024-09-30",
-          "revenue": 2816120000.0,
-          "gross_profit": 2258473000.0,
-          "net_income": 566778000.0,
-          "eps": 9.55,
-          "ebitda": 765582000.0,
-          "ocf": 792419000.0,
-          "capex": 30412000.0,
-          "fcf": 762007000.0,
-          "gross_margin_pct": 80.2,
-          "operating_margin_pct": 23.39,
-          "net_margin_pct": 20.13,
-          "total_debt": null,
-          "cash": 1074602000.0
-        },
-        {
-          "fy": 2025,
-          "end_date": "2025-09-30",
-          "revenue": 3088072000.0,
-          "gross_profit": 2514094000.0,
-          "net_income": 692380000.0,
-          "eps": 11.8,
-          "ebitda": 858348000.0,
-          "ocf": 949666000.0,
-          "capex": 43260000.0,
-          "fcf": 906406000.0,
-          "gross_margin_pct": 81.41,
-          "operating_margin_pct": 24.8,
-          "net_margin_pct": 22.42,
-          "total_debt": null,
-          "cash": 1344273000.0
-        },
-        {
-          "fy": 2026,
-          "end_date": "2026-09-30",
-          "revenue": 3416669000.0,
-          "gross_profit": 2797455000.0,
-          "net_income": 722149000.0,
-          "eps": 12.52,
-          "ebitda": 914746000.0,
-          "ocf": 959489000.0,
-          "capex": 90545000.0,
-          "fcf": 868944000.0,
-          "gross_margin_pct": 81.88,
-          "operating_margin_pct": 23.95,
-          "net_margin_pct": 21.14,
-          "total_debt": null,
-          "cash": 1590528000.0
-        }
-      ],
-      "cagr": {
-        "revenue_pct": 6.1,
-        "net_income_pct": 22.36,
-        "eps_pct": 24.15,
-        "fcf_pct": 20.73,
-        "share_dilution_pct": -1.43
-      },
-      "ratios": {
-        "pe": 35.08,
-        "forward_pe": null,
-        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
-        "ps": 7.41,
-        "pb": 6.29,
-        "peg": 1.45,
-        "ev_to_ebitda": 25.95,
-        "fcf_yield_pct": 3.43,
-        "debt_to_equity": null,
-        "debt_to_ebitda": null,
-        "interest_coverage": 999.0,
-        "interest_coverage_note": "Minimal/no interest expense reported",
-        "current_ratio": 1.73,
-        "gross_margin_pct": 81.88,
-        "operating_margin_pct": 23.95,
-        "operating_margin_5y_delta_pp": 8.97,
-        "operating_margin_yoy_delta_pp": -0.85,
-        "net_margin_pct": 21.14,
-        "roe_pct": 19.01,
-        "roic_pct": 28.19,
-        "ocf_to_net_income": 1.33,
-        "fcf_to_net_income": 1.2,
-        "sbc_pct_revenue": 7.64,
-        "ar_minus_rev_gap_pp": -2.36
-      },
-      "peer_comparison": {
-        "pe": 42.92,
-        "ev_to_ebitda": 31.83,
-        "roic_pct": 19.6,
-        "roe_pct": 21.85,
-        "operating_margin_pct": 20.08,
-        "debt_to_ebitda": 1.65
-      },
-      "cash_allocation": {
-        "ocf": 959489000.0,
-        "capex": 90545000.0,
-        "acquisitions": 47619000.0,
-        "buybacks": 601113000.0,
-        "dividends": null,
-        "debt_issued": null,
-        "debt_repaid": null,
-        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
-      },
-      "liquidity": {
-        "stock": {
-          "source": "Unavailable",
-          "days_sampled": 0,
-          "last_close_usd": null,
-          "avg_daily_volume": null,
-          "avg_daily_dollar_volume_usd": null,
-          "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
-        },
-        "options": {
-          "source": "Unavailable",
-          "contracts_sampled": 0,
-          "options_volume": null,
-          "open_interest": null,
-          "avg_bid_ask_spread_pct": null,
-          "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
-        }
-      },
-      "flags": {
-        "assets_gt_liabilities": true,
-        "lt_assets_gt_lt_liabilities": true,
-        "consistently_profitable": true,
-        "debt_increased": false,
-        "debt_yoy_change_pct": null,
-        "cash_yoy_change_pct": 18.32,
-        "capex_yoy_change_pct": 109.3,
-        "had_profit_or_eps_dip": false,
-        "net_income_dip_years": [],
-        "eps_dip_years": []
-      },
-      "warnings": [],
-      "earnings": {
-        "mode": "quarterly",
-        "reported_in_window": false,
-        "date": "2026-09-30",
-        "eps_actual": 4.42,
-        "eps_estimate": 4.3407,
-        "eps_beat": true,
-        "revenue_actual": null,
-        "revenue_estimate": null,
-        "revenue_beat": null,
-        "beat_any": true,
-        "beats_last_4q": 4,
-        "quarters_checked": 4
-      },
-      "notes": {
-        "profit_dip_approved": true,
-        "profit_dip_reason": "No net income or EPS dip years reported, but higher investment in technology, facilities, and acquisitions weighed on margins.",
-        "debt_increase_approved": false,
-        "debt_increase_reason": "Unexplained in excerpts",
-        "cash_change_reason": "The increase in cash and investments was primarily due to cash provided by operating activities of $959.5 million, partially offset by $601.1 million for share repurchases and related excise taxes, $160.3 million for inventory, $47.6 million for the acquisition of a business, and $90.5 million for capital expenditures.",
-        "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": "",
-        "governance_warning": "",
-        "guidance_status": "unknown",
-        "major_negative_news": false,
-        "negative_news_detail": "",
-        "positive_news_headline": "Arista Tops William Blair\u2019s List of Winners in the Race to Protect Data Centers From Quantum Attacks",
-        "positive_news_url": "https://finnhub.io/api/news?id=91da354c2ff2b0fe76e2d1680a27be630ab68bf536e96a22364ac093371d1f23",
-        "main_risk": "F5 faces execution risk as higher ongoing investments and integration costs for recent acquisitions could weigh on profit margins despite solid revenue growth.",
-        "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
-      },
-      "filings": [
-        {
-          "form": "8-K",
-          "filing_date": "2026-12-04",
-          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000080/ffiv-20261203.htm"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-11-17",
-          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000077/ffiv-20260930.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-08-06",
-          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000067/ffiv-20260630.htm"
-        }
-      ]
-    },
-    {
       "ticker": "APP",
       "name": "AppLovin",
       "sector": "Communication Services",
@@ -2388,14 +1088,14 @@
         "Finnhub"
       ],
       "scores": {
-        "quality": 91.0,
+        "quality": 94.0,
         "valuation": 34.8
       },
       "market_cap_usd": 164865994077.0,
       "market_cap_source": "finnhub-live",
       "fair_value": {
         "fair_value_usd": 215.25,
-        "current_price_usd": 505.12,
+        "current_price_usd": 505.65,
         "upside_pct": -57.4,
         "status": "Expensive",
         "method": "5Y 2-Stage DCF (SEC FCF)",
@@ -2607,14 +1307,6 @@
           "trend": "$35M \u2192 $-193M \u2192 $357M \u2192 $1.6B \u2192 $3.3B",
           "reason": "One unprofitable year in 5Y window \u2014 check if one-time event.",
           "source": "SEC EDGAR (10-K)"
-        },
-        {
-          "rule": "Governance / Investigation Warning",
-          "metric": "Governance",
-          "value": "Review",
-          "trend": "Recent",
-          "reason": "Unexplained in excerpts",
-          "source": "Finnhub + Gemini"
         }
       ],
       "earnings": {
@@ -2635,17 +1327,17 @@
         "profit_dip_approved": false,
         "profit_dip_reason": "Unexplained in excerpts",
         "debt_increase_approved": true,
-        "debt_increase_reason": "Senior notes and credit agreement utilization to support capital needs and financial structure.",
-        "cash_change_reason": "Cash flows allocated to share buybacks of $2,191,944,000.0 and debt repayment of $200,000,000.0, with operating cash flows of $3,971,094,000.0.",
+        "debt_increase_reason": "Unexplained in excerpts",
+        "cash_change_reason": "Cash flows were allocated to share buybacks of $2,191,944,000.0 and debt repayment of $200,000,000.0, while OCF was $3,971,094,000.0.",
         "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": "Unexplained in excerpts",
-        "governance_warning": "Unexplained in excerpts",
+        "bankruptcy_or_fraud_detail": "",
+        "governance_warning": "",
         "guidance_status": "unknown",
         "major_negative_news": false,
-        "negative_news_detail": "Unexplained in excerpts",
-        "positive_news_headline": "AppLovin to Acquire Criteo in $1.5 Billion All-Cash Deal",
-        "positive_news_url": "https://finnhub.io/api/news?id=abe24d3f3221a7b10f5e7be3e3029d0940ea20d85d8a5d809ff718e7c154c4bd",
-        "main_risk": "The company's ability to maintain sufficient cash flows and capital resources to fund its debt service obligations and navigate prevailing economic conditions.",
+        "negative_news_detail": "",
+        "positive_news_headline": "Needham Raises AppLovin Stock Target to $550 on Criteo Deal",
+        "positive_news_url": "https://finnhub.io/api/news?id=8a1d142c6bfd9eeb4b302dbd8ce17b1ff090f3e3040149153f5927870cc093dd",
+        "main_risk": "Our ability to make scheduled payments on or to refinance our debt obligations depends on our financial condition and results of operations, which are subject to prevailing economic and competitive conditions and to certain financial, business, legislative, regulatory, and other factors beyond our control.",
         "confidence": "high",
         "analysis_mode": "gemini (gemini-3.5-flash-lite)"
       },
@@ -2664,6 +1356,1591 @@
           "form": "10-K",
           "filing_date": "2026-02-19",
           "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "sector": "Information Technology",
+      "industry_group": "Technology",
+      "sub_industry": "Systems Software",
+      "cik": "0000789019",
+      "status": "pass",
+      "reporting_period": "FY2026 (ended 2026-06-30)",
+      "data_sources": [
+        "SEC EDGAR (10-K/10-Q/8-K)",
+        "Finnhub"
+      ],
+      "scores": {
+        "quality": 93.1,
+        "valuation": 48.7
+      },
+      "market_cap_usd": 3407954869901.0,
+      "market_cap_source": "finnhub-live",
+      "fair_value": {
+        "fair_value_usd": 182.19,
+        "current_price_usd": 464.61,
+        "upside_pct": -60.8,
+        "status": "Expensive",
+        "method": "5Y 2-Stage DCF (SEC FCF)",
+        "assumptions": {
+          "base_fcf_b": 66.99,
+          "start_growth_pct": 13.0,
+          "wacc_pct": 9.5,
+          "terminal_growth_pct": 3.0
+        }
+      },
+      "years": [
+        {
+          "fy": 2022,
+          "end_date": "2022-06-30",
+          "revenue": 198270000000.0,
+          "gross_profit": 135620000000.0,
+          "net_income": 72738000000.0,
+          "eps": 9.65,
+          "ebitda": 95983000000.0,
+          "ocf": 89035000000.0,
+          "capex": 23886000000.0,
+          "fcf": 65149000000.0,
+          "gross_margin_pct": 68.4,
+          "operating_margin_pct": 42.06,
+          "net_margin_pct": 36.69,
+          "total_debt": 49781000000.0,
+          "cash": 13931000000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-06-30",
+          "revenue": 211915000000.0,
+          "gross_profit": 146052000000.0,
+          "net_income": 72361000000.0,
+          "eps": 9.68,
+          "ebitda": 99523000000.0,
+          "ocf": 87582000000.0,
+          "capex": 28107000000.0,
+          "fcf": 59475000000.0,
+          "gross_margin_pct": 68.92,
+          "operating_margin_pct": 41.77,
+          "net_margin_pct": 34.15,
+          "total_debt": 47237000000.0,
+          "cash": 34704000000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-06-30",
+          "revenue": 245122000000.0,
+          "gross_profit": 171008000000.0,
+          "net_income": 88136000000.0,
+          "eps": 11.8,
+          "ebitda": 124633000000.0,
+          "ocf": 118548000000.0,
+          "capex": 44477000000.0,
+          "fcf": 74071000000.0,
+          "gross_margin_pct": 69.76,
+          "operating_margin_pct": 44.64,
+          "net_margin_pct": 35.96,
+          "total_debt": 44937000000.0,
+          "cash": 18315000000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-06-30",
+          "revenue": 281724000000.0,
+          "gross_profit": 193893000000.0,
+          "net_income": 101832000000.0,
+          "eps": 13.64,
+          "ebitda": 150528000000.0,
+          "ocf": 136162000000.0,
+          "capex": 64551000000.0,
+          "fcf": 71611000000.0,
+          "gross_margin_pct": 68.82,
+          "operating_margin_pct": 45.62,
+          "net_margin_pct": 36.15,
+          "total_debt": 43151000000.0,
+          "cash": 30242000000.0
+        },
+        {
+          "fy": 2026,
+          "end_date": "2026-06-30",
+          "revenue": 331839000000.0,
+          "gross_profit": 225465000000.0,
+          "net_income": 133749000000.0,
+          "eps": 17.95,
+          "ebitda": 189537000000.0,
+          "ocf": 182935000000.0,
+          "capex": 115948000000.0,
+          "fcf": 66987000000.0,
+          "gross_margin_pct": 67.94,
+          "operating_margin_pct": 46.78,
+          "net_margin_pct": 40.31,
+          "total_debt": 40294000000.0,
+          "cash": 20935000000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 13.74,
+        "net_income_pct": 16.45,
+        "eps_pct": 16.78,
+        "fcf_pct": 0.7,
+        "share_dilution_pct": -0.29
+      },
+      "ratios": {
+        "pe": 23.89,
+        "forward_pe": null,
+        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
+        "ps": 9.84,
+        "pb": 8.09,
+        "peg": 1.42,
+        "ev_to_ebitda": 18.08,
+        "fcf_yield_pct": 1.97,
+        "debt_to_equity": 0.09,
+        "debt_to_ebitda": 0.21,
+        "interest_coverage": 999.0,
+        "interest_coverage_note": "Minimal/no interest expense reported",
+        "current_ratio": 1.23,
+        "gross_margin_pct": 67.94,
+        "operating_margin_pct": 46.78,
+        "operating_margin_5y_delta_pp": 4.72,
+        "operating_margin_yoy_delta_pp": 1.16,
+        "net_margin_pct": 40.31,
+        "roe_pct": 34.04,
+        "roic_pct": 27.1,
+        "ocf_to_net_income": 1.37,
+        "fcf_to_net_income": 0.5,
+        "sbc_pct_revenue": 3.74,
+        "ar_minus_rev_gap_pp": -2.1
+      },
+      "peer_comparison": {
+        "pe": 42.92,
+        "ev_to_ebitda": 31.83,
+        "roic_pct": 19.6,
+        "roe_pct": 21.85,
+        "operating_margin_pct": 20.08,
+        "debt_to_ebitda": 1.65
+      },
+      "cash_allocation": {
+        "ocf": 182935000000.0,
+        "capex": 115948000000.0,
+        "acquisitions": null,
+        "buybacks": 22271000000.0,
+        "dividends": 26445000000.0,
+        "debt_issued": null,
+        "debt_repaid": null,
+        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
+      },
+      "liquidity": {
+        "stock": {
+          "source": "Unavailable",
+          "days_sampled": 0,
+          "last_close_usd": null,
+          "avg_daily_volume": null,
+          "avg_daily_dollar_volume_usd": null,
+          "meets_10m_min": null,
+          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+        },
+        "options": {
+          "source": "Unavailable",
+          "contracts_sampled": 0,
+          "options_volume": null,
+          "open_interest": null,
+          "avg_bid_ask_spread_pct": null,
+          "avg_iv_pct": null,
+          "liquidity_tier": "Key Required",
+          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+        }
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "lt_assets_gt_lt_liabilities": true,
+        "consistently_profitable": true,
+        "debt_increased": false,
+        "debt_yoy_change_pct": -6.62,
+        "cash_yoy_change_pct": -30.78,
+        "capex_yoy_change_pct": 79.62,
+        "had_profit_or_eps_dip": true,
+        "net_income_dip_years": [
+          {
+            "fy": 2023,
+            "prev": 72738000000.0,
+            "curr": 72361000000.0,
+            "pct_change": -0.52
+          }
+        ],
+        "eps_dip_years": []
+      },
+      "warnings": [],
+      "earnings": {
+        "mode": "quarterly",
+        "reported_in_window": false,
+        "date": "2026-09-30",
+        "eps_actual": 4.89,
+        "eps_estimate": 4.824,
+        "eps_beat": true,
+        "revenue_actual": null,
+        "revenue_estimate": null,
+        "revenue_beat": null,
+        "beat_any": true,
+        "beats_last_4q": 4,
+        "quarters_checked": 4
+      },
+      "notes": {
+        "profit_dip_approved": true,
+        "profit_dip_reason": "Net income dip in FY 2023 was minor (-0.52%) and accompanied by long-term strategic investments in cloud offerings and AI training and other infrastructure as described in filings.",
+        "debt_increase_approved": true,
+        "debt_increase_reason": "Debt did not increase year-over-year (debt_increased is false, showing a 6.62% decline), so no debt expansion approval is required.",
+        "cash_change_reason": "Cash declined by 30.78% due to heavy capital allocation toward capital expenditures (115,948,000,000.0 USD), share buybacks (22,271,000,000.0 USD), and dividend payments (26,445,000,000.0 USD) supported by operating cash flow.",
+        "bankruptcy_or_fraud_flag": false,
+        "bankruptcy_or_fraud_detail": "No going-concern warnings, bankruptcies, debt defaults, covenant breaches, or accounting frauds were mentioned in the disclosures or news excerpts.",
+        "governance_warning": "",
+        "guidance_status": "unknown",
+        "major_negative_news": false,
+        "negative_news_detail": "",
+        "positive_news_headline": "Microsoft Stock Leads This AI Trade as Foreign Money Returns to US Tech",
+        "positive_news_url": "https://finnhub.io/api/news?id=eb0b1910151169fc006d11ecdd3746dd1e2fa24c799dae9b8c8d73941f5694d3",
+        "main_risk": "Microsoft faces execution and financial risks from massive capital expenditures required to scale cloud infrastructure and artificial intelligence training.",
+        "confidence": "high",
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
+      },
+      "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-12-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-28",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-07-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "DXCM",
+      "name": "Dexcom",
+      "sector": "Health Care",
+      "industry_group": "Healthcare",
+      "sub_industry": "Health Care Equipment",
+      "cik": "0001093557",
+      "status": "pass",
+      "reporting_period": "FY2025 (ended 2025-12-31)",
+      "data_sources": [
+        "SEC EDGAR (10-K/10-Q/8-K)",
+        "Finnhub"
+      ],
+      "scores": {
+        "quality": 91.8,
+        "valuation": 62.7
+      },
+      "market_cap_usd": 29962876168.0,
+      "market_cap_source": "finnhub-live",
+      "fair_value": {
+        "fair_value_usd": 66.8,
+        "current_price_usd": 81.91,
+        "upside_pct": -18.4,
+        "status": "Expensive",
+        "method": "5Y 2-Stage DCF (SEC FCF)",
+        "assumptions": {
+          "base_fcf_b": 1.08,
+          "start_growth_pct": 18.0,
+          "wacc_pct": 8.8,
+          "terminal_growth_pct": 2.5
+        }
+      },
+      "years": [
+        {
+          "fy": 2021,
+          "end_date": "2021-12-31",
+          "revenue": 2448500000.0,
+          "gross_profit": 1680500000.0,
+          "net_income": 216900000.0,
+          "eps": 0.53,
+          "ebitda": 367800000.0,
+          "ocf": 442500000.0,
+          "capex": 389200000.0,
+          "fcf": 53300000.0,
+          "gross_margin_pct": 68.63,
+          "operating_margin_pct": 10.86,
+          "net_margin_pct": 8.86,
+          "total_debt": null,
+          "cash": 1052600000.0
+        },
+        {
+          "fy": 2022,
+          "end_date": "2022-12-31",
+          "revenue": 2909800000.0,
+          "gross_profit": 1883100000.0,
+          "net_income": 341200000.0,
+          "eps": 0.82,
+          "ebitda": 547100000.0,
+          "ocf": 669500000.0,
+          "capex": 364800000.0,
+          "fcf": 304700000.0,
+          "gross_margin_pct": 64.72,
+          "operating_margin_pct": 13.44,
+          "net_margin_pct": 11.73,
+          "total_debt": null,
+          "cash": 642300000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-12-31",
+          "revenue": 3622300000.0,
+          "gross_profit": 2288900000.0,
+          "net_income": 541500000.0,
+          "eps": 1.3,
+          "ebitda": 783700000.0,
+          "ocf": 748500000.0,
+          "capex": 236600000.0,
+          "fcf": 511900000.0,
+          "gross_margin_pct": 63.19,
+          "operating_margin_pct": 16.5,
+          "net_margin_pct": 14.95,
+          "total_debt": null,
+          "cash": 566300000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-12-31",
+          "revenue": 4033000000.0,
+          "gross_profit": 2438200000.0,
+          "net_income": 576200000.0,
+          "eps": 1.42,
+          "ebitda": 817700000.0,
+          "ocf": 989500000.0,
+          "capex": 358800000.0,
+          "fcf": 630700000.0,
+          "gross_margin_pct": 60.46,
+          "operating_margin_pct": 14.88,
+          "net_margin_pct": 14.29,
+          "total_debt": null,
+          "cash": 606100000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-12-31",
+          "revenue": 4662000000.0,
+          "gross_profit": 2801900000.0,
+          "net_income": 836300000.0,
+          "eps": 2.09,
+          "ebitda": 1163600000.0,
+          "ocf": 1440700000.0,
+          "capex": 363500000.0,
+          "fcf": 1077200000.0,
+          "gross_margin_pct": 60.1,
+          "operating_margin_pct": 19.56,
+          "net_margin_pct": 17.94,
+          "total_debt": null,
+          "cash": 917700000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 17.47,
+        "net_income_pct": 40.13,
+        "eps_pct": 40.92,
+        "fcf_pct": 112.03,
+        "share_dilution_pct": -1.39
+      },
+      "ratios": {
+        "pe": 30.23,
+        "forward_pe": null,
+        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
+        "ps": 5.87,
+        "pb": 12.84,
+        "peg": 0.74,
+        "ev_to_ebitda": 24.96,
+        "fcf_yield_pct": 3.6,
+        "debt_to_equity": null,
+        "debt_to_ebitda": null,
+        "interest_coverage": 63.76,
+        "interest_coverage_note": "EBIT / Interest Expense",
+        "current_ratio": 1.88,
+        "gross_margin_pct": 60.1,
+        "operating_margin_pct": 19.56,
+        "operating_margin_5y_delta_pp": 8.7,
+        "operating_margin_yoy_delta_pp": 4.68,
+        "net_margin_pct": 17.94,
+        "roe_pct": 34.5,
+        "roic_pct": 38.32,
+        "ocf_to_net_income": 1.72,
+        "fcf_to_net_income": 1.29,
+        "sbc_pct_revenue": 3.42,
+        "ar_minus_rev_gap_pp": 5.32
+      },
+      "peer_comparison": {
+        "pe": 44.24,
+        "ev_to_ebitda": 31.54,
+        "roic_pct": 10.72,
+        "roe_pct": 14.07,
+        "operating_margin_pct": 14.98,
+        "debt_to_ebitda": 2.78
+      },
+      "cash_allocation": {
+        "ocf": 1440700000.0,
+        "capex": 363500000.0,
+        "acquisitions": null,
+        "buybacks": 500000000.0,
+        "dividends": null,
+        "debt_issued": null,
+        "debt_repaid": null,
+        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
+      },
+      "liquidity": {
+        "stock": {
+          "source": "Unavailable",
+          "days_sampled": 0,
+          "last_close_usd": null,
+          "avg_daily_volume": null,
+          "avg_daily_dollar_volume_usd": null,
+          "meets_10m_min": null,
+          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+        },
+        "options": {
+          "source": "Unavailable",
+          "contracts_sampled": 0,
+          "options_volume": null,
+          "open_interest": null,
+          "avg_bid_ask_spread_pct": null,
+          "avg_iv_pct": null,
+          "liquidity_tier": "Key Required",
+          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+        }
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "lt_assets_gt_lt_liabilities": true,
+        "consistently_profitable": true,
+        "debt_increased": false,
+        "debt_yoy_change_pct": null,
+        "cash_yoy_change_pct": 51.41,
+        "capex_yoy_change_pct": 1.31,
+        "had_profit_or_eps_dip": false,
+        "net_income_dip_years": [],
+        "eps_dip_years": []
+      },
+      "warnings": [
+        {
+          "rule": "Gross Margin Compression",
+          "metric": "5Y Gross Margin \u0394",
+          "value": "-8.53pp",
+          "trend": "10.9% \u2192 13.4% \u2192 16.5% \u2192 14.9% \u2192 19.6%",
+          "reason": "Gross margin shrank materially over 5 years.",
+          "source": "SEC EDGAR (10-K)"
+        },
+        {
+          "rule": "Governance / Investigation Warning",
+          "metric": "Governance",
+          "value": "Review",
+          "trend": "Recent",
+          "reason": "None noted in disclosures.",
+          "source": "Finnhub + Gemini"
+        }
+      ],
+      "earnings": {
+        "mode": "quarterly",
+        "reported_in_window": false,
+        "date": "2026-09-30",
+        "eps_actual": 0.73,
+        "eps_estimate": 0.6874,
+        "eps_beat": true,
+        "revenue_actual": null,
+        "revenue_estimate": null,
+        "revenue_beat": null,
+        "beat_any": true,
+        "beats_last_4q": 3,
+        "quarters_checked": 4
+      },
+      "notes": {
+        "profit_dip_approved": true,
+        "profit_dip_reason": "No profit dips occurred as net income and EPS CAGRs are positive at 40.13% and 40.92% respectively with no dip years.",
+        "debt_increase_approved": false,
+        "debt_increase_reason": "Unexplained in excerpts",
+        "cash_change_reason": "Operating cash flow of $1.44 billion funded capital expenditures of $363.5 million and share buybacks of $500 million, contributing to a 51.41% increase in cash year-over-year.",
+        "bankruptcy_or_fraud_flag": false,
+        "bankruptcy_or_fraud_detail": "",
+        "governance_warning": "None noted in disclosures.",
+        "guidance_status": "unknown",
+        "major_negative_news": false,
+        "negative_news_detail": "",
+        "positive_news_headline": "Can DexCom (DXCM) Justify Its Price As Cash Flow Builds?",
+        "positive_news_url": "https://finnhub.io/api/news?id=de330b7057888830e82f0436735920f3f77ef67621677fa4129223d4d2f74ac8",
+        "main_risk": "Dexcom faces risks related to future financial performance, debt service obligations, and the execution of ongoing capital investments and international manufacturing facility expansions.",
+        "confidence": "high",
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
+      },
+      "filings": [
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000195/dxcm-20260930.htm"
+        },
+        {
+          "form": "8-K",
+          "filing_date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000193/dxcm-20261029.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-02-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1093557/000109355726000027/dxcm-20251231.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "VRT",
+      "name": "Vertiv",
+      "sector": "Industrials",
+      "industry_group": "Industrials",
+      "sub_industry": "Electrical Components & Equipment",
+      "cik": "0001674101",
+      "status": "pass",
+      "reporting_period": "FY2025 (ended 2025-12-31)",
+      "data_sources": [
+        "SEC EDGAR (10-K/10-Q/8-K)",
+        "Finnhub"
+      ],
+      "scores": {
+        "quality": 91.7,
+        "valuation": 28.1
+      },
+      "market_cap_usd": 73858440000.0,
+      "market_cap_source": "finnhub-live",
+      "fair_value": {
+        "fair_value_usd": 114.73,
+        "current_price_usd": 185.86,
+        "upside_pct": -38.3,
+        "status": "Expensive",
+        "method": "5Y 2-Stage DCF (SEC FCF)",
+        "assumptions": {
+          "base_fcf_b": 1.89,
+          "start_growth_pct": 18.0,
+          "wacc_pct": 8.8,
+          "terminal_growth_pct": 2.5
+        }
+      },
+      "years": [
+        {
+          "fy": 2021,
+          "end_date": "2021-12-31",
+          "revenue": 4998100000.0,
+          "gross_profit": 1522700000.0,
+          "net_income": 119600000.0,
+          "eps": 0.33,
+          "ebitda": 486900000.0,
+          "ocf": 210900000.0,
+          "capex": 73400000.0,
+          "fcf": 137500000.0,
+          "gross_margin_pct": 30.47,
+          "operating_margin_pct": 5.2,
+          "net_margin_pct": 2.39,
+          "total_debt": 2972300000.0,
+          "cash": 439100000.0
+        },
+        {
+          "fy": 2022,
+          "end_date": "2022-12-31",
+          "revenue": 5691500000.0,
+          "gross_profit": 1616100000.0,
+          "net_income": 76600000.0,
+          "eps": -0.04,
+          "ebitda": 525800000.0,
+          "ocf": -152800000.0,
+          "capex": 100000000.0,
+          "fcf": -252800000.0,
+          "gross_margin_pct": 28.39,
+          "operating_margin_pct": 3.93,
+          "net_margin_pct": 1.35,
+          "total_debt": 3190900000.0,
+          "cash": 260600000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-12-31",
+          "revenue": 6863200000.0,
+          "gross_profit": 2400500000.0,
+          "net_income": 460200000.0,
+          "eps": 1.19,
+          "ebitda": 1143200000.0,
+          "ocf": 900500000.0,
+          "capex": 127900000.0,
+          "fcf": 772600000.0,
+          "gross_margin_pct": 34.98,
+          "operating_margin_pct": 12.71,
+          "net_margin_pct": 6.71,
+          "total_debt": 2940900000.0,
+          "cash": 780400000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-12-31",
+          "revenue": 8011800000.0,
+          "gross_profit": 2934200000.0,
+          "net_income": 495800000.0,
+          "eps": 1.28,
+          "ebitda": 1644400000.0,
+          "ocf": 1319300000.0,
+          "capex": 167000000.0,
+          "fcf": 1152300000.0,
+          "gross_margin_pct": 36.62,
+          "operating_margin_pct": 17.07,
+          "net_margin_pct": 6.19,
+          "total_debt": 2928200000.0,
+          "cash": 1227600000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-12-31",
+          "revenue": 10229900000.0,
+          "gross_profit": 3715200000.0,
+          "net_income": 1332800000.0,
+          "eps": 3.41,
+          "ebitda": 2138300000.0,
+          "ocf": 2113800000.0,
+          "capex": 220000000.0,
+          "fcf": 1893800000.0,
+          "gross_margin_pct": 36.32,
+          "operating_margin_pct": 17.89,
+          "net_margin_pct": 13.03,
+          "total_debt": 2913000000.0,
+          "cash": 1728400000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 19.61,
+        "net_income_pct": 82.71,
+        "eps_pct": 79.29,
+        "fcf_pct": 92.65,
+        "share_dilution_pct": 2.05
+      },
+      "ratios": {
+        "pe": 31.97,
+        "forward_pe": null,
+        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
+        "ps": 5.11,
+        "pb": 16.89,
+        "peg": 0.4,
+        "ev_to_ebitda": 35.09,
+        "fcf_yield_pct": 2.56,
+        "debt_to_equity": 0.74,
+        "debt_to_ebitda": 1.36,
+        "interest_coverage": 21.25,
+        "interest_coverage_note": "EBIT / Interest Expense",
+        "current_ratio": 1.55,
+        "gross_margin_pct": 36.32,
+        "operating_margin_pct": 17.89,
+        "operating_margin_5y_delta_pp": 12.69,
+        "operating_margin_yoy_delta_pp": 0.82,
+        "net_margin_pct": 13.03,
+        "roe_pct": 41.81,
+        "roic_pct": 27.31,
+        "ocf_to_net_income": 1.59,
+        "fcf_to_net_income": 1.42,
+        "sbc_pct_revenue": 0.45,
+        "ar_minus_rev_gap_pp": 3.9
+      },
+      "peer_comparison": {
+        "pe": 25.14,
+        "ev_to_ebitda": 19.21,
+        "roic_pct": 16.32,
+        "roe_pct": 23.99,
+        "operating_margin_pct": 17.09,
+        "debt_to_ebitda": 2.12
+      },
+      "cash_allocation": {
+        "ocf": 2113800000.0,
+        "capex": 220000000.0,
+        "acquisitions": 1184800000.0,
+        "buybacks": 0.0,
+        "dividends": 66600000.0,
+        "debt_issued": null,
+        "debt_repaid": null,
+        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
+      },
+      "liquidity": {
+        "stock": {
+          "source": "Unavailable",
+          "days_sampled": 0,
+          "last_close_usd": null,
+          "avg_daily_volume": null,
+          "avg_daily_dollar_volume_usd": null,
+          "meets_10m_min": null,
+          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+        },
+        "options": {
+          "source": "Unavailable",
+          "contracts_sampled": 0,
+          "options_volume": null,
+          "open_interest": null,
+          "avg_bid_ask_spread_pct": null,
+          "avg_iv_pct": null,
+          "liquidity_tier": "Key Required",
+          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+        }
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "lt_assets_gt_lt_liabilities": true,
+        "consistently_profitable": true,
+        "debt_increased": false,
+        "debt_yoy_change_pct": -0.52,
+        "cash_yoy_change_pct": 40.8,
+        "capex_yoy_change_pct": 31.74,
+        "had_profit_or_eps_dip": true,
+        "net_income_dip_years": [
+          {
+            "fy": 2022,
+            "prev": 119600000.0,
+            "curr": 76600000.0,
+            "pct_change": -35.95
+          }
+        ],
+        "eps_dip_years": [
+          {
+            "fy": 2022,
+            "prev": 0.33,
+            "curr": -0.04,
+            "pct_change": -112.12
+          }
+        ]
+      },
+      "warnings": [],
+      "earnings": {
+        "mode": "quarterly",
+        "reported_in_window": false,
+        "date": "2026-09-30",
+        "eps_actual": 2.21,
+        "eps_estimate": 1.8488,
+        "eps_beat": true,
+        "revenue_actual": null,
+        "revenue_estimate": null,
+        "revenue_beat": null,
+        "beat_any": true,
+        "beats_last_4q": 4,
+        "quarters_checked": 4
+      },
+      "notes": {
+        "profit_dip_approved": false,
+        "profit_dip_reason": "Unexplained in excerpts",
+        "debt_increase_approved": true,
+        "debt_increase_reason": "Unexplained in excerpts",
+        "cash_change_reason": "Cash was allocated to capital expenditures ($220,000,000.0), acquisitions ($1,184,800,000.0), and dividends ($66,600,000.0) out of operating cash flow ($2,113,800,000.0), with debt issued and repaid reported as null.",
+        "bankruptcy_or_fraud_flag": false,
+        "bankruptcy_or_fraud_detail": "",
+        "governance_warning": "",
+        "guidance_status": "raised",
+        "major_negative_news": false,
+        "negative_news_detail": "",
+        "positive_news_headline": "Vertiv Holdings Co (VRT) Completed A 30MW AI Liquid Cooling Deployment In Mumbai",
+        "positive_news_url": "https://finnhub.io/api/news?id=c2412ce6bb64280a19221450660b52c3c11ab3adafcac8548e1bbbef511693f9",
+        "main_risk": "Vertiv faces the risk of supply chain and power bottlenecks as well as intense competitive pressures in scaling its data center infrastructure to meet surging artificial intelligence demand.",
+        "confidence": "high",
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
+      },
+      "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-11-13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026073564/vrt-20261113.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-28",
+          "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-02-13",
+          "url": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "ISRG",
+      "name": "Intuitive Surgical",
+      "sector": "Health Care",
+      "industry_group": "Healthcare",
+      "sub_industry": "Health Care Equipment",
+      "cik": "0001035267",
+      "status": "pass",
+      "reporting_period": "FY2025 (ended 2025-12-31)",
+      "data_sources": [
+        "SEC EDGAR (10-K/10-Q/8-K)",
+        "Finnhub"
+      ],
+      "scores": {
+        "quality": 91.5,
+        "valuation": 22.6
+      },
+      "market_cap_usd": 149653021728.0,
+      "market_cap_source": "finnhub-live",
+      "fair_value": {
+        "fair_value_usd": 125.89,
+        "current_price_usd": 437.91,
+        "upside_pct": -71.3,
+        "status": "Expensive",
+        "method": "5Y 2-Stage DCF (SEC FCF)",
+        "assumptions": {
+          "base_fcf_b": 2.0,
+          "start_growth_pct": 12.4,
+          "wacc_pct": 8.8,
+          "terminal_growth_pct": 2.5
+        }
+      },
+      "years": [
+        {
+          "fy": 2021,
+          "end_date": "2021-12-31",
+          "revenue": 5710100000.0,
+          "gross_profit": 3958500000.0,
+          "net_income": 1704600000.0,
+          "eps": 4.66,
+          "ebitda": 2101000000.0,
+          "ocf": 2089400000.0,
+          "capex": 339500000.0,
+          "fcf": 1749900000.0,
+          "gross_margin_pct": 69.32,
+          "operating_margin_pct": 31.89,
+          "net_margin_pct": 29.85,
+          "total_debt": null,
+          "cash": 1290900000.0
+        },
+        {
+          "fy": 2022,
+          "end_date": "2022-12-31",
+          "revenue": 6222200000.0,
+          "gross_profit": 4196000000.0,
+          "net_income": 1322300000.0,
+          "eps": 3.65,
+          "ebitda": 1903100000.0,
+          "ocf": 1490800000.0,
+          "capex": 532400000.0,
+          "fcf": 958400000.0,
+          "gross_margin_pct": 67.44,
+          "operating_margin_pct": 25.35,
+          "net_margin_pct": 21.25,
+          "total_debt": null,
+          "cash": 1581200000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-12-31",
+          "revenue": 7124100000.0,
+          "gross_profit": 4729500000.0,
+          "net_income": 1798000000.0,
+          "eps": 5.03,
+          "ebitda": 2148800000.0,
+          "ocf": 1813800000.0,
+          "capex": 1064200000.0,
+          "fcf": 749600000.0,
+          "gross_margin_pct": 66.39,
+          "operating_margin_pct": 24.8,
+          "net_margin_pct": 25.24,
+          "total_debt": null,
+          "cash": 2750100000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-12-31",
+          "revenue": 8352100000.0,
+          "gross_profit": 5634200000.0,
+          "net_income": 2322600000.0,
+          "eps": 6.42,
+          "ebitda": 2787900000.0,
+          "ocf": 2415000000.0,
+          "capex": 1111200000.0,
+          "fcf": 1303800000.0,
+          "gross_margin_pct": 67.46,
+          "operating_margin_pct": 28.12,
+          "net_margin_pct": 27.81,
+          "total_debt": null,
+          "cash": 2027400000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-12-31",
+          "revenue": 10064700000.0,
+          "gross_profit": 6642300000.0,
+          "net_income": 2856000000.0,
+          "eps": 7.87,
+          "ebitda": 3545500000.0,
+          "ocf": 3030500000.0,
+          "capex": 539800000.0,
+          "fcf": 2490700000.0,
+          "gross_margin_pct": 66.0,
+          "operating_margin_pct": 29.27,
+          "net_margin_pct": 28.38,
+          "total_debt": null,
+          "cash": 3368000000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 15.22,
+        "net_income_pct": 13.77,
+        "eps_pct": 14.0,
+        "fcf_pct": 9.23,
+        "share_dilution_pct": -0.21
+      },
+      "ratios": {
+        "pe": 50.61,
+        "forward_pe": null,
+        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
+        "ps": 12.93,
+        "pb": 8.91,
+        "peg": 3.61,
+        "ev_to_ebitda": 41.26,
+        "fcf_yield_pct": 1.66,
+        "debt_to_equity": null,
+        "debt_to_ebitda": null,
+        "interest_coverage": 999.0,
+        "interest_coverage_note": "Minimal/no interest expense reported",
+        "current_ratio": 4.87,
+        "gross_margin_pct": 66.0,
+        "operating_margin_pct": 29.27,
+        "operating_margin_5y_delta_pp": -2.62,
+        "operating_margin_yoy_delta_pp": 1.15,
+        "net_margin_pct": 28.38,
+        "roe_pct": 16.67,
+        "roic_pct": 17.7,
+        "ocf_to_net_income": 1.06,
+        "fcf_to_net_income": 0.87,
+        "sbc_pct_revenue": 7.83,
+        "ar_minus_rev_gap_pp": 4.13
+      },
+      "peer_comparison": {
+        "pe": 44.24,
+        "ev_to_ebitda": 31.54,
+        "roic_pct": 10.72,
+        "roe_pct": 14.07,
+        "operating_margin_pct": 14.98,
+        "debt_to_ebitda": 2.78
+      },
+      "cash_allocation": {
+        "ocf": 3030500000.0,
+        "capex": 539800000.0,
+        "acquisitions": 13900000.0,
+        "buybacks": 2295300000.0,
+        "dividends": null,
+        "debt_issued": null,
+        "debt_repaid": null,
+        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
+      },
+      "liquidity": {
+        "stock": {
+          "source": "Unavailable",
+          "days_sampled": 0,
+          "last_close_usd": null,
+          "avg_daily_volume": null,
+          "avg_daily_dollar_volume_usd": null,
+          "meets_10m_min": null,
+          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+        },
+        "options": {
+          "source": "Unavailable",
+          "contracts_sampled": 0,
+          "options_volume": null,
+          "open_interest": null,
+          "avg_bid_ask_spread_pct": null,
+          "avg_iv_pct": null,
+          "liquidity_tier": "Key Required",
+          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+        }
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "lt_assets_gt_lt_liabilities": true,
+        "consistently_profitable": true,
+        "debt_increased": false,
+        "debt_yoy_change_pct": null,
+        "cash_yoy_change_pct": 66.12,
+        "capex_yoy_change_pct": -51.42,
+        "had_profit_or_eps_dip": true,
+        "net_income_dip_years": [
+          {
+            "fy": 2022,
+            "prev": 1704600000.0,
+            "curr": 1322300000.0,
+            "pct_change": -22.43
+          }
+        ],
+        "eps_dip_years": [
+          {
+            "fy": 2022,
+            "prev": 4.66,
+            "curr": 3.65,
+            "pct_change": -21.67
+          }
+        ]
+      },
+      "warnings": [],
+      "earnings": {
+        "mode": "quarterly",
+        "reported_in_window": false,
+        "date": "2026-09-30",
+        "eps_actual": 3.0,
+        "eps_estimate": 2.6956,
+        "eps_beat": true,
+        "revenue_actual": null,
+        "revenue_estimate": null,
+        "revenue_beat": null,
+        "beat_any": true,
+        "beats_last_4q": 4,
+        "quarters_checked": 4
+      },
+      "notes": {
+        "profit_dip_approved": true,
+        "profit_dip_reason": "Unexplained in excerpts",
+        "debt_increase_approved": false,
+        "debt_increase_reason": "Unexplained in excerpts",
+        "cash_change_reason": "For the reported period, operating cash flow was $3,030,500,000, while cash outflows included capital expenditures of $539,800,000, business acquisitions of $13,900,000, and share buybacks of $2,295,300,000.",
+        "bankruptcy_or_fraud_flag": false,
+        "bankruptcy_or_fraud_detail": "",
+        "governance_warning": "",
+        "guidance_status": "unknown",
+        "major_negative_news": false,
+        "negative_news_detail": "",
+        "positive_news_headline": "Germany Service Robotics Market Forecast 2026-2034 | AI Automation and Labor Gaps Fuel 35% CAGR and a $28.15 Billion Opportunity",
+        "positive_news_url": "https://finnhub.io/api/news?id=373e841fd51ed3077929f6ad1632ae6de7b8a67ea95150ac2fc0920fe2aa5f4f",
+        "main_risk": "Intuitive Surgical faces ongoing execution and adoption risks related to scaling newer platforms like the da Vinci 5 and Ion systems, alongside increasing regulatory and competitive pressures in robotic surgery.",
+        "confidence": "high",
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
+      },
+      "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-11-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000074/isrg-20261029.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-21",
+          "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-02-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "FFIV",
+      "name": "F5, Inc.",
+      "sector": "Information Technology",
+      "industry_group": "Technology",
+      "sub_industry": "Communications Equipment",
+      "cik": "0001048695",
+      "status": "pass",
+      "reporting_period": "FY2026 (ended 2026-09-30)",
+      "data_sources": [
+        "SEC EDGAR (10-K/10-Q/8-K)",
+        "Finnhub"
+      ],
+      "scores": {
+        "quality": 91.0,
+        "valuation": 53.6
+      },
+      "market_cap_usd": 25330297274.0,
+      "market_cap_source": "finnhub-live",
+      "fair_value": {
+        "fair_value_usd": 336.46,
+        "current_price_usd": 449.8,
+        "upside_pct": -25.2,
+        "status": "Expensive",
+        "method": "5Y 2-Stage DCF (SEC FCF)",
+        "assumptions": {
+          "base_fcf_b": 0.87,
+          "start_growth_pct": 12.9,
+          "wacc_pct": 9.5,
+          "terminal_growth_pct": 3.0
+        }
+      },
+      "years": [
+        {
+          "fy": 2022,
+          "end_date": "2022-09-30",
+          "revenue": 2695845000.0,
+          "gross_profit": 2156218000.0,
+          "net_income": 322160000.0,
+          "eps": 5.27,
+          "ebitda": 519401000.0,
+          "ocf": 442631000.0,
+          "capex": 33624000.0,
+          "fcf": 409007000.0,
+          "gross_margin_pct": 79.98,
+          "operating_margin_pct": 14.98,
+          "net_margin_pct": 11.95,
+          "total_debt": 349772000.0,
+          "cash": 758012000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-09-30",
+          "revenue": 2813169000.0,
+          "gross_profit": 2219861000.0,
+          "net_income": 394948000.0,
+          "eps": 6.55,
+          "ebitda": 585270000.0,
+          "ocf": 653409000.0,
+          "capex": 54184000.0,
+          "fcf": 599225000.0,
+          "gross_margin_pct": 78.91,
+          "operating_margin_pct": 16.8,
+          "net_margin_pct": 14.04,
+          "total_debt": 0.0,
+          "cash": 797163000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-09-30",
+          "revenue": 2816120000.0,
+          "gross_profit": 2258473000.0,
+          "net_income": 566778000.0,
+          "eps": 9.55,
+          "ebitda": 765582000.0,
+          "ocf": 792419000.0,
+          "capex": 30412000.0,
+          "fcf": 762007000.0,
+          "gross_margin_pct": 80.2,
+          "operating_margin_pct": 23.39,
+          "net_margin_pct": 20.13,
+          "total_debt": null,
+          "cash": 1074602000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-09-30",
+          "revenue": 3088072000.0,
+          "gross_profit": 2514094000.0,
+          "net_income": 692380000.0,
+          "eps": 11.8,
+          "ebitda": 858348000.0,
+          "ocf": 949666000.0,
+          "capex": 43260000.0,
+          "fcf": 906406000.0,
+          "gross_margin_pct": 81.41,
+          "operating_margin_pct": 24.8,
+          "net_margin_pct": 22.42,
+          "total_debt": null,
+          "cash": 1344273000.0
+        },
+        {
+          "fy": 2026,
+          "end_date": "2026-09-30",
+          "revenue": 3416669000.0,
+          "gross_profit": 2797455000.0,
+          "net_income": 722149000.0,
+          "eps": 12.52,
+          "ebitda": 914746000.0,
+          "ocf": 959489000.0,
+          "capex": 90545000.0,
+          "fcf": 868944000.0,
+          "gross_margin_pct": 81.88,
+          "operating_margin_pct": 23.95,
+          "net_margin_pct": 21.14,
+          "total_debt": null,
+          "cash": 1590528000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 6.1,
+        "net_income_pct": 22.36,
+        "eps_pct": 24.15,
+        "fcf_pct": 20.73,
+        "share_dilution_pct": -1.43
+      },
+      "ratios": {
+        "pe": 35.08,
+        "forward_pe": null,
+        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
+        "ps": 7.41,
+        "pb": 6.29,
+        "peg": 1.45,
+        "ev_to_ebitda": 25.95,
+        "fcf_yield_pct": 3.43,
+        "debt_to_equity": null,
+        "debt_to_ebitda": null,
+        "interest_coverage": 999.0,
+        "interest_coverage_note": "Minimal/no interest expense reported",
+        "current_ratio": 1.73,
+        "gross_margin_pct": 81.88,
+        "operating_margin_pct": 23.95,
+        "operating_margin_5y_delta_pp": 8.97,
+        "operating_margin_yoy_delta_pp": -0.85,
+        "net_margin_pct": 21.14,
+        "roe_pct": 19.01,
+        "roic_pct": 28.19,
+        "ocf_to_net_income": 1.33,
+        "fcf_to_net_income": 1.2,
+        "sbc_pct_revenue": 7.64,
+        "ar_minus_rev_gap_pp": -2.36
+      },
+      "peer_comparison": {
+        "pe": 42.92,
+        "ev_to_ebitda": 31.83,
+        "roic_pct": 19.6,
+        "roe_pct": 21.85,
+        "operating_margin_pct": 20.08,
+        "debt_to_ebitda": 1.65
+      },
+      "cash_allocation": {
+        "ocf": 959489000.0,
+        "capex": 90545000.0,
+        "acquisitions": 47619000.0,
+        "buybacks": 601113000.0,
+        "dividends": null,
+        "debt_issued": null,
+        "debt_repaid": null,
+        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
+      },
+      "liquidity": {
+        "stock": {
+          "source": "Unavailable",
+          "days_sampled": 0,
+          "last_close_usd": null,
+          "avg_daily_volume": null,
+          "avg_daily_dollar_volume_usd": null,
+          "meets_10m_min": null,
+          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+        },
+        "options": {
+          "source": "Unavailable",
+          "contracts_sampled": 0,
+          "options_volume": null,
+          "open_interest": null,
+          "avg_bid_ask_spread_pct": null,
+          "avg_iv_pct": null,
+          "liquidity_tier": "Key Required",
+          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+        }
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "lt_assets_gt_lt_liabilities": true,
+        "consistently_profitable": true,
+        "debt_increased": false,
+        "debt_yoy_change_pct": null,
+        "cash_yoy_change_pct": 18.32,
+        "capex_yoy_change_pct": 109.3,
+        "had_profit_or_eps_dip": false,
+        "net_income_dip_years": [],
+        "eps_dip_years": []
+      },
+      "warnings": [],
+      "earnings": {
+        "mode": "quarterly",
+        "reported_in_window": false,
+        "date": "2026-09-30",
+        "eps_actual": 4.42,
+        "eps_estimate": 4.3407,
+        "eps_beat": true,
+        "revenue_actual": null,
+        "revenue_estimate": null,
+        "revenue_beat": null,
+        "beat_any": true,
+        "beats_last_4q": 4,
+        "quarters_checked": 4
+      },
+      "notes": {
+        "profit_dip_approved": true,
+        "profit_dip_reason": "No net income or EPS dips were reported; CAGRs are positive with net income growing at 22.36% and EPS at 24.15%.",
+        "debt_increase_approved": true,
+        "debt_increase_reason": "Unexplained in excerpts",
+        "cash_change_reason": "The increase in cash and investments was primarily driven by cash provided by operating activities of $959.5 million, partially offset by $601.1 million used for share repurchases and related excise taxes, $90.5 million for capital expenditures, $47.6 million for business acquisitions, and $160.3 million used for inventory purchases.",
+        "bankruptcy_or_fraud_flag": false,
+        "bankruptcy_or_fraud_detail": "",
+        "governance_warning": "",
+        "guidance_status": "unknown",
+        "major_negative_news": false,
+        "negative_news_detail": "",
+        "positive_news_headline": "Arista Tops William Blair\u2019s List of Winners in the Race to Protect Data Centers From Quantum Attacks",
+        "positive_news_url": "https://finnhub.io/api/news?id=91da354c2ff2b0fe76e2d1680a27be630ab68bf536e96a22364ac093371d1f23",
+        "main_risk": "Higher operating and technology investments could weigh on profit margins if execution does not keep pace with expectations.",
+        "confidence": "high",
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
+      },
+      "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-12-04",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000080/ffiv-20261203.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-11-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000077/ffiv-20260930.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-08-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000067/ffiv-20260630.htm"
+        }
+      ]
+    },
+    {
+      "ticker": "EME",
+      "name": "Emcor",
+      "sector": "Industrials",
+      "industry_group": "Industrials",
+      "sub_industry": "Construction & Engineering",
+      "cik": "0000105634",
+      "status": "pass",
+      "reporting_period": "FY2025 (ended 2025-12-31)",
+      "data_sources": [
+        "SEC EDGAR (10-K/10-Q/8-K)",
+        "Finnhub"
+      ],
+      "scores": {
+        "quality": 88.7,
+        "valuation": 68.5
+      },
+      "market_cap_usd": 29661432102.0,
+      "market_cap_source": "finnhub-live",
+      "fair_value": {
+        "fair_value_usd": 664.59,
+        "current_price_usd": 692.33,
+        "upside_pct": -4.0,
+        "status": "Fairly Valued",
+        "method": "5Y 2-Stage DCF (SEC FCF)",
+        "assumptions": {
+          "base_fcf_b": 1.19,
+          "start_growth_pct": 18.0,
+          "wacc_pct": 8.8,
+          "terminal_growth_pct": 2.5
+        }
+      },
+      "years": [
+        {
+          "fy": 2021,
+          "end_date": "2021-12-31",
+          "revenue": 9903580000.0,
+          "gross_profit": 1501737000.0,
+          "net_income": 383532000.0,
+          "eps": 7.06,
+          "ebitda": 579147000.0,
+          "ocf": 318817000.0,
+          "capex": 36192000.0,
+          "fcf": 282625000.0,
+          "gross_margin_pct": 15.16,
+          "operating_margin_pct": 5.36,
+          "net_margin_pct": 3.87,
+          "total_debt": 245450000.0,
+          "cash": 821345000.0
+        },
+        {
+          "fy": 2022,
+          "end_date": "2022-12-31",
+          "revenue": 11076120000.0,
+          "gross_profit": 1603594000.0,
+          "net_income": 406122000.0,
+          "eps": 8.1,
+          "ebitda": 612173000.0,
+          "ocf": 497933000.0,
+          "capex": 49289000.0,
+          "fcf": 448644000.0,
+          "gross_margin_pct": 14.48,
+          "operating_margin_pct": 5.1,
+          "net_margin_pct": 3.67,
+          "total_debt": 231625000.0,
+          "cash": 456439000.0
+        },
+        {
+          "fy": 2023,
+          "end_date": "2023-12-31",
+          "revenue": 12582873000.0,
+          "gross_profit": 2089339000.0,
+          "net_income": 632994000.0,
+          "eps": 13.31,
+          "ebitda": 927578000.0,
+          "ocf": 899655000.0,
+          "capex": 78404000.0,
+          "fcf": 821251000.0,
+          "gross_margin_pct": 16.6,
+          "operating_margin_pct": 6.96,
+          "net_margin_pct": 5.03,
+          "total_debt": 2838000.0,
+          "cash": 789750000.0
+        },
+        {
+          "fy": 2024,
+          "end_date": "2024-12-31",
+          "revenue": 14566116000.0,
+          "gross_profit": 2765051000.0,
+          "net_income": 1007145000.0,
+          "eps": 21.52,
+          "ebitda": 1401541000.0,
+          "ocf": 1407894000.0,
+          "capex": 74950000.0,
+          "fcf": 1332944000.0,
+          "gross_margin_pct": 18.98,
+          "operating_margin_pct": 9.23,
+          "net_margin_pct": 6.91,
+          "total_debt": null,
+          "cash": 1339550000.0
+        },
+        {
+          "fy": 2025,
+          "end_date": "2025-12-31",
+          "revenue": 16986422000.0,
+          "gross_profit": 3282988000.0,
+          "net_income": 1272817000.0,
+          "eps": 28.19,
+          "ebitda": 1780786000.0,
+          "ocf": 1302063000.0,
+          "capex": 112750000.0,
+          "fcf": 1189313000.0,
+          "gross_margin_pct": 19.33,
+          "operating_margin_pct": 10.09,
+          "net_margin_pct": 7.49,
+          "total_debt": null,
+          "cash": 1111968000.0
+        }
+      ],
+      "cagr": {
+        "revenue_pct": 14.44,
+        "net_income_pct": 34.97,
+        "eps_pct": 41.36,
+        "fcf_pct": 43.23,
+        "share_dilution_pct": -4.53
+      },
+      "ratios": {
+        "pe": 19.21,
+        "forward_pe": null,
+        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
+        "ps": 1.5,
+        "pb": 7.78,
+        "peg": 0.46,
+        "ev_to_ebitda": 16.03,
+        "fcf_yield_pct": 4.01,
+        "debt_to_equity": null,
+        "debt_to_ebitda": null,
+        "interest_coverage": 142.55,
+        "interest_coverage_note": "EBIT / Interest Expense",
+        "current_ratio": 1.22,
+        "gross_margin_pct": 19.33,
+        "operating_margin_pct": 10.09,
+        "operating_margin_5y_delta_pp": 4.73,
+        "operating_margin_yoy_delta_pp": 0.86,
+        "net_margin_pct": 7.49,
+        "roe_pct": 38.5,
+        "roic_pct": 49.44,
+        "ocf_to_net_income": 1.02,
+        "fcf_to_net_income": 0.93,
+        "sbc_pct_revenue": null,
+        "ar_minus_rev_gap_pp": 1.93
+      },
+      "peer_comparison": {
+        "pe": 25.14,
+        "ev_to_ebitda": 19.21,
+        "roic_pct": 16.32,
+        "roe_pct": 23.99,
+        "operating_margin_pct": 17.09,
+        "debt_to_ebitda": 2.12
+      },
+      "cash_allocation": {
+        "ocf": 1302063000.0,
+        "capex": 112750000.0,
+        "acquisitions": 1022105000.0,
+        "buybacks": 586258000.0,
+        "dividends": 45023000.0,
+        "debt_issued": null,
+        "debt_repaid": 0.0,
+        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
+      },
+      "liquidity": {
+        "stock": {
+          "source": "Unavailable",
+          "days_sampled": 0,
+          "last_close_usd": null,
+          "avg_daily_volume": null,
+          "avg_daily_dollar_volume_usd": null,
+          "meets_10m_min": null,
+          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+        },
+        "options": {
+          "source": "Unavailable",
+          "contracts_sampled": 0,
+          "options_volume": null,
+          "open_interest": null,
+          "avg_bid_ask_spread_pct": null,
+          "avg_iv_pct": null,
+          "liquidity_tier": "Key Required",
+          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+        }
+      },
+      "flags": {
+        "assets_gt_liabilities": true,
+        "lt_assets_gt_lt_liabilities": true,
+        "consistently_profitable": true,
+        "debt_increased": false,
+        "debt_yoy_change_pct": null,
+        "cash_yoy_change_pct": -16.99,
+        "capex_yoy_change_pct": 50.43,
+        "had_profit_or_eps_dip": false,
+        "net_income_dip_years": [],
+        "eps_dip_years": []
+      },
+      "warnings": [
+        {
+          "rule": "Governance / Investigation Warning",
+          "metric": "Governance",
+          "value": "Review",
+          "trend": "Recent",
+          "reason": "No regulatory investigations, executive turnover, or major misconduct were reported in the disclosures.",
+          "source": "Finnhub + Gemini"
+        }
+      ],
+      "earnings": {
+        "mode": "quarterly",
+        "reported_in_window": false,
+        "date": "2026-09-30",
+        "eps_actual": 9.6,
+        "eps_estimate": 8.4401,
+        "eps_beat": true,
+        "revenue_actual": null,
+        "revenue_estimate": null,
+        "revenue_beat": null,
+        "beat_any": true,
+        "beats_last_4q": 4,
+        "quarters_checked": 4
+      },
+      "notes": {
+        "profit_dip_approved": true,
+        "profit_dip_reason": "No profit dips occurred as net income and EPS CAGRs are positive with no reported dip years.",
+        "debt_increase_approved": true,
+        "debt_increase_reason": "Debt did not increase year-over-year.",
+        "cash_change_reason": "The 16.99% decrease in cash was driven by cash deployed toward capital expenditures, business acquisitions, share buybacks, and dividend payments, as reported in the SEC cash-flow allocation.",
+        "bankruptcy_or_fraud_flag": false,
+        "bankruptcy_or_fraud_detail": "The company was in compliance with all credit agreement covenants as of December 31, 2025 and 2024, and no going-concern warnings, defaults, or accounting fraud were reported.",
+        "governance_warning": "No regulatory investigations, executive turnover, or major misconduct were reported in the disclosures.",
+        "guidance_status": "raised",
+        "major_negative_news": false,
+        "negative_news_detail": "",
+        "positive_news_headline": "Can EMCOR Turn $797M in Quarterly Cash Flow Into Shareholder Value?",
+        "positive_news_url": "https://finnhub.io/api/news?id=5dcf33a8b3fcc753100cbcbc944c261fbff9f3cf99fd9040d1e8b6667912a629",
+        "main_risk": "The demand for the company's electrical and mechanical construction services is subject to risks and uncertainties related to non-residential construction activity, supply chain disruptions, delays, and potential price fluctuations caused by tariffs.",
+        "confidence": "high",
+        "analysis_mode": "gemini (gemini-3.5-flash-lite)"
+      },
+      "filings": [
+        {
+          "form": "8-K",
+          "filing_date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000132/eme-20261029.htm"
+        },
+        {
+          "form": "10-Q",
+          "filing_date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000130/eme-20260930.htm"
+        },
+        {
+          "form": "10-K",
+          "filing_date": "2026-02-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm"
         }
       ]
     },
@@ -2688,8 +2965,8 @@
       "market_cap_source": "finnhub-live",
       "fair_value": {
         "fair_value_usd": 241.86,
-        "current_price_usd": 732.65,
-        "upside_pct": -67.0,
+        "current_price_usd": 731.17,
+        "upside_pct": -66.9,
         "status": "Expensive",
         "method": "5Y 2-Stage DCF (SEC FCF)",
         "assumptions": {
@@ -2904,7 +3181,7 @@
         "profit_dip_reason": "Unexplained in excerpts",
         "debt_increase_approved": false,
         "debt_increase_reason": "Unexplained in excerpts",
-        "cash_change_reason": "Cash decreased by $37.53% YoY, predominantly allocated toward $1.22 billion in share buybacks and $124.68 million in capital expenditures.",
+        "cash_change_reason": "Cash decreased by $1,216,964,000 allocated to share buybacks and $124,676,000 to capital expenditures, offset by operating cash flows.",
         "bankruptcy_or_fraud_flag": false,
         "bankruptcy_or_fraud_detail": "",
         "governance_warning": "",
@@ -2913,7 +3190,7 @@
         "negative_news_detail": "",
         "positive_news_headline": "3 Medical Instrument Stocks for 2027 as AI Expands Diagnostic Uses",
         "positive_news_url": "https://finnhub.io/api/news?id=983bac690f21bd196df3cc76756ca85ec9697a18a1b96fbcbc8b4da9ee116429",
-        "main_risk": "The company's ability to service debt and fund operations depends heavily on future operating performance, macroeconomic conditions, and continued demand for recurring veterinary diagnostics and consumables.",
+        "main_risk": "Adverse changes in credit markets or insufficient future operating performance could limit debt compliance, borrowing capacity, and revenue growth execution.",
         "confidence": "high",
         "analysis_mode": "gemini (gemini-3.5-flash-lite)"
       },
@@ -2932,283 +3209,6 @@
           "form": "10-K",
           "filing_date": "2026-02-20",
           "url": "https://www.sec.gov/Archives/edgar/data/874716/000087471626000038/idxx-20251231.htm"
-        }
-      ]
-    },
-    {
-      "ticker": "ISRG",
-      "name": "Intuitive Surgical",
-      "sector": "Health Care",
-      "industry_group": "Healthcare",
-      "sub_industry": "Health Care Equipment",
-      "cik": "0001035267",
-      "status": "pass",
-      "reporting_period": "FY2025 (ended 2025-12-31)",
-      "data_sources": [
-        "SEC EDGAR (10-K/10-Q/8-K)",
-        "Finnhub"
-      ],
-      "scores": {
-        "quality": 88.5,
-        "valuation": 22.6
-      },
-      "market_cap_usd": 149653021728.0,
-      "market_cap_source": "finnhub-live",
-      "fair_value": {
-        "fair_value_usd": 125.89,
-        "current_price_usd": 438.23,
-        "upside_pct": -71.3,
-        "status": "Expensive",
-        "method": "5Y 2-Stage DCF (SEC FCF)",
-        "assumptions": {
-          "base_fcf_b": 2.0,
-          "start_growth_pct": 12.4,
-          "wacc_pct": 8.8,
-          "terminal_growth_pct": 2.5
-        }
-      },
-      "years": [
-        {
-          "fy": 2021,
-          "end_date": "2021-12-31",
-          "revenue": 5710100000.0,
-          "gross_profit": 3958500000.0,
-          "net_income": 1704600000.0,
-          "eps": 4.66,
-          "ebitda": 2101000000.0,
-          "ocf": 2089400000.0,
-          "capex": 339500000.0,
-          "fcf": 1749900000.0,
-          "gross_margin_pct": 69.32,
-          "operating_margin_pct": 31.89,
-          "net_margin_pct": 29.85,
-          "total_debt": null,
-          "cash": 1290900000.0
-        },
-        {
-          "fy": 2022,
-          "end_date": "2022-12-31",
-          "revenue": 6222200000.0,
-          "gross_profit": 4196000000.0,
-          "net_income": 1322300000.0,
-          "eps": 3.65,
-          "ebitda": 1903100000.0,
-          "ocf": 1490800000.0,
-          "capex": 532400000.0,
-          "fcf": 958400000.0,
-          "gross_margin_pct": 67.44,
-          "operating_margin_pct": 25.35,
-          "net_margin_pct": 21.25,
-          "total_debt": null,
-          "cash": 1581200000.0
-        },
-        {
-          "fy": 2023,
-          "end_date": "2023-12-31",
-          "revenue": 7124100000.0,
-          "gross_profit": 4729500000.0,
-          "net_income": 1798000000.0,
-          "eps": 5.03,
-          "ebitda": 2148800000.0,
-          "ocf": 1813800000.0,
-          "capex": 1064200000.0,
-          "fcf": 749600000.0,
-          "gross_margin_pct": 66.39,
-          "operating_margin_pct": 24.8,
-          "net_margin_pct": 25.24,
-          "total_debt": null,
-          "cash": 2750100000.0
-        },
-        {
-          "fy": 2024,
-          "end_date": "2024-12-31",
-          "revenue": 8352100000.0,
-          "gross_profit": 5634200000.0,
-          "net_income": 2322600000.0,
-          "eps": 6.42,
-          "ebitda": 2787900000.0,
-          "ocf": 2415000000.0,
-          "capex": 1111200000.0,
-          "fcf": 1303800000.0,
-          "gross_margin_pct": 67.46,
-          "operating_margin_pct": 28.12,
-          "net_margin_pct": 27.81,
-          "total_debt": null,
-          "cash": 2027400000.0
-        },
-        {
-          "fy": 2025,
-          "end_date": "2025-12-31",
-          "revenue": 10064700000.0,
-          "gross_profit": 6642300000.0,
-          "net_income": 2856000000.0,
-          "eps": 7.87,
-          "ebitda": 3545500000.0,
-          "ocf": 3030500000.0,
-          "capex": 539800000.0,
-          "fcf": 2490700000.0,
-          "gross_margin_pct": 66.0,
-          "operating_margin_pct": 29.27,
-          "net_margin_pct": 28.38,
-          "total_debt": null,
-          "cash": 3368000000.0
-        }
-      ],
-      "cagr": {
-        "revenue_pct": 15.22,
-        "net_income_pct": 13.77,
-        "eps_pct": 14.0,
-        "fcf_pct": 9.23,
-        "share_dilution_pct": -0.21
-      },
-      "ratios": {
-        "pe": 50.61,
-        "forward_pe": null,
-        "forward_pe_note": "Not provided on free FMP/Finnhub tiers",
-        "ps": 12.93,
-        "pb": 8.91,
-        "peg": 3.61,
-        "ev_to_ebitda": 41.26,
-        "fcf_yield_pct": 1.66,
-        "debt_to_equity": null,
-        "debt_to_ebitda": null,
-        "interest_coverage": 999.0,
-        "interest_coverage_note": "Minimal/no interest expense reported",
-        "current_ratio": 4.87,
-        "gross_margin_pct": 66.0,
-        "operating_margin_pct": 29.27,
-        "operating_margin_5y_delta_pp": -2.62,
-        "operating_margin_yoy_delta_pp": 1.15,
-        "net_margin_pct": 28.38,
-        "roe_pct": 16.67,
-        "roic_pct": 17.7,
-        "ocf_to_net_income": 1.06,
-        "fcf_to_net_income": 0.87,
-        "sbc_pct_revenue": 7.83,
-        "ar_minus_rev_gap_pp": 4.13
-      },
-      "peer_comparison": {
-        "pe": 44.24,
-        "ev_to_ebitda": 31.54,
-        "roic_pct": 10.72,
-        "roe_pct": 14.07,
-        "operating_margin_pct": 14.98,
-        "debt_to_ebitda": 2.78
-      },
-      "cash_allocation": {
-        "ocf": 3030500000.0,
-        "capex": 539800000.0,
-        "acquisitions": 13900000.0,
-        "buybacks": 2295300000.0,
-        "dividends": null,
-        "debt_issued": null,
-        "debt_repaid": null,
-        "net_cash_change_note": "Exact USD cash flows reported on SEC Form 10-K."
-      },
-      "liquidity": {
-        "stock": {
-          "source": "Unavailable",
-          "days_sampled": 0,
-          "last_close_usd": null,
-          "avg_daily_volume": null,
-          "avg_daily_dollar_volume_usd": null,
-          "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
-        },
-        "options": {
-          "source": "Unavailable",
-          "contracts_sampled": 0,
-          "options_volume": null,
-          "open_interest": null,
-          "avg_bid_ask_spread_pct": null,
-          "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
-        }
-      },
-      "flags": {
-        "assets_gt_liabilities": true,
-        "lt_assets_gt_lt_liabilities": true,
-        "consistently_profitable": true,
-        "debt_increased": false,
-        "debt_yoy_change_pct": null,
-        "cash_yoy_change_pct": 66.12,
-        "capex_yoy_change_pct": -51.42,
-        "had_profit_or_eps_dip": true,
-        "net_income_dip_years": [
-          {
-            "fy": 2022,
-            "prev": 1704600000.0,
-            "curr": 1322300000.0,
-            "pct_change": -22.43
-          }
-        ],
-        "eps_dip_years": [
-          {
-            "fy": 2022,
-            "prev": 4.66,
-            "curr": 3.65,
-            "pct_change": -21.67
-          }
-        ]
-      },
-      "warnings": [
-        {
-          "rule": "Governance / Investigation Warning",
-          "metric": "Governance",
-          "value": "Review",
-          "trend": "Recent",
-          "reason": "None; the company recently appointed a new board member, Mr. Martin, under standard compensation and indemnity agreements.",
-          "source": "Finnhub + Gemini"
-        }
-      ],
-      "earnings": {
-        "mode": "quarterly",
-        "reported_in_window": false,
-        "date": "2026-09-30",
-        "eps_actual": 3.0,
-        "eps_estimate": 2.6956,
-        "eps_beat": true,
-        "revenue_actual": null,
-        "revenue_estimate": null,
-        "revenue_beat": null,
-        "beat_any": true,
-        "beats_last_4q": 4,
-        "quarters_checked": 4
-      },
-      "notes": {
-        "profit_dip_approved": true,
-        "profit_dip_reason": "The 2022 net income and EPS declines were not explicitly detailed in the provided excerpts, though 2026 filings note ongoing infrastructure scaling and increased depreciation from capital expenditures.",
-        "debt_increase_approved": false,
-        "debt_increase_reason": "Unexplained in excerpts; debt did not increase.",
-        "cash_change_reason": "Cash was primarily allocated to share buybacks ($2.295 billion) and capital expenditures ($539.8 million), with a smaller portion used for acquisitions ($13.9 million).",
-        "bankruptcy_or_fraud_flag": false,
-        "bankruptcy_or_fraud_detail": null,
-        "governance_warning": "None; the company recently appointed a new board member, Mr. Martin, under standard compensation and indemnity agreements.",
-        "guidance_status": "unknown",
-        "major_negative_news": false,
-        "negative_news_detail": null,
-        "positive_news_headline": "AI in Robot-Assisted Surgeries - Global Strategic Business Report 2026: Capitalize on 44.6% CAGR and $94.2B Revenue Opportunity by 2032",
-        "positive_news_url": "https://finnhub.io/api/news?id=9cb04595540a9ae157741d9c92205dc4f46d9bef337b480d26db87d7480ef775",
-        "main_risk": "The company faces significant execution risk regarding the adoption of its robotic surgery ecosystem and the ability to maintain margins while scaling infrastructure and absorbing higher depreciation and amortization costs.",
-        "confidence": "high",
-        "analysis_mode": "gemini (gemini-3.1-flash-lite)"
-      },
-      "filings": [
-        {
-          "form": "8-K",
-          "filing_date": "2026-11-02",
-          "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000074/isrg-20261029.htm"
-        },
-        {
-          "form": "10-Q",
-          "filing_date": "2026-10-21",
-          "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000071/isrg-20260930.htm"
-        },
-        {
-          "form": "10-K",
-          "filing_date": "2026-02-03",
-          "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm"
         }
       ]
     }
@@ -11743,13 +11743,13 @@
         "ticker": "FIX",
         "type": "Debt Increase",
         "severity": "warning",
-        "detail": "Debt rose 112.52% YoY. Reason: Unexplained in excerpts"
+        "detail": "Debt rose 112.52% YoY. Reason: Debt increased alongside active business growth, acquisitions (such as Hunt and J&S), and capital allocation toward buybacks and ongoing operations."
       },
       {
         "ticker": "MSFT",
         "type": "Cash Decrease",
         "severity": "warning",
-        "detail": "Cash declined -30.78% YoY. Cash decreased by 30.78% YoY, driven by significant operating cash flows allocated to capital expenditures of $115,948,000,000, share repurchases of $22,271,000,000, and dividend payments of $26,445,000,000."
+        "detail": "Cash declined -30.78% YoY. Cash declined by 30.78% due to heavy capital allocation toward capital expenditures (115,948,000,000.0 USD), share buybacks (22,271,000,000.0 USD), and dividend payments (26,445,000,000.0 USD) supported by operating cash flow."
       },
       {
         "ticker": "VRT",
@@ -11761,7 +11761,7 @@
         "ticker": "IDXX",
         "type": "Cash Decrease",
         "severity": "warning",
-        "detail": "Cash declined -37.53% YoY. Cash decreased by $37.53% YoY, predominantly allocated toward $1.22 billion in share buybacks and $124.68 million in capital expenditures."
+        "detail": "Cash declined -37.53% YoY. Cash decreased by $1,216,964,000 allocated to share buybacks and $124,676,000 to capital expenditures, offset by operating cash flows."
       }
     ]
   }

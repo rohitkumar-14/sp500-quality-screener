@@ -8,16 +8,16 @@
       "tickers": [
         "RMD",
         "FIX",
-        "DXCM",
         "HWM",
         "INCY",
-        "MSFT",
-        "EME",
-        "VRT",
-        "FFIV",
         "APP",
-        "IDXX",
-        "ISRG"
+        "MSFT",
+        "DXCM",
+        "VRT",
+        "ISRG",
+        "FFIV",
+        "EME",
+        "IDXX"
       ],
       "finnhub_enabled": true
     },

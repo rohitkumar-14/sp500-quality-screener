@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T17:34:21.891825+00:00",
+  "generated_at_utc": "2026-12-24T17:55:57.278803+00:00",
   "method": "Out-of-sample 2-year forward fundamental backtest (SEC EDGAR 10-K cache, zero look-ahead bias).",
   "note": "Measures actual forward Revenue growth, EPS growth, and profitability persistence. Historical stock price return vs SPY requires paid/historical price series (e.g., Massive/FMP).",
   "qualified_group": {
