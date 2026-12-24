@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S&amp;P 500 Quality Screener — v2 Institutional Dashboard</title>
+  <title>S&amp;P 500 Quality Screener — Visual Equity Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="bg-glow" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">SP</div>
         <div>
-          <h1>S&amp;P 500 Quality Screener</h1>
+          <div class="brand-title-row">
+            <h1>S&amp;P 500 Quality Screener</h1>
+            <span class="live-chip"><span class="pulse-dot"></span>Weekly Auto</span>
+          </div>
           <p class="subtitle">Industry-aware · Quarterly earnings · DCF Fair Value · Dual 0–100 scores · Zero padding</p>
         </div>
       </div>
@@ -37,26 +41,65 @@
     <div id="modeBanner" class="banner-stack" hidden></div>
 
     <section class="summary-grid" aria-label="Screening summary">
-      <article class="kpi-card kpi-primary">
+      <article class="kpi-card kpi-primary anim-up" style="--delay:0ms">
         <span class="kpi-label">Shortlisted (Pass)</span>
         <div class="kpi-value mono" id="kpiPassed">—</div>
         <span class="kpi-meta" id="kpiPassedMeta">Max 12 · zero padding</span>
       </article>
-      <article class="kpi-card">
+      <article class="kpi-card anim-up" style="--delay:60ms">
         <span class="kpi-label">Below Fair Value</span>
         <div class="kpi-value mono" id="kpiBelowFv">—</div>
         <span class="kpi-meta">Trading under DCF / P/B estimate</span>
       </article>
-      <article class="kpi-card">
+      <article class="kpi-card anim-up" style="--delay:120ms">
         <span class="kpi-label">Warning / Review</span>
         <div class="kpi-value mono" id="kpiWarnings">—</div>
         <span class="kpi-meta">Flagged for manual check</span>
       </article>
-      <article class="kpi-card">
+      <article class="kpi-card anim-up" style="--delay:180ms">
         <span class="kpi-label">Hard Rejected</span>
         <div class="kpi-value mono" id="kpiRejected">—</div>
         <span class="kpi-meta">Failed strict dealbreakers</span>
       </article>
+    </section>
+
+    <section id="visualOverview" class="visual-grid anim-up" style="--delay:220ms" aria-label="Visual analytics overview">
+      <div class="viz-card viz-scatter">
+        <div class="viz-head">
+          <div>
+            <h2>Quality vs. Valuation Map</h2>
+            <p class="viz-sub">Click any dot to jump directly to that stock's breakdown</p>
+          </div>
+          <div class="legend-inline">
+            <span><i style="background:var(--positive)"></i>Below FV</span>
+            <span><i style="background:var(--warning)"></i>Fair</span>
+            <span><i style="background:var(--danger)"></i>Expensive</span>
+          </div>
+        </div>
+        <div id="scatterChart" class="scatter-wrap"></div>
+      </div>
+
+      <div class="viz-side">
+        <div class="viz-card">
+          <div class="viz-head">
+            <div>
+              <h2>Strict Screening Funnel</h2>
+              <p class="viz-sub">How ruthlessly weak stocks are filtered out</p>
+            </div>
+          </div>
+          <div id="funnelChart"></div>
+        </div>
+
+        <div class="viz-card">
+          <div class="viz-head">
+            <div>
+              <h2>Shortlist Industry Mix</h2>
+              <p class="viz-sub">Sectors passing all quality gates</p>
+            </div>
+          </div>
+          <div id="sectorChart"></div>
+        </div>
+      </div>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="Report views">
@@ -124,7 +167,7 @@
     </div>
 
     <footer class="footer">
-      <span>Sources: SEC EDGAR (official 10-K/10-Q/8-K) · Finnhub · Optional Massive (volume/options) · Gemini AI filing analysis</span>
+      <span>Sources: SEC EDGAR (official 10-K/10-Q/8-K) · Finnhub · Gemini AI filing analysis</span>
       <span>Research tool only — Fair Value is a transparent model estimate, not financial advice.</span>
     </footer>
   </div>

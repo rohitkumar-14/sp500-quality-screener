@@ -11,7 +11,7 @@
     ["Debt / EBITDA", "Years of operating cash profit needed to repay total debt. Above 4x is flagged as high risk for non-financial companies."],
     ["Current Ratio", "Short-term assets divided by short-term bills. Above 1.0 means the company can comfortably pay bills due within 1 year."],
     ["SBC & Dilution", "Stock-Based Compensation — shares given to employees. High SBC increases total share count and shrinks your ownership slice over time."],
-    ["Options Liquidity / IV", "Volume, Open Interest, and Bid-Ask spread show how easily options can be bought/sold without losing money to wide spreads. IV = expected price swing."],
+    ["Gross / Operating / Net Margin", "Shows how much profit stays from every $100 of sales after direct costs, operating expenses, and taxes/interest. Stable or rising margins = pricing power."],
   ];
 
   const state = { report: null, backtest: null, sortKey: "quality", sortDir: "desc", expanded: new Set() };
@@ -30,8 +30,9 @@
   const fmtNum = (v, suf = "", d = 1) => (v === null || v === undefined || Number.isNaN(Number(v))) ? "—" : `${Number(v).toFixed(d)}${suf}`;
   const fmtPrice = (v) => (v === null || v === undefined || Number.isNaN(Number(v))) ? "—" : `$${Number(v).toFixed(2)}`;
 
-  function getQualityScore(p) { return p.scores?.quality ?? p.score ?? 0; }
-  function getValScore(p) { return p.scores?.valuation ?? null; }
+  const getQualityScore = (p) => p.scores?.quality ?? p.score ?? 0;
+  const getValScore = (p) => p.scores?.valuation ?? null;
+  const hasAnyLiveLiquidity = (rep) => (rep?.picks || []).some((p) => (p.liquidity?.stock?.source && p.liquidity.stock.source !== "Unavailable") || (p.liquidity?.options?.source && p.liquidity.options.source !== "Unavailable"));
 
   function scoreBar(val, color) {
     if (val === null || val === undefined) return `<span class="badge badge-muted">N/A</span>`;
@@ -39,13 +40,32 @@
     return `
       <div class="score-bar-wrap">
         <div class="score-top mono"><span>${pct.toFixed(0)}</span><span style="color:var(--text-muted);font-weight:400">/100</span></div>
-        <div class="score-track"><div class="score-fill" style="width:${pct}%;background:${color};"></div></div>
+        <div class="score-track"><div class="score-fill fill-anim" style="width:${pct}%;background:${color};"></div></div>
+      </div>`;
+  }
+
+  function scoreRingSvg(val, label, color) {
+    const score = (val === null || val === undefined) ? 0 : Math.max(0, Math.min(100, Number(val)));
+    const r = 19, circ = 2 * Math.PI * r;
+    const offset = circ * (1 - score / 100);
+    const tier = score >= 75 ? "Strong" : score >= 50 ? "Solid" : "Cautious";
+    const disp = (val === null || val === undefined) ? "—" : score.toFixed(0);
+    return `
+      <div class="score-ring">
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-label="${esc(label)} ${disp}">
+          <circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="4.5" />
+          <circle cx="23" cy="23" r="${r}" fill="none" stroke="${color}" stroke-width="4.5"
+            stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+            transform="rotate(-90 23 23)" style="transition:stroke-dashoffset 0.7s ease" />
+          <text x="23" y="27" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700" class="mono">${disp}</text>
+        </svg>
+        <div class="ring-meta"><strong>${esc(label)}</strong><span style="color:${color}">${val === null ? "N/A" : tier}</span></div>
       </div>`;
   }
 
   function fvCell(p) {
     const fv = p.fair_value || {};
-    if (!fv.fair_value_usd) return `<span class="badge badge-muted">Run v2</span>`;
+    if (!fv.fair_value_usd) return `<span class="badge badge-muted">—</span>`;
     const up = fv.upside_pct;
     const cls = up >= 15 ? "badge-pos" : (up <= -15 ? "badge-neg" : "badge-warn");
     return `
@@ -55,22 +75,170 @@
       </div>`;
   }
 
-  function buildBarSvg(years, field, color, label) {
+  function renderScatterPlot(picks) {
+    const wrap = $("scatterChart");
+    if (!picks.length) { wrap.innerHTML = `<div class="empty-state" style="padding:24px"><p>No picks to plot this week.</p></div>`; return; }
+    const W = 560, H = 260, padL = 44, padR = 20, padT = 18, padB = 36;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const qs = picks.map((p) => getQualityScore(p));
+    const minQ = Math.max(0, Math.floor((Math.min(...qs) - 5) / 5) * 5);
+    const maxQ = 100;
+    const xOf = (q) => padL + ((Math.max(minQ, Math.min(maxQ, q)) - minQ) / Math.max(maxQ - minQ, 1)) * iw;
+    const yOf = (v) => padT + ih - (Math.max(0, Math.min(100, v)) / 100) * ih;
+
+    const midY = yOf(50);
+    const midX = xOf((minQ + maxQ) / 2);
+
+    const gridLines = [0, 25, 50, 75, 100].map((v) => {
+      const y = yOf(v);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="${v === 50 ? "4 4" : "2 4"}" opacity="0.7" />
+              <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--text-muted)" class="mono">${v}</text>`;
+    }).join("");
+
+    const dots = picks.map((p, idx) => {
+      const q = getQualityScore(p);
+      const v = getValScore(p) ?? 50;
+      const cx = xOf(q), cy = yOf(v);
+      const up = p.fair_value?.upside_pct;
+      const col = (up !== null && up !== undefined && up > 0) ? "var(--positive)" : ((up !== null && up !== undefined && up <= -15) ? "var(--danger)" : "var(--warning)");
+      const labelY = cy < padT + 18 ? cy + 16 : cy - 11;
+      return `
+        <g class="scatter-dot" data-ticker="${esc(p.ticker)}" style="--d:${idx * 35}ms">
+          <title>${esc(p.ticker)} (${esc(p.name)}) — Quality: ${q}, Valuation: ${v}${up !== null && up !== undefined ? `, Fair Value: ${up >= 0 ? "+" : ""}${up}%` : ""}</title>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7.5" fill="${col}" fill-opacity="0.88" stroke="var(--surface)" stroke-width="1.8" />
+          <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)" class="mono">${esc(p.ticker)}</text>
+        </g>`;
+    }).join("");
+
+    wrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quality versus Valuation scatter plot">
+        <rect x="${midX}" y="${padT}" width="${W - padR - midX}" height="${midY - padT}" fill="var(--positive)" opacity="0.06" rx="4" />
+        <text x="${W - padR - 6}" y="${padT + 13}" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--positive)" opacity="0.85">BEST ZONE · STRONG &amp; CHEAP</text>
+        <text x="${W - padR - 6}" y="${H - padB - 6}" text-anchor="end" font-size="9.5" fill="var(--text-muted)" opacity="0.7">STRONG · EXPENSIVE</text>
+        ${gridLines}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--border-bright)" />
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="var(--border-bright)" />
+        <text x="${(padL + W - padR) / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Financial Quality Score (${minQ}–100) →</text>
+        <text x="13" y="${(padT + H - padB) / 2}" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" transform="rotate(-90 13 ${(padT + H - padB) / 2})">Valuation Score →</text>
+        ${dots}
+      </svg>`;
+
+    wrap.querySelectorAll(".scatter-dot").forEach((g) => g.addEventListener("click", () => {
+      const t = g.dataset.ticker;
+      document.querySelector('.tab-btn[data-tab="picks"]').click();
+      state.expanded.add(t);
+      renderAll();
+      setTimeout(() => {
+        const row = document.querySelector(`tr.pick-row[data-ticker="${t}"]`);
+        if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }));
+  }
+
+  function renderFunnelChart(f) {
+    const total = Math.max(f.screened_universe || f.sp500_total || 1, 1);
+    const stages = [
+      ["S&P 500 Screened", f.screened_universe || 0, "var(--accent-2)"],
+      ["Stage 1 · SEC 5Y", f.stage1_passed || 0, "#818cf8"],
+      ["Stage 2 · Live Gate", f.stage2_passed || 0, "var(--warning)"],
+      ["Final Shortlist", f.final_count || 0, "var(--positive)"],
+    ];
+    $("funnelChart").innerHTML = `<div class="funnel-list">${stages.map(([lbl, val, col], i) => {
+      const pct = Math.max(val > 0 ? 4 : 0, Math.round((val / total) * 100));
+      return `<div class="h-bar-row">
+        <span>${esc(lbl)}</span>
+        <div class="h-bar-track"><span class="h-bar-fill fill-anim" style="width:${pct}%;background:${col};--d:${i * 70}ms"></span></div>
+        <span class="h-bar-val mono">${val}</span>
+      </div>`;
+    }).join("")}</div>`;
+  }
+
+  function renderSectorChart(picks) {
+    if (!picks.length) { $("sectorChart").innerHTML = `<div style="font-size:12px;color:var(--text-muted)">No passing sectors yet.</div>`; return; }
+    const counts = {};
+    picks.forEach((p) => { const s = p.industry_group || p.sector || "Other"; counts[s] = (counts[s] || 0) + 1; });
+    const palette = ["var(--accent)", "var(--accent-2)", "#a78bfa", "var(--positive)", "var(--warning)", "#f472b6"];
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    $("sectorChart").innerHTML = `<div class="sector-list">${entries.map(([sec, cnt], i) => {
+      const pct = Math.round((cnt / picks.length) * 100);
+      return `<div class="h-bar-row">
+        <span title="${esc(sec)}">${esc(sec.length > 15 ? sec.slice(0, 14) + "…" : sec)}</span>
+        <div class="h-bar-track"><span class="h-bar-fill fill-anim" style="width:${pct}%;background:${palette[i % palette.length]};--d:${i * 60}ms"></span></div>
+        <span class="h-bar-val mono">${cnt}</span>
+      </div>`;
+    }).join("")}</div>`;
+  }
+
+  function buildBarSvg(years, field, color, label, cagrPct) {
     const vals = years.map((y) => Number(y[field] ?? 0));
     const maxAbs = Math.max(...vals.map((v) => Math.abs(v)), 1e-6);
-    const w = 140, h = 44, bw = Math.floor((w - 16) / Math.max(vals.length, 1)) - 4;
+    const w = 148, h = 58, plotH = 38, bw = Math.floor((w - 16) / Math.max(vals.length, 1)) - 4;
     const bars = vals.map((v, i) => {
-      const bh = Math.max(3, Math.round((Math.abs(v) / maxAbs) * (h - 10)));
-      const x = 8 + i * (bw + 4), y = h - bh - 2;
+      const bh = Math.max(4, Math.round((Math.abs(v) / maxAbs) * plotH));
+      const x = 8 + i * (bw + 4), y = 42 - bh;
       const fill = v < 0 ? "var(--danger)" : color;
-      return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="2" fill="${fill}" opacity="${0.5 + (i / Math.max(vals.length - 1, 1)) * 0.5}"><title>FY${years[i].fy}: ${field === "eps" ? fmtPrice(years[i][field]) : fmtMoney(years[i][field])}</title></rect>`;
+      const yrLbl = String(years[i].fy).slice(-2);
+      return `
+        <rect class="bar-anim" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="${fill}" opacity="${0.52 + (i / Math.max(vals.length - 1, 1)) * 0.48}" style="--d:${i * 55}ms">
+          <title>FY${years[i].fy}: ${field === "eps" ? fmtPrice(years[i][field]) : fmtMoney(years[i][field])}</title>
+        </rect>
+        <text x="${x + bw / 2}" y="54" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" class="mono">'${yrLbl}</text>`;
     }).join("");
     const last = years[years.length - 1]?.[field];
-    return `<div class="mini-chart"><div class="mini-chart-title"><span>${esc(label)}</span><strong class="mono">${field === "eps" ? fmtPrice(last) : fmtMoney(last)}</strong></div><svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${bars}</svg></div>`;
+    const cagrBadge = (cagrPct !== null && cagrPct !== undefined)
+      ? `<span class="badge ${cagrPct >= 0 ? "badge-pos" : "badge-neg"}" style="font-size:9.5px;padding:1px 5px">5Y ${cagrPct >= 0 ? "+" : ""}${cagrPct}%/yr</span>`
+      : "";
+    return `
+      <div class="mini-chart">
+        <div class="mini-chart-title"><span>${esc(label)}</span><strong class="mono">${field === "eps" ? fmtPrice(last) : fmtMoney(last)}</strong></div>
+        <div class="mini-chart-cagr">${cagrBadge}</div>
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">${bars}</svg>
+      </div>`;
+  }
+
+  function buildMarginLineSvg(years, ticker) {
+    const series = [
+      ["Gross %", "gross_margin_pct", "#38bdf8"],
+      ["Operating %", "operating_margin_pct", "#2dd4bf"],
+      ["Net %", "net_margin_pct", "#a78bfa"],
+    ].map(([lbl, key, col]) => ({ lbl, key, col, vals: years.map((y) => y[key]) }))
+     .filter((s) => s.vals.some((v) => v !== null && v !== undefined));
+    if (!series.length) return "";
+
+    const allV = series.flatMap((s) => s.vals.filter((v) => v !== null && v !== undefined));
+    const minV = Math.floor(Math.min(...allV, 0) / 5) * 5;
+    const maxV = Math.ceil((Math.max(...allV, 10) + 5) / 5) * 5;
+    const W = 440, H = 96, padL = 34, padR = 14, padT = 10, padB = 20;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const xOf = (i) => padL + (i / Math.max(years.length - 1, 1)) * iw;
+    const yOf = (v) => padT + ih - ((v - minV) / Math.max(maxV - minV, 1)) * ih;
+
+    const lines = series.map((s) => {
+      const pts = s.vals.map((v, i) => (v !== null && v !== undefined) ? `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}` : null).filter(Boolean);
+      const dots = s.vals.map((v, i) => (v !== null && v !== undefined) ? `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3" fill="${s.col}"><title>${s.lbl} FY${years[i].fy}: ${v.toFixed(1)}%</title></circle>` : "").join("");
+      return `<polyline class="line-anim" fill="none" stroke="${s.col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />${dots}`;
+    }).join("");
+
+    const xTicks = years.map((y, i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="var(--text-muted)" class="mono">FY${String(y.fy).slice(-2)}</text>`).join("");
+    const legend = series.map((s) => `<span><i style="background:${s.col}"></i>${s.lbl}</span>`).join("");
+    return `
+      <div class="margin-chart-box">
+        <div class="margin-chart-head">
+          <strong>Profit Margin Trend (%) — ${esc(ticker)}</strong>
+          <div class="legend-inline">${legend}</div>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+          <line x1="${padL}" y1="${yOf(minV)}" x2="${W - padR}" y2="${yOf(minV)}" stroke="var(--border)" />
+          <line x1="${padL}" y1="${yOf(maxV)}" x2="${W - padR}" y2="${yOf(maxV)}" stroke="var(--border)" stroke-dasharray="3 4" opacity="0.6" />
+          <text x="${padL - 5}" y="${yOf(maxV) + 4}" text-anchor="end" font-size="8.5" fill="var(--text-muted)" class="mono">${maxV}%</text>
+          <text x="${padL - 5}" y="${yOf(minV) + 3}" text-anchor="end" font-size="8.5" fill="var(--text-muted)" class="mono">${minV}%</text>
+          ${lines}${xTicks}
+        </svg>
+      </div>`;
   }
 
   function renderAllocBars(alloc) {
-    if (!alloc) return `<div style="font-size:12px;color:var(--text-muted)">Cash allocation available on v2 reports.</div>`;
+    if (!alloc) return `<div style="font-size:12px;color:var(--text-muted)">Cash allocation unavailable.</div>`;
     const rows = [
       ["Operating CF", alloc.ocf, "#34d399"],
       ["CapEx / Buildout", alloc.capex, "#38bdf8"],
@@ -80,12 +248,12 @@
       ["Debt Issued", alloc.debt_issued, "#f87171"],
       ["Debt Repaid", alloc.debt_repaid, "#60a5fa"],
     ].filter(([, v]) => v && v > 0);
-    if (!rows.length) return `<div style="font-size:12px;color:var(--text-muted)">No itemized cash-flow lines in XBRL summary.</div>`;
+    if (!rows.length) return `<div style="font-size:12px;color:var(--text-muted)">No itemized cash-flow lines reported.</div>`;
     const maxV = Math.max(...rows.map(([, v]) => v), 1);
-    return `<div class="alloc-list">${rows.map(([lbl, v, col]) => `
+    return `<div class="alloc-list">${rows.map(([lbl, v, col], i) => `
       <div class="alloc-row">
         <span>${esc(lbl)}</span>
-        <div class="alloc-bar"><span style="width:${Math.round((v / maxV) * 100)}%;background:${col}"></span></div>
+        <div class="alloc-bar"><span class="fill-anim" style="width:${Math.round((v / maxV) * 100)}%;background:${col};--d:${i * 55}ms"></span></div>
         <span class="mono" style="text-align:right">${fmtMoney(v)}</span>
       </div>`).join("")}</div>`;
   }
@@ -93,12 +261,38 @@
   function renderDetailHtml(p) {
     const years = p.years || [], r = p.ratios || {}, n = p.notes || {}, e = p.earnings || {}, c = p.cagr || {}, fv = p.fair_value || {};
     const peer = p.peer_comparison || {}, liqS = p.liquidity?.stock || {}, liqO = p.liquidity?.options || {};
+    const stockLabel = `${esc(p.ticker)} · ${esc(p.name)}`;
+    const showLiq = (liqS.source && liqS.source !== "Unavailable") || (liqO.source && liqO.source !== "Unavailable");
+
+    const fvUpBadge = (fv.upside_pct !== null && fv.upside_pct !== undefined)
+      ? `<span class="badge ${fv.upside_pct >= 15 ? "badge-pos" : fv.upside_pct <= -15 ? "badge-neg" : "badge-warn"}">${fv.upside_pct >= 0 ? "+" : ""}${fv.upside_pct}%</span>`
+      : "";
+
+    // Position of current price relative to Fair Value gauge (0% = super cheap, 50% = fair, 100% = very expensive)
+    const gaugePct = (fv.upside_pct !== null && fv.upside_pct !== undefined)
+      ? Math.max(4, Math.min(96, 50 - fv.upside_pct * 0.6))
+      : 50;
+
+    const detailHeader = `
+      <div class="detail-header">
+        <div class="detail-header-left">
+          <span class="ticker-pill mono">${esc(p.ticker)}</span>
+          <div>
+            <div class="detail-company">${esc(p.name)}</div>
+            <div class="detail-sub">${esc(p.industry_group || p.sector)}${p.sub_industry ? ` · ${esc(p.sub_industry)}` : ""} · ${esc(p.reporting_period || "")}</div>
+          </div>
+        </div>
+        <div class="rings-group">
+          ${scoreRingSvg(getQualityScore(p), "Quality", getQualityScore(p) >= 70 ? "var(--positive)" : "var(--warning)")}
+          ${scoreRingSvg(getValScore(p), "Valuation", (getValScore(p) ?? 0) >= 65 ? "var(--positive)" : ((getValScore(p) ?? 0) >= 45 ? "var(--warning)" : "var(--danger)"))}
+        </div>
+      </div>`;
 
     const charts = `<div class="charts-row">
-      ${buildBarSvg(years, "revenue", "#38bdf8", "Revenue")}
-      ${buildBarSvg(years, "net_income", "#34d399", "Net Income")}
-      ${buildBarSvg(years, "eps", "#a78bfa", "Diluted EPS")}
-      ${buildBarSvg(years, "fcf", "#2dd4bf", "Free Cash Flow")}
+      ${buildBarSvg(years, "revenue", "#38bdf8", "Revenue", c.revenue_pct)}
+      ${buildBarSvg(years, "net_income", "#34d399", "Net Income", c.net_income_pct)}
+      ${buildBarSvg(years, "eps", "#a78bfa", "Diluted EPS", c.eps_pct)}
+      ${buildBarSvg(years, "fcf", "#2dd4bf", "Free Cash Flow", c.fcf_pct)}
     </div>`;
 
     const yrRows = years.map((y) => `<tr>
@@ -129,83 +323,53 @@
     ].map(([l, v, pr]) => `<div class="ratio-box"><div class="r-label">${esc(l)}</div><div class="r-val mono">${esc(v)}</div>${pr ? `<div class="r-peer">${esc(pr)}</div>` : ""}</div>`).join("");
 
     const fvAssump = fv.assumptions ? Object.entries(fv.assumptions).map(([k, v]) => `${k}: ${v}`).join(" · ") : "";
-    const newsUrl = safeUrl(n.positive_news_url);
     const filingLinks = (p.filings || []).map((f) => {
       const u = safeUrl(f.url);
       return u ? `<a class="pill-link" href="${u}" target="_blank" rel="noopener noreferrer">${esc(f.form)} (${esc(f.filing_date)}) ↗</a>` : "";
     }).join("");
 
-    const earnTxt = e && e.date
-      ? `Latest Quarter (${esc(e.date)}): EPS ${e.eps_actual ?? "—"} vs est ${e.eps_estimate ?? "—"} (${e.eps_beat ? "BEAT" : e.eps_beat === false ? "MISS" : "N/A"})${e.quarters_checked ? ` · ${e.beats_last_4q}/${e.quarters_checked} beats last 4Q` : ""}`
-      : "Quarterly earnings require FINNHUB_API_KEY.";
-
-    const stockLabel = `${esc(p.ticker)} · ${esc(p.name)}`;
-    const fvUpBadge = (fv.upside_pct !== null && fv.upside_pct !== undefined)
-      ? `<span class="badge ${fv.upside_pct >= 15 ? "badge-pos" : fv.upside_pct <= -15 ? "badge-neg" : "badge-warn"}">${fv.upside_pct >= 0 ? "+" : ""}${fv.upside_pct}%</span>`
-      : "";
-
-    const detailHeader = `
-      <div class="detail-header">
-        <div class="detail-header-left">
-          <span class="ticker-pill mono">${esc(p.ticker)}</span>
-          <div>
-            <div class="detail-company">${esc(p.name)}</div>
-            <div class="detail-sub">${esc(p.industry_group || p.sector)}${p.sub_industry ? ` · ${esc(p.sub_industry)}` : ""} · ${esc(p.reporting_period || "")}</div>
-          </div>
-        </div>
-        <div class="detail-header-stats">
-          <span class="badge badge-muted">Quality ${fmtNum(getQualityScore(p), "/100", 0)}</span>
-          <span class="badge badge-muted">Valuation ${getValScore(p) !== null ? fmtNum(getValScore(p), "/100", 0) : "N/A"}</span>
-          ${fv.fair_value_usd ? `<span class="badge badge-muted mono">Fair Value ${fmtPrice(fv.fair_value_usd)}</span>${fvUpBadge}` : ""}
-        </div>
-      </div>`;
-
     const allNews = Array.isArray(p.recent_news) ? p.recent_news : [];
     const posUrlNorm = safeUrl(n.positive_news_url);
     const newsItemsHtml = [];
-
     if (n.positive_news_headline) {
-      const cardTag = posUrlNorm ? `a href="${posUrlNorm}" target="_blank" rel="noopener noreferrer"` : "div";
-      const closeTag = posUrlNorm ? "a" : "div";
-      newsItemsHtml.push(`
-        <${cardTag} class="news-card featured">
-          <div class="news-meta"><span class="badge badge-pos">Top Catalyst</span><span>${esc(p.ticker)}</span>${posUrlNorm ? "<span>Read ↗</span>" : ""}</div>
-          <div class="news-headline">${esc(n.positive_news_headline)}</div>
-        </${closeTag}>`);
+      const tag = posUrlNorm ? `a href="${posUrlNorm}" target="_blank" rel="noopener noreferrer"` : "div";
+      const end = posUrlNorm ? "a" : "div";
+      newsItemsHtml.push(`<${tag} class="news-card featured"><div class="news-meta"><span class="badge badge-pos">Top Catalyst</span><span>${esc(p.ticker)}</span>${posUrlNorm ? "<span>Read ↗</span>" : ""}</div><div class="news-headline">${esc(n.positive_news_headline)}</div></${end}>`);
     }
-
     allNews.forEach((item) => {
       const u = safeUrl(item.url);
       if (!u || (posUrlNorm && u === posUrlNorm)) return;
-      newsItemsHtml.push(`
-        <a class="news-card" href="${u}" target="_blank" rel="noopener noreferrer">
-          <div class="news-meta">
-            ${item.source ? `<span class="badge badge-muted">${esc(item.source)}</span>` : ""}
-            ${item.date ? `<span class="mono">${esc(item.date)}</span>` : ""}
-            <span>↗</span>
-          </div>
-          <div class="news-headline">${esc(item.headline)}</div>
-          ${item.summary ? `<div class="news-summary">${esc(item.summary.slice(0, 170))}${item.summary.length > 170 ? "..." : ""}</div>` : ""}
-        </a>`);
+      newsItemsHtml.push(`<a class="news-card" href="${u}" target="_blank" rel="noopener noreferrer"><div class="news-meta">${item.source ? `<span class="badge badge-muted">${esc(item.source)}</span>` : ""}${item.date ? `<span class="mono">${esc(item.date)}</span>` : ""}<span>↗</span></div><div class="news-headline">${esc(item.headline)}</div>${item.summary ? `<div class="news-summary">${esc(item.summary.slice(0, 165))}${item.summary.length > 165 ? "..." : ""}</div>` : ""}</a>`);
     });
-
     const newsFeedHtml = newsItemsHtml.length
       ? `<div class="news-feed">${newsItemsHtml.slice(0, 6).join("")}</div>`
       : `<div style="font-size:12px;color:var(--text-muted)">No recent news headlines found for ${esc(p.ticker)}.</div>`;
+
+    const liqCard = showLiq ? `
+      <div class="sub-card">
+        <h3><span>Stock &amp; Options Liquidity</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
+        <div class="ratios-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
+          <div class="ratio-box"><div class="r-label">20D Avg $ Volume</div><div class="r-val mono">${fmtMoney(liqS.avg_daily_dollar_volume_usd)}</div><div class="r-peer">${esc(liqS.source || "")}</div></div>
+          <div class="ratio-box"><div class="r-label">Options Tier</div><div class="r-val">${esc(liqO.liquidity_tier || "—")}</div><div class="r-peer">${liqO.avg_iv_pct ? `IV ${liqO.avg_iv_pct}% · Spread ${liqO.avg_bid_ask_spread_pct ?? "—"}%` : ""}</div></div>
+        </div>
+      </div>` : "";
+
+    const earnTxt = e && e.date
+      ? `Latest Quarter (${esc(e.date)}): EPS ${e.eps_actual ?? "—"} vs est ${e.eps_estimate ?? "—"} (${e.eps_beat ? "BEAT" : e.eps_beat === false ? "MISS" : "N/A"})${e.quarters_checked ? ` · ${e.beats_last_4q}/${e.quarters_checked} beats last 4Q` : ""}`
+      : "Quarterly earnings unavailable.";
 
     return `${detailHeader}<div class="detail-grid">
       <div>
         <div class="sub-card">
           <h3><span>5-Year Financial History</span><span class="card-ticker-tag mono">${stockLabel}</span></h3>
           ${charts}
+          ${buildMarginLineSvg(years, p.ticker)}
           <div class="table-scroll"><table class="mini-table">
             <thead><tr><th>FY</th><th>Sales</th><th>Gross Mgn</th><th>Op Mgn</th><th>Net Mgn</th><th>EPS</th><th>FCF</th><th>Debt</th><th>Cash</th></tr></thead>
             <tbody>${yrRows}</tbody>
           </table></div>
-          <div class="link-row">
-            ${filingLinks}
-          </div>
-          <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">Sources: ${(p.data_sources || ["SEC EDGAR"]).map(esc).join(" · ")}</div>
+          <div class="link-row">${filingLinks}</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text-muted)">Sources: ${(p.data_sources || ["SEC EDGAR"]).filter((s) => !String(s).includes("Unavailable")).map(esc).join(" · ")}</div>
         </div>
 
         <div class="sub-card">
@@ -222,27 +386,25 @@
       <div>
         <div class="sub-card">
           <h3><span>Estimated Fair Value · ${esc(fv.status || "Model")}</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
-          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="mono" style="font-size:26px;font-weight:700;color:var(--accent)">${fmtPrice(fv.fair_value_usd)}</span>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:28px;font-weight:800;color:var(--accent)">${fmtPrice(fv.fair_value_usd)}</span>
             <span style="font-size:12.5px;color:var(--text-muted)">vs price <strong class="mono">${fmtPrice(fv.current_price_usd)}</strong></span>
             ${fvUpBadge}
           </div>
+          ${fv.upside_pct !== null && fv.upside_pct !== undefined ? `
+            <div class="fv-gauge">
+              <div class="fv-track"><div class="fv-marker" style="left:${gaugePct.toFixed(1)}%" title="Current price position vs Fair Value"></div></div>
+              <div class="fv-labels"><span>Undervalued</span><span>Fair Value</span><span>Expensive</span></div>
+            </div>` : ""}
           <div style="font-size:11.5px;color:var(--text-muted)">Method: ${esc(fv.method || "N/A")}${fvAssump ? ` · ${esc(fvAssump)}` : ""}</div>
         </div>
 
         <div class="sub-card">
           <h3><span>Valuation &amp; Health Ratios (vs Sector Median)</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
           <div class="ratios-grid">${ratioBoxes}</div>
-          <div style="font-size:11px;color:var(--text-muted)">Forward P/E: ${esc(r.forward_pe ?? "Requires paid FMP / consensus API")}</div>
         </div>
 
-        <div class="sub-card">
-          <h3><span>Stock &amp; Options Liquidity (Separate)</span><span class="card-ticker-tag mono">${esc(p.ticker)}</span></h3>
-          <div class="ratios-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:0">
-            <div class="ratio-box"><div class="r-label">20D Avg $ Volume</div><div class="r-val mono">${fmtMoney(liqS.avg_daily_dollar_volume_usd)}</div><div class="r-peer">${esc(liqS.note || liqS.source || "")}</div></div>
-            <div class="ratio-box"><div class="r-label">Options Tier</div><div class="r-val">${esc(liqO.liquidity_tier || "Key Required")}</div><div class="r-peer">${liqO.avg_iv_pct ? `IV ${liqO.avg_iv_pct}% · Spread ${liqO.avg_bid_ask_spread_pct ?? "—"}%` : esc(liqO.note || "")}</div></div>
-          </div>
-        </div>
+        ${liqCard}
 
         <div class="sub-card">
           <h3><span>Filing Reasons, Earnings &amp; Risk</span><span class="card-ticker-tag mono">${stockLabel}</span></h3>
@@ -263,15 +425,18 @@
       container.innerHTML = `<div class="empty-state"><h3>${esc(emptyTitle)}</h3><p>${esc(emptyBody)}</p></div>`;
       return;
     }
-    const cols = [["", ""], ["ticker", "Stock"], ["quality", "Quality"], ["valuation", "Valuation"], ["fv", "Fair Value"], ["mcap", "Mkt Cap"], ["roic", "ROIC / ROE"], ["pe", "P/E"], ["ev", "EV/EBITDA"], ["opt", "Options"]];
+    const showOptCol = hasAnyLiveLiquidity(state.report);
+    const cols = [["", ""], ["ticker", "Stock"], ["quality", "Quality"], ["valuation", "Valuation"], ["fv", "Fair Value"], ["mcap", "Mkt Cap"], ["roic", "ROIC / ROE"], ["pe", "P/E"], ["ev", "EV/EBITDA"]];
+    if (showOptCol) cols.push(["opt", "Options"]);
+    const colSpan = cols.length;
     const thead = cols.map(([k, l]) => k ? `<th data-sort="${k}">${l}${state.sortKey === k ? (state.sortDir === "asc" ? " ▲" : " ▼") : ""}</th>` : `<th></th>`).join("");
     const rows = list.map((p) => {
       const open = allowExpand && state.expanded.has(p.ticker);
       const r = p.ratios || {};
-      const opt = p.liquidity?.options?.liquidity_tier || "—";
       const qCol = getQualityScore(p) >= 70 ? "var(--positive)" : (getQualityScore(p) >= 50 ? "var(--warning)" : "var(--danger)");
       const vScore = getValScore(p);
       const vCol = vScore >= 65 ? "var(--positive)" : (vScore >= 45 ? "var(--warning)" : "var(--danger)");
+      const optCell = showOptCol ? `<td><span class="badge ${p.liquidity?.options?.liquidity_tier === "Active" ? "badge-pos" : "badge-muted"}">${esc(p.liquidity?.options?.liquidity_tier || "—")}</span></td>` : "";
       return `
         <tr class="pick-row${open ? " is-open" : ""}" data-ticker="${esc(p.ticker)}">
           <td><button class="expand-btn" type="button">${open ? "−" : "+"}</button></td>
@@ -283,9 +448,9 @@
           <td class="mono">${fmtNum(r.roic_pct, "%", 1)} / ${fmtNum(r.roe_pct, "%", 1)}</td>
           <td class="mono">${fmtNum(r.pe, "x", 1)}</td>
           <td class="mono">${fmtNum(r.ev_to_ebitda, "x", 1)}</td>
-          <td><span class="badge ${opt === "Active" ? "badge-pos" : "badge-muted"}">${esc(opt)}</span></td>
+          ${optCell}
         </tr>
-        ${open ? `<tr class="detail-row"><td colspan="10">${renderDetailHtml(p)}</td></tr>` : ""}`;
+        ${open ? `<tr class="detail-row"><td colspan="${colSpan}">${renderDetailHtml(p)}</td></tr>` : ""}`;
     }).join("");
     container.innerHTML = `<div class="table-scroll"><table class="data-table"><thead><tr>${thead}</tr></thead><tbody>${rows}</tbody></table></div>`;
 
@@ -349,6 +514,26 @@
       </div>`;
   }
 
+  function renderBtBars(label, qVal, rVal, suf = "%") {
+    const maxV = Math.max(qVal || 0, rVal || 0, 1);
+    return `
+      <div class="bt-metric">
+        <h4>${esc(label)}</h4>
+        <div class="alloc-list">
+          <div class="h-bar-row" style="grid-template-columns:68px 1fr 48px">
+            <span>Qualified</span>
+            <div class="h-bar-track"><span class="h-bar-fill fill-anim" style="width:${Math.max(4, Math.round(((qVal || 0) / maxV) * 100))}%;background:var(--positive)"></span></div>
+            <span class="mono" style="color:var(--positive)">${qVal ?? "—"}${suf}</span>
+          </div>
+          <div class="h-bar-row" style="grid-template-columns:68px 1fr 48px">
+            <span>Rejected</span>
+            <div class="h-bar-track"><span class="h-bar-fill fill-anim" style="width:${Math.max(4, Math.round(((rVal || 0) / maxV) * 100))}%;background:var(--danger)"></span></div>
+            <span class="mono">${rVal ?? "—"}${suf}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
   function renderIndustriesAndBacktest(rep) {
     const bt = state.backtest;
     if (bt) {
@@ -356,10 +541,11 @@
       $("backtestContainer").innerHTML = `
         <div class="rule-card">
           <h3>Out-of-Sample 2-Year Fundamental Backtest (SEC EDGAR) <span class="badge badge-pos">No Look-Ahead</span></h3>
-          <p>${esc(bt.method)} ${esc(bt.note)}</p>
-          <div class="changes-grid" style="margin-top:10px">
-            <div class="ratio-box"><div class="r-label">Qualified Group (${q.count})</div><div class="r-val mono">Rev +${q.median_2y_rev_growth_pct}% · EPS +${q.median_2y_eps_growth_pct}%</div><div class="r-peer">Stayed profitable: ${q.remained_profitable_pct}%</div></div>
-            <div class="ratio-box"><div class="r-label">Rejected Group (${rj.count})</div><div class="r-val mono">Rev +${rj.median_2y_rev_growth_pct}% · EPS +${rj.median_2y_eps_growth_pct}%</div><div class="r-peer">Stayed profitable: ${rj.remained_profitable_pct}%</div></div>
+          <p>${esc(bt.method)} (${q.count} qualified vs ${rj.count} rejected)</p>
+          <div class="bt-bars">
+            ${renderBtBars("Stayed Profitable (2Y)", q.remained_profitable_pct, rj.remained_profitable_pct, "%")}
+            ${renderBtBars("Median 2Y Rev Growth", q.median_2y_rev_growth_pct, rj.median_2y_rev_growth_pct, "%")}
+            ${renderBtBars("Median 2Y EPS Growth", q.median_2y_eps_growth_pct, rj.median_2y_eps_growth_pct, "%")}
           </div>
         </div>`;
     } else {
@@ -386,7 +572,8 @@
     const rep = state.report;
     if (!rep) return;
 
-    const notices = rep.mode?.notices || [];
+    // Always strip optional Massive notices even on older history archives
+    const notices = (rep.mode?.notices || []).filter((x) => !String(x).toUpperCase().includes("MASSIVE"));
     $("modeBanner").hidden = !notices.length;
     $("modeBanner").innerHTML = notices.map((x) => `<div class="banner">${esc(x)}</div>`).join("");
 
@@ -404,6 +591,10 @@
     $("kpiBelowFv").textContent = `${under.length}`;
     $("kpiWarnings").textContent = `${rep.funnel?.warning_count ?? warns.length}`;
     $("kpiRejected").textContent = `${rep.funnel?.hard_rejected_count ?? rejs.length}`;
+
+    renderScatterPlot(picks);
+    renderFunnelChart(rep.funnel || {});
+    renderSectorChart(picks);
 
     $("cntPicks").textContent = `${picks.length}`;
     $("cntUnder").textContent = `${under.length}`;

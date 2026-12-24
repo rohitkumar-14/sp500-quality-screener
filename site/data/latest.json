@@ -208,7 +208,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -217,8 +217,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -506,7 +506,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -515,8 +515,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -804,7 +804,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -813,8 +813,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -1102,7 +1102,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -1111,8 +1111,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -1409,7 +1409,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -1418,8 +1418,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -1707,7 +1707,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -1716,8 +1716,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -2031,7 +2031,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -2040,8 +2040,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -2336,7 +2336,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -2345,8 +2345,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -2634,7 +2634,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -2643,8 +2643,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -2932,7 +2932,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -2941,8 +2941,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -3269,7 +3269,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -3278,8 +3278,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
@@ -3576,7 +3576,7 @@
           "avg_daily_volume": null,
           "avg_daily_dollar_volume_usd": null,
           "meets_10m_min": null,
-          "note": "Add MASSIVE_API_KEY (free) for 20-day dollar volume"
+          "note": ""
         },
         "options": {
           "source": "Unavailable",
@@ -3585,8 +3585,8 @@
           "open_interest": null,
           "avg_bid_ask_spread_pct": null,
           "avg_iv_pct": null,
-          "liquidity_tier": "Key Required",
-          "note": "Add MASSIVE_API_KEY (Options tier) for IV/OI/spread"
+          "liquidity_tier": "",
+          "note": ""
         }
       },
       "flags": {
