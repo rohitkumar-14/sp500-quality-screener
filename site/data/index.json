@@ -1,6 +1,27 @@
 {
   "reports": [
     {
+      "date": "2026-12-27",
+      "file": "data/history/2026-12-27.json",
+      "final_count": 12,
+      "screened_universe": 503,
+      "tickers": [
+        "RMD",
+        "CDNS",
+        "DXCM",
+        "HWM",
+        "APP",
+        "MPWR",
+        "MSFT",
+        "FIX",
+        "EME",
+        "VRT",
+        "ISRG",
+        "INCY"
+      ],
+      "finnhub_enabled": true
+    },
+    {
       "date": "2026-12-24",
       "file": "data/history/2026-12-24.json",
       "final_count": 12,
@@ -35,7 +56,6 @@
         "INCY",
         "MSFT",
         "EME",
-        "ISRG",
         "FFIV",
         "APP",
         "ISRG",
